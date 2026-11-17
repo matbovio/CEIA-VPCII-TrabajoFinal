@@ -6,7 +6,7 @@
 
 ## Objetivo
 
-Leer la patente en todos los cuadros de un mismo ID y quedarse con la lectura más votada.
+Leer la patente en los cuadros de un mismo ID y quedarse con la lectura más votada. El OCR se corre solo mientras el vehículo no tiene decisión, para no frenar la app en CPU.
 
 ## Depende de
 

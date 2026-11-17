@@ -6,7 +6,7 @@
 
 ## Objetivo
 
-En CPU y en GPU, con calentamiento previo y promedio de varias corridas, siempre en el mismo hardware.
+En la laptop donde corre la app y en la GPU de Colab, con calentamiento previo y promedio de varias corridas.
 
 ## Depende de
 

@@ -6,13 +6,14 @@
 
 ## Objetivo
 
-Pruebas para las expresiones regulares, la votación y la validación.
+Pruebas para las expresiones regulares, la votación, los estados de la lectura y la validación.
 
 ## Depende de
 
 - `OC04` Postproceso por formato de patente
 - `PI01` Lista de autorizados y lógica de validación
 - `PI04` Votación temporal por vehículo
+- `PI09` Estados de la lectura y mensajes
 
 ## Entradas
 

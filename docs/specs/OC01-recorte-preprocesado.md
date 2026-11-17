@@ -6,7 +6,7 @@
 
 ## Objetivo
 
-Recortar con margen, escalar, pasar a grises o mejorar contraste y, si hace falta, corregir la inclinación.
+Recortar con margen, escalar, pasar a grises o mejorar contraste y, si hace falta, corregir la inclinación. Las patentes de moto van en dos renglones: separarlos o reordenar lo que devuelve el OCR.
 
 ## Depende de
 

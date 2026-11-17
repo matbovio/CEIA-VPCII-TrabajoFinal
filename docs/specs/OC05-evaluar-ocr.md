@@ -6,7 +6,7 @@
 
 ## Objetivo
 
-Patente completa correcta, tasa de error por carácter y latencia por recorte. Cada motor con y sin preprocesado y postproceso.
+Patente completa correcta, tasa de error por carácter y latencia por recorte, por separado para autos y motos. Cada motor con y sin preprocesado y postproceso.
 
 ## Depende de
 

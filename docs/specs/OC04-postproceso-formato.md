@@ -6,7 +6,7 @@
 
 ## Objetivo
 
-Normalizar el texto, validar con expresiones regulares los formatos ABC123 y AB123CD, y corregir confusiones típicas (0/O, 1/I, 8/B) según la posición del carácter.
+Normalizar el texto, validar los cuatro formatos argentinos (auto viejo ABC123, auto Mercosur AB123CD, moto vieja y moto Mercosur) y corregir confusiones típicas (0/O, 1/I, 8/B) según la posición. Lo que no encaja en ningún formato se marca como no confiable.
 
 ## Depende de
 
@@ -22,7 +22,7 @@ _Completar antes de arrancar._
 
 ## Criterios de aceptación
 
-- [ ] Función con casos de prueba para los dos formatos.
+- [ ] Función con casos de prueba para los cuatro formatos y para lecturas que no encajan.
 
 ## Cómo verificar
 

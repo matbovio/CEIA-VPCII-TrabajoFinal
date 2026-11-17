@@ -6,7 +6,7 @@
 
 ## Objetivo
 
-Métricas separadas por día y noche, ángulo y distancia, usando las etiquetas de condición del set propio.
+Métricas separadas por auto o moto, ángulo, distancia e iluminación, usando las etiquetas de condición del set propio.
 
 ## Depende de
 

@@ -12,6 +12,7 @@ Usar semilla fija. Cuidar que cuadros de una misma escena o del mismo auto no ca
 
 - `DT03` Unificar etiquetas a una sola clase patente
 - `DT04` Análisis exploratorio del dataset
+- `DT11` Conseguir imágenes de motos argentinas
 
 ## Entradas
 

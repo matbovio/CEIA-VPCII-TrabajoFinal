@@ -1,1 +1,59 @@
 # CEIA-VPCII-TrabajoFinal
+
+Trabajo final de Visión por Computadora II (CEIA, FIUBA): prototipo de control de acceso vehicular.
+El sistema detecta la patente en un video, la lee con OCR y decide si el vehículo puede pasar
+comparándola con una lista de autorizados.
+
+Integrantes: Martin, Gonzalo y Matias.
+
+## Alcance
+
+### Qué hace
+
+- **Entrada:** un video grabado que se sube a una app de Streamlit. La app recorre el video cuadro
+  por cuadro y muestra en pantalla, mientras lo procesa, la patente detectada, la lectura y la
+  decisión. Al terminar ofrece el video procesado para verlo de nuevo o descargarlo.
+- **Escenario:** entrada de un estacionamiento con barrera. Cámara fija, de día, vehículo que se
+  acerca despacio, de frente o de atrás. Un solo vehículo por escena.
+- **Patentes:** solo argentinas.
+  - Autos: formato viejo (`ABC 123`) y Mercosur (`AB 123 CD`).
+  - Motos: formato viejo y Mercosur. Van en dos renglones, así que se evalúan aparte de los autos.
+- **Lectura en video:** cada vehículo se sigue con tracking y su patente se lee en varios cuadros.
+  La lectura final sale de una votación entre esos cuadros.
+- **Decisión:** se compara la lectura final con la lista de autorizados, con coincidencia exacta.
+  Se decide una vez por vehículo, no cuadro por cuadro. La lista se puede editar desde la app.
+- **Estados que se muestran en pantalla:**
+  1. *Leyendo…*: hay una patente detectada y se están juntando votos.
+  2. *Detenga el vehículo / Acérquese a la cámara*: pasaron varios cuadros y la lectura todavía no
+     es confiable, o la patente se ve demasiado chica.
+  3. *Permitido* o *Denegado*: la votación llegó a una lectura confiable.
+- **Lectura no confiable:** si la lectura no tiene ningún formato argentino (una patente extranjera,
+  una placa tapada o un carácter de más), se trata como no confiable y se muestra el mensaje del
+  estado 2. Nunca se deniega directamente por eso.
+- **Registro:** cada decisión se guarda en un CSV con la patente, la hora, la confianza y la decisión.
+
+### Dónde corre
+
+- El entrenamiento se hace en notebooks con GPU (Colab).
+- La app y la inferencia corren en una laptop. Los FPS que se logren en esa máquina se informan
+  como resultado; no hay un mínimo que cumplir.
+
+### Qué queda afuera
+
+- Cámara en vivo (webcam o cámara IP).
+- Escenas de noche.
+- Varios vehículos a la vez en la misma escena.
+- Patentes de otros países. Los datasets extranjeros con placa Mercosur se pueden usar para entrenar
+  el detector, pero el sistema no lee ni valida esos formatos.
+- Varias cámaras.
+- El control físico de la barrera.
+- Publicar la app en internet: corre local.
+
+### Supuestos y puntos de corte
+
+- **Motos:** si al momento de armar el split (DT05) no hay al menos unas 100 imágenes de motos con
+  patente argentina, las motos pasan a trabajo futuro y el resto del alcance no cambia.
+- **Mensaje de reposicionamiento:** en un video ya grabado nadie reacciona al mensaje. En la demo
+  muestra cómo se comportaría el sistema en la barrera, y así se va a explicar en el paper.
+- **Material filmado:** los videos propios tienen patentes de terceros. No se suben al repo y en el
+  paper se usan patentes propias o difuminadas.

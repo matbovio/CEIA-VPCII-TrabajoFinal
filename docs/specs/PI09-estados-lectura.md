@@ -1,17 +1,17 @@
-# PI07 · Script de demo reproducible
+# PI09 · Estados de la lectura y mensajes
 
 - **Estado de la spec:** borrador
 - **Responsable:**
-- **Horas estimadas:** 1,5
+- **Horas estimadas:** 2
 
 ## Objetivo
 
-Un comando que recibe un video y la lista de autorizados y genera el video de salida y el registro.
+Máquina de estados por vehículo: leyendo, reposicionarse (la lectura no es confiable después de N cuadros o la patente se ve muy chica), permitido o denegado. La lectura sin formato argentino cuenta como no confiable.
 
 ## Depende de
 
 - `PI04` Votación temporal por vehículo
-- `PI05` Dibujar la salida sobre el video
+- `PI01` Lista de autorizados y lógica de validación
 
 ## Entradas
 
@@ -23,7 +23,7 @@ _Completar antes de arrancar._
 
 ## Criterios de aceptación
 
-- [ ] python demo.py --video ... --autorizados ... funciona en una instalación limpia.
+- [ ] Cada vehículo de un video de prueba termina en un estado final y los cambios de estado quedan en el registro.
 
 ## Cómo verificar
 

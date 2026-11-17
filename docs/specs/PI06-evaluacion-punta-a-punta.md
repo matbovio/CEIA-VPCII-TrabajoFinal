@@ -6,7 +6,7 @@
 
 ## Objetivo
 
-Porcentaje de vehículos con la patente bien leída en los videos propios, un solo cuadro contra votación, y FPS del sistema completo.
+Porcentaje de vehículos con la patente bien leída en los videos propios, por separado autos y motos, un solo cuadro contra votación, cuántos terminaron en reposicionarse y FPS del sistema completo en la laptop.
 
 ## Depende de
 

@@ -6,7 +6,7 @@
 
 ## Objetivo
 
-CSV de patentes autorizadas, decisión de autorizado o no autorizado y registro de cada ingreso con hora.
+CSV de patentes autorizadas, coincidencia exacta con la lectura final y registro de cada decisión con patente, hora, confianza y decisión.
 
 ## Depende de
 

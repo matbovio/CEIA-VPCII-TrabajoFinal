@@ -6,11 +6,12 @@
 
 ## Objetivo
 
-Recuadro de la patente, texto leído y cartel de autorizado o no autorizado.
+Recuadro de la patente, texto leído y cartel del estado: leyendo, reposicionarse, permitido o denegado.
 
 ## Depende de
 
 - `PI03` Agregar tracking en video
+- `PI09` Estados de la lectura y mensajes
 
 ## Entradas
 

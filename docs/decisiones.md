@@ -14,6 +14,39 @@ Formato:
 
 ---
 
+## 2026-11-18 · Datasets del detector: solo los tres argentinos (tareas DT02, DT03, DT05)
+- Qué se decidió: el dataset se arma con xenon (v1), 8aydr (v1) y obs9r (v2) de Roboflow Universe:
+  887 fotos distintas, 620 de train, 133 de val y 134 de test, con semilla 42. Validación y prueba son
+  siempre solo con patentes argentinas. Dos datasets chilenos (benja y miproyecto) quedan preparados
+  para sumarse solo a train, como experimento aparte.
+- Qué se descartó: benja y miproyecto en val/test (son de Chile), ProductReID (patentes ilegibles de
+  cámaras de tránsito), electro-3 (mezcla de países y mosaico) y gallinas (preprocesado de forma que
+  ninguna imagen queda como la foto original).
+- Por qué: el país de cada dataset se verificó recortando y leyendo sus patentes; el título no alcanza.
+  De cada foto se deja una sola copia (mismo nombre original de Roboflow o hash perceptual de 256 bits
+  a 15 o menos), para que no haya fugas entre train y test. Comando: `notebooks/01_dataset.ipynb`.
+
+## 2026-11-18 · Detectores: YOLO26 y Faster R-CNN, con YOLOv9 de línea base (tareas DE01, DE04, DE05)
+- Qué se decidió: se ajustan con patentes argentinas dos arquitecturas partiendo de pesos de COCO:
+  YOLO26 (una etapa, Ultralytics) y Faster R-CNN (dos etapas, torchvision). Como línea base se usa
+  un YOLOv9 ya entrenado con patentes por terceros (open-image-models), sin ajustarlo.
+- Qué se descartó: YOLO11 (YOLO26 es su sucesor, con la misma API), RT-DETR y RF-DETR (transformers,
+  más pesados en CPU) y entrenar un solo detector.
+- Por qué: una etapa contra dos es el contraste que se vio en la Clase 4 y es fácil de defender.
+  YOLO26 es más rápido en CPU que YOLO11 según Ultralytics (38,9 ms contra 56,1 ms en la versión
+  nano) y trae STAL, una asignación de etiquetas pensada para objetos chicos como una patente a
+  distancia. Esas cifras son del fabricante: la latencia se mide en DE08. La línea base permite
+  mostrar con números cuánto aporta el ajuste fino, que es el eje que pide la consigna.
+
+## 2026-11-18 · Motores de OCR: EasyOCR y fast-plate-ocr (tareas OC02, OC03)
+- Qué se decidió: el motor A es EasyOCR y el motor B es fast-plate-ocr. Los dos van detrás de la
+  misma interfaz `read_plate` y se comparan en OC05.
+- Qué se descartó: PaddleOCR (instalación pesada en Mac), Tesseract (rinde mal en fotos de
+  patentes), TrOCR/PARSeq ajustados con recortes propios (no da el tiempo y el OCR es lo
+  complementario) y modelos de visión y lenguaje (muy lentos en la laptop).
+- Por qué: se compara un OCR genérico contra uno específico de patentes, que tiene modelos
+  entrenados con placas argentinas. Los dos corren en CPU, que es donde corre la app.
+
 ## 2026-11-17 · Solo patentes argentinas, motos incluidas (tarea SE01)
 - Qué se decidió: el sistema lee y valida solo los formatos argentinos: autos y motos, viejo y
   Mercosur. Las motos se evalúan aparte. Una lectura que no encaja en ningún formato argentino se

@@ -1,0 +1,9 @@
+# El registro tiene patentes de terceros: no se sube.
+salidas/
+.venv/
+datos_entrenamiento/
+corridas/
+modelos/
+*.pt
+__pycache__/
+.pytest_cache/

@@ -14,6 +14,18 @@ Formato:
 
 ---
 
+## 2026-11-23 · Se mantiene el aumento de datos en el detector (tarea DE06)
+- Qué se decidió: YOLO26n se sigue entrenando con el aumento de datos. Por ahora es el que trae Ultralytics por
+  defecto: mosaico, escala, desplazamiento, espejado y color.
+- Qué se descartó: entrenar sin aumento.
+- Por qué:
+  - En validación, sin aumento el mAP50-95 baja de 0,638 a 0,553. Son 0,085, casi tres veces el margen de ruido
+    del protocolo.
+  - En el test, que no decide, baja de 0,536 a 0,470.
+  - El F1 con el umbral elegido queda igual en el test. Lo que se pierde es sobre todo lo bien que la caja ajusta
+    a la patente, y de esa caja sale el recorte que lee el OCR.
+  - Cuando DT06 defina el aumento propio, se repite la comparación.
+
 ## 2026-11-23 · Protocolo de evaluación del detector (tarea DE02)
 - Qué se decidió: el protocolo queda escrito en `docs/protocolo-evaluacion.md`.
   - Época, umbral, aumento y variante se eligen con validación.

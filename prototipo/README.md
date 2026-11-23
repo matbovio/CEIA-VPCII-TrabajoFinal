@@ -20,8 +20,9 @@ Las decisiones que salieron de acá están en [`../docs/decisiones.md`](../docs/
 | `notebooks/01_dataset.ipynb` | Arma el dataset desde Roboflow: solo patentes argentinas, sin copias, split 70/15/15 sin fugas |
 | `notebooks/02_yolo26.ipynb` | Entrena YOLO26 y elige época y umbral **con validación** (marcado con 🔎) |
 | `notebooks/03_faster_rcnn.ipynb` | Entrena Faster R-CNN con el mismo dataset y el mismo criterio que el 02; mide el mAP con las funciones de Ultralytics |
+| `herramientas/evaluar_detectores.py` | Evalúa cualquier detector sobre validación o test con el mismo código; es lo único que abre el test (DE07) |
 | `herramientas/medir_latencia.py` | Latencia de los detectores con el mismo motor y el mismo hardware |
-| `resultados/` | Métricas generadas por los notebooks y scripts (todas de **validación**; el test no se tocó) |
+| `resultados/` | Métricas generadas por los notebooks y scripts. El test solo aparece en `evaluacion_publico_test.csv` |
 | `tests/` | 25 tests de postproceso y validación |
 
 ## Cómo correrlo
@@ -47,19 +48,20 @@ uv pip install --python .venv/bin/python -r requirements.txt
 `datos_entrenamiento/`, `modelos/`, `corridas/` y `salidas/` están fuera de git: tienen fotos y patentes de
 terceros, y los pesos se publican aparte.
 
-## Resultados hasta ahora (validación)
+## Resultados hasta ahora
 
 | | |
 |---|---|
 | Dataset | 887 fotos argentinas (xenon v1, 8aydr v1, obs9r v2): 620 train / 133 val / 134 test |
-| YOLO26n | mAP50 0,90 · mAP50-95 0,64 · precisión 0,95 · recall 0,88 con umbral 0,40 (época 44 de 64, Mac M5) |
-| Faster R-CNN | mAP50 0,90 · mAP50-95 0,60 · precisión 0,95 · recall 0,85 con umbral 0,95 (época 8 de 15) |
+| YOLO26n (validación) | mAP50 0,90 · mAP50-95 0,64 · precisión 0,95 · recall 0,88 con umbral 0,40 (época 44 de 64, Mac M5) |
+| Faster R-CNN (validación) | mAP50 0,90 · mAP50-95 0,60 · precisión 0,95 · recall 0,85 con umbral 0,95 (época 8 de 15) |
+| Test público (DE07) | mAP50-95: YOLOv9 base 0,35 · YOLO26n 0,54 · Faster R-CNN 0,52. F1 con su umbral: 0,79 · 0,85 · 0,89 |
 | Latencia en Mac M4, ONNX Runtime | CPU: YOLO26n 15,8 ms contra 23,6 ms del YOLOv9 · chip de IA: 8,4 contra 7,1 ms |
 
 ## Pendiente
 
-- Comparar Faster R-CNN con YOLO26 en el test (DE07) y en latencia (DE08).
+- Comparar Faster R-CNN con YOLO26 en latencia (DE08).
 - Pasar de fotos a video: tracking y votación entre cuadros.
-- Evaluar en el test (DE07) y con videos propios.
+- Evaluar con fotos y videos propios (DT07, DT08), con `herramientas/evaluar_detectores.py --datos`.
 - Confirmar con el grupo el contrato de `validate`: recibe la `Lectura` entera, no solo el texto, para
   poder registrar la confianza.

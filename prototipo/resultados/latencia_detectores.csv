@@ -1,0 +1,7 @@
+modelo,motor,hardware,ms_media,ms_mediana,ms_p95,fps,cajas,coincide_con_pytorch_cpu,equipo
+YOLOv9 base (terceros),ONNX Runtime,CPU,23.6,23.2,27.6,42.3,142,,Apple M4
+YOLOv9 base (terceros),ONNX Runtime,chip de IA (CoreML),7.1,7.3,8.5,140.9,142,,Apple M4
+YOLO26n propio,ONNX Runtime,CPU,15.8,15.3,18.6,63.2,138,0.993,Apple M4
+YOLO26n propio,ONNX Runtime,chip de IA (CoreML),8.4,7.8,10.0,119.6,138,0.993,Apple M4
+YOLO26n propio,PyTorch,CPU,21.2,21.2,26.0,47.2,137,1.0,Apple M4
+YOLO26n propio,PyTorch,GPU de la Mac (MPS),25.6,12.4,158.6,39.0,137,1.0,Apple M4

@@ -39,7 +39,7 @@ uv pip install --python .venv/bin/python -r requirements.txt
   Faster R-CNN cuando existe `modelos/faster_rcnn_patentes.pt` (lo genera el notebook 03).
 - **Dataset:** `notebooks/01_dataset.ipynb`. Necesita la API key de Roboflow en la variable de entorno
   `ROBOFLOW_API_KEY` (o en los secretos de Colab). Deja todo en `datos_entrenamiento/`.
-- **Entrenar YOLO26:** `notebooks/02_yolo26.ipynb` con `ETAPA = "completo"` (unos 55 minutos en una Mac M4).
+- **Entrenar YOLO26:** `notebooks/02_yolo26.ipynb` con `ETAPA = "completo"` (34 minutos en una Mac M5).
   Para dejarlo corriendo aunque se cierre la terminal, ver `herramientas/correr_notebook.py`.
 - **Entrenar Faster R-CNN:** `notebooks/03_faster_rcnn.ipynb` con `ETAPA = "completo"` (15 épocas, unos
   57 minutos en una Mac M5). Con `ETAPA = "humo"` corre 3 épocas en unos 10 minutos.
@@ -52,7 +52,7 @@ terceros, y los pesos se publican aparte.
 | | |
 |---|---|
 | Dataset | 887 fotos argentinas (xenon v1, 8aydr v1, obs9r v2): 620 train / 133 val / 134 test |
-| YOLO26n | mAP50 0,90 · mAP50-95 0,67 · precisión 0,97 · recall 0,85 con umbral 0,55 (época 70 de 90) |
+| YOLO26n | mAP50 0,90 · mAP50-95 0,64 · precisión 0,95 · recall 0,88 con umbral 0,40 (época 44 de 64, Mac M5) |
 | Faster R-CNN | mAP50 0,90 · mAP50-95 0,60 · precisión 0,95 · recall 0,85 con umbral 0,95 (época 8 de 15) |
 | Latencia en Mac M4, ONNX Runtime | CPU: YOLO26n 15,8 ms contra 23,6 ms del YOLOv9 · chip de IA: 8,4 contra 7,1 ms |
 

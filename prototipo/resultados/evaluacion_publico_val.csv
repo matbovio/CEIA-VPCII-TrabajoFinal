@@ -1,0 +1,5 @@
+modelo,conjunto,split,imagenes,patentes,precision,recall,mAP50,mAP50-95,umbral,vp,fp,fn,precision_umbral,recall_umbral,f1_umbral,pesos,dispositivo,equipo
+yolov9_base,publico,val,133,158,0.9002,0.7996,0.7998,0.4406,0.4,127,15,31,0.8944,0.8038,0.8467,yolo-v9-t-640-license-plate-end2end,cpu,Apple M5
+yolo26n,publico,val,133,158,0.9425,0.8734,0.8991,0.645,0.4,138,9,20,0.9388,0.8734,0.9049,yolo26n_patentes.pt,cpu,Apple M5
+yolo26n_sin_aumento,publico,val,133,158,0.9021,0.8164,0.8202,0.5579,0.55,126,12,32,0.913,0.7975,0.8514,yolo26n_sin_aumento_patentes.pt,cpu,Apple M5
+faster_rcnn,publico,val,133,158,0.9406,0.8671,0.9072,0.6001,0.95,136,6,22,0.9577,0.8608,0.9067,faster_rcnn_patentes.pt,cpu,Apple M5

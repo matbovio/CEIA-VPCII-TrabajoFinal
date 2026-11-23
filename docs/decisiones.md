@@ -14,6 +14,23 @@ Formato:
 
 ---
 
+## 2026-11-23 · Protocolo de evaluación del detector (tarea DE02)
+- Qué se decidió: el protocolo queda escrito en `docs/protocolo-evaluacion.md`.
+  - Época, umbral, aumento y variante se eligen con validación.
+  - El test se abre solo con el script de DE07, una vez por modelo terminado.
+  - La línea base también elige su umbral en validación.
+  - Una diferencia de mAP50-95 que no supera la mayor variación entre corridas equivalentes (hoy 0,031) no se
+    presenta como mejora.
+  - Todos los modelos se entrenan y se miden en la misma máquina, una Mac M5. Por eso YOLO26 se vuelve a
+    entrenar en ella (DE03 y DE04).
+- Qué se descartó:
+  - Repetir cada entrenamiento con varias semillas: no da el tiempo.
+  - Mezclar números de la M4 y de la M5.
+  - Dejarle a la línea base el umbral de 0,40 que traía la app.
+- Por qué: hasta ahora el protocolo estaba repartido en los notebooks 02 y 03. Para el paper hay que poder
+  justificar cada número y que los modelos se comparen en igualdad de condiciones. El 0,031 es lo que separó a
+  YOLO26n entrenado en la M4 y en la M5 con la misma configuración.
+
 ## 2026-11-23 · Faster R-CNN: 15 épocas sin corte temprano (tarea DE05)
 - Qué se decidió: Faster R-CNN se entrena 15 épocas completas, con la tasa bajando en coseno hasta el 1 %, y
   se queda la época con mejor mAP50-95 en validación.

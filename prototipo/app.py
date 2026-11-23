@@ -14,7 +14,7 @@ import pandas as pd
 import streamlit as st
 from PIL import Image, ImageOps
 
-from deteccion import DetectorFotoRecortada, DetectorPreentrenado, DetectorYoloPropio
+from deteccion import DetectorFasterRCNN, DetectorFotoRecortada, DetectorPreentrenado, DetectorYoloPropio
 from ocr import OcrEasy, OcrFastPlate
 from pipeline import recortar
 from postproceso import formato_exacto, limpiar
@@ -41,6 +41,8 @@ def cargar_detector(nombre: str, umbral: float):
         return DetectorFotoRecortada()
     if nombre == DetectorYoloPropio.nombre:
         return DetectorYoloPropio(umbral=umbral)
+    if nombre == DetectorFasterRCNN.nombre:
+        return DetectorFasterRCNN(umbral=umbral)
     return DetectorPreentrenado(umbral=umbral)
 
 
@@ -61,15 +63,17 @@ def cargar_validador():
 with st.sidebar:
     st.header("Configuración")
     detectores = [DetectorPreentrenado.nombre, DetectorFotoRecortada.nombre]
-    if DetectorYoloPropio.disponible():
-        detectores.insert(0, DetectorYoloPropio.nombre)
+    # Los detectores entrenados por nosotros aparecen solo si están sus pesos (los dejan los notebooks 02 y 03).
+    propios = {d.nombre: d for d in (DetectorYoloPropio, DetectorFasterRCNN) if d.disponible()}
+    detectores = list(propios) + detectores
     nombre_detector = st.selectbox("Detector", detectores)
-    # Cada detector arranca con su umbral: el nuestro, con el que se eligió en validación (mejor F1).
-    umbral_inicial = DetectorYoloPropio.umbral_por_defecto() if nombre_detector == DetectorYoloPropio.nombre else 0.4
+    # Cada detector arranca con su umbral: los nuestros, con el que se eligió en validación (mejor F1).
+    propio = propios.get(nombre_detector)
+    umbral_inicial = propio.umbral_por_defecto() if propio else 0.4
     umbral = st.slider("Confianza mínima del detector", 0.05, 0.95, umbral_inicial, 0.05,
                        key=f"umbral_{nombre_detector}",
                        disabled=nombre_detector == DetectorFotoRecortada.nombre)
-    if nombre_detector == DetectorYoloPropio.nombre:
+    if propio:
         st.caption(f"🔎 {umbral_inicial} es el umbral elegido con validación (mejor F1).")
     nombre_ocr = st.selectbox("OCR", [OcrFastPlate.nombre, OcrEasy.nombre])
     modelo_fast = st.selectbox(

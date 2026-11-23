@@ -1,0 +1,2 @@
+modelo,split,precision,recall,mAP50,mAP50-95,epoca_elegida,epocas_corridas,minutos,dispositivo
+faster_rcnn,val,0.9337,0.8608,0.9005,0.5982,8,15,56.8,mps

@@ -14,6 +14,29 @@ Formato:
 
 ---
 
+## 2026-11-23 · Faster R-CNN: 15 épocas sin corte temprano (tarea DE05)
+- Qué se decidió: Faster R-CNN se entrena 15 épocas completas, con la tasa bajando en coseno hasta el 1 %, y
+  se queda la época con mejor mAP50-95 en validación.
+- Qué se descartó: máximo 40 épocas con paciencia 10, lo que decía la spec al principio.
+- Por qué: con paciencia, el entrenamiento se cortó en la época 20 con la tasa todavía a la mitad. Con el plan
+  completo, el mAP50-95 en validación pasó de 0,593 a 0,598. La diferencia es del orden de lo que varía entre
+  épocas seguidas, así que no se presenta como una mejora. Se queda porque el plan de tasa se completa y tarda
+  menos (57 minutos contra 75). Historiales: `prototipo/resultados/faster_rcnn_historial.csv` y
+  `faster_rcnn_40ep_historial.csv`.
+
+## 2026-11-22 · Faster R-CNN: variante, tamaño de entrada y cómo se mide (tarea DE05)
+- Qué se decidió: el modelo 2 es `fasterrcnn_resnet50_fpn` de torchvision, pre-entrenado en COCO, con la
+  imagen llevada a lado mayor de 640 px, como YOLO26. La época se elige por el mAP50-95 en validación y el
+  umbral por el mejor F1 en validación, igual que en el notebook 02. El mAP se calcula con las funciones de
+  Ultralytics (`box_iou` y `ap_per_class`), así los dos modelos se miden con la misma definición. El aumento
+  es espejado horizontal y cambios de brillo, contraste y saturación.
+- Qué se descartó: la versión v2 (más precisa, pero más pesada), el backbone MobileNet (cambiaría las etapas y
+  el backbone a la vez), el tamaño por defecto de torchvision (800/1333, que mezclaría resolución con
+  arquitectura) y pycocotools para medir (otra definición de mAP que la de YOLO26).
+- Por qué: la comparación tiene que aislar una etapa contra dos. El aumento no es idéntico al de YOLO26
+  porque torchvision no trae mosaico: es una diferencia que se anota en el paper y se iguala en DT06/DE06.
+  DE05 se adelantó antes de cerrar DT06 y DE02, igual que DE04: si cambian, se vuelve a correr el notebook.
+
 ## 2026-11-18 · Datasets del detector: solo los tres argentinos (tareas DT02, DT03, DT05)
 - Qué se decidió: el dataset se arma con xenon (v1), 8aydr (v1) y obs9r (v2) de Roboflow Universe:
   887 fotos distintas, 620 de train, 133 de val y 134 de test, con semilla 42. Validación y prueba son

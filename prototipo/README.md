@@ -56,11 +56,10 @@ terceros, y los pesos se publican aparte.
 | YOLO26n (validación) | mAP50 0,90 · mAP50-95 0,64 · precisión 0,95 · recall 0,88 con umbral 0,40 (época 44 de 64, Mac M5) |
 | Faster R-CNN (validación) | mAP50 0,90 · mAP50-95 0,60 · precisión 0,95 · recall 0,85 con umbral 0,95 (época 8 de 15) |
 | Test público (DE07) | mAP50-95: YOLOv9 base 0,35 · YOLO26n 0,54 · Faster R-CNN 0,52. F1 con su umbral: 0,79 · 0,85 · 0,89 |
-| Latencia en Mac M4, ONNX Runtime | CPU: YOLO26n 15,8 ms contra 23,6 ms del YOLOv9 · chip de IA: 8,4 contra 7,1 ms |
+| Latencia en Mac M5 (DE08) | PyTorch en CPU, como la app: YOLO26n 22 ms · Faster R-CNN 253 ms. ONNX en CPU: YOLOv9 base 34 · YOLO26n 21 · Faster R-CNN 299 ms. Chip de IA: 7,2 · 9,2 ms · Faster R-CNN no corre |
 
 ## Pendiente
 
-- Comparar Faster R-CNN con YOLO26 en latencia (DE08).
 - Pasar de fotos a video: tracking y votación entre cuadros.
 - Evaluar con fotos y videos propios (DT07, DT08), con `herramientas/evaluar_detectores.py --datos`.
 - Confirmar con el grupo el contrato de `validate`: recibe la `Lectura` entera, no solo el texto, para

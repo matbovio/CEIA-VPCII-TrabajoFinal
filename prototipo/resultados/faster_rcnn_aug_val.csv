@@ -1,0 +1,2 @@
+modelo,split,precision,recall,mAP50,mAP50-95,epoca_elegida,epocas_corridas,minutos,dispositivo
+faster_rcnn_aug,val,0.9145,0.8734,0.8825,0.6065,5,15,69.5,cuda

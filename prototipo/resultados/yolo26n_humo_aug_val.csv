@@ -1,0 +1,2 @@
+modelo,split,precision,recall,mAP50,mAP50-95,epoca_elegida,epocas_corridas,minutos,dispositivo
+yolo26n_humo_aug,val,0.9175,0.8442,0.8739,0.5743,3,3,3.5,cuda

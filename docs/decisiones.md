@@ -14,6 +14,19 @@ Formato:
 
 ---
 
+## 2026-12-02 · Alcance ampliado: noche con iluminación y video "en vivo" (tarea SE01)
+- Qué se decidió: el sistema también funciona de noche, con una luz que ilumine la patente. El video
+  grabado se procesa al ritmo en que se reproduce, como si viniera de una cámara en vivo. Sigue
+  quedando afuera tener varios vehículos a la vez en la escena. Reemplaza en esos dos puntos a la
+  decisión del 2026-11-17 (video grabado en Streamlit) y al alcance original del README.
+- Qué se descartó: limitarse a escenas de día y procesar el video sin respetar su ritmo. Conectar una
+  cámara real sigue afuera.
+- Por qué: con una luz sobre la patente, la escena de noche se puede leer, y una barrera real funciona
+  a toda hora. Mostrar el video como si fuera en vivo deja ver cómo se comportaría el sistema en la
+  entrada, sin los problemas de conectar una cámara. A cambio, los FPS de la laptop pasan a importar:
+  se comparan con los del video. El entrenamiento es casi todo de día, así que hacen falta videos de
+  noche para medir cuánto rinde.
+
 ## 2026-11-18 · Datasets del detector: solo los tres argentinos (tareas DT02, DT03, DT05)
 - Qué se decidió: el dataset se arma con xenon (v1), 8aydr (v1) y obs9r (v2) de Roboflow Universe:
   887 fotos distintas, 620 de train, 133 de val y 134 de test, con semilla 42. Validación y prueba son

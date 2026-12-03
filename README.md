@@ -10,11 +10,13 @@ Integrantes: Martin, Gonzalo y Matias.
 
 ### Qué hace
 
-- **Entrada:** un video grabado que se sube a una app de Streamlit. La app recorre el video cuadro
-  por cuadro y muestra en pantalla, mientras lo procesa, la patente detectada, la lectura y la
-  decisión. Al terminar ofrece el video procesado para verlo de nuevo o descargarlo.
-- **Escenario:** entrada de un estacionamiento con barrera. Cámara fija, de día, vehículo que se
-  acerca despacio, de frente o de atrás. Un solo vehículo por escena.
+- **Entrada:** un video grabado que se sube a una app de Streamlit. La app lo procesa al ritmo en
+  que se reproduce, como si viniera de una cámara en vivo, y muestra en pantalla la patente
+  detectada, la lectura y la decisión. Al terminar ofrece el video procesado para verlo de nuevo o
+  descargarlo.
+- **Escenario:** entrada de un estacionamiento con barrera. Cámara fija, de día o de noche (de noche,
+  con una luz que ilumine la patente), vehículo que se acerca despacio, de frente o de atrás. Un solo
+  vehículo por escena.
 - **Patentes:** solo argentinas.
   - Autos: formato viejo (`ABC 123`) y Mercosur (`AB 123 CD`).
   - Motos: formato viejo y Mercosur. Van en dos renglones, así que se evalúan aparte de los autos.
@@ -36,12 +38,13 @@ Integrantes: Martin, Gonzalo y Matias.
 
 - El entrenamiento se hace en notebooks con GPU (Colab).
 - La app y la inferencia corren en una laptop. Los FPS que se logren en esa máquina se informan
-  como resultado; no hay un mínimo que cumplir.
+  como resultado y se comparan con los del video, porque para verse "en vivo" la app tiene que
+  seguir su ritmo.
 
 ### Qué queda afuera
 
-- Cámara en vivo (webcam o cámara IP).
-- Escenas de noche.
+- Conectar una cámara real (webcam o cámara IP): el "en vivo" se simula con video grabado.
+- Escenas de noche sin iluminación sobre la patente.
 - Varios vehículos a la vez en la misma escena.
 - Patentes de otros países. Los datasets extranjeros con placa Mercosur se pueden usar para entrenar
   el detector, pero el sistema no lee ni valida esos formatos.

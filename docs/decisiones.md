@@ -14,6 +14,14 @@ Formato:
 
 ---
 
+## 2026-12-02 · Motos fuera del alcance (tareas SE01, DT05)
+- Qué se decidió: el sistema lee solo patentes de autos. Las motos pasan a trabajo futuro, como
+  preveía el punto de corte del README.
+- Qué se descartó: buscar o etiquetar imágenes de motos antes de la entrega.
+- Por qué: el split de DT05 quedó con 0 imágenes de motos (salida de
+  `prototipo/datos_entrenamiento/01_dataset_ejecutado.ipynb`), lejos de las unas 100 que pedía el
+  punto de corte. Ninguno de los tres datasets argentinos las incluye.
+
 ## 2026-12-02 · Alcance ampliado: noche con iluminación y video "en vivo" (tarea SE01)
 - Qué se decidió: el sistema también funciona de noche, con una luz que ilumine la patente. El video
   grabado se procesa al ritmo en que se reproduce, como si viniera de una cámara en vivo. Sigue

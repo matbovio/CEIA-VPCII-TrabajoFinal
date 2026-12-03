@@ -1,7 +1,11 @@
-modelo,motor,hardware,ms_media,ms_mediana,ms_p95,fps,cajas,coincide_con_pytorch_cpu,equipo
-YOLOv9 base (terceros),ONNX Runtime,CPU,23.6,23.2,27.6,42.3,142,,Apple M4
-YOLOv9 base (terceros),ONNX Runtime,chip de IA (CoreML),7.1,7.3,8.5,140.9,142,,Apple M4
-YOLO26n propio,ONNX Runtime,CPU,15.8,15.3,18.6,63.2,138,0.993,Apple M4
-YOLO26n propio,ONNX Runtime,chip de IA (CoreML),8.4,7.8,10.0,119.6,138,0.993,Apple M4
-YOLO26n propio,PyTorch,CPU,21.2,21.2,26.0,47.2,137,1.0,Apple M4
-YOLO26n propio,PyTorch,GPU de la Mac (MPS),25.6,12.4,158.6,39.0,137,1.0,Apple M4
+modelo,motor,hardware,ms_media,ms_mediana,ms_p95,fps,cajas,pesos,coincide_con_pytorch_cpu,nota,equipo
+YOLOv9 base (terceros),ONNX Runtime,CPU,33.7,32.5,37.3,29.7,142.0,yolo-v9-t-640-license-plate-end2end,,,Apple M5
+YOLOv9 base (terceros),ONNX Runtime,chip de IA (CoreML),7.2,7.3,8.6,139.1,142.0,yolo-v9-t-640-license-plate-end2end,,,Apple M5
+YOLO26n propio,ONNX Runtime,CPU,20.7,20.4,22.1,48.3,147.0,yolo26n_patentes.pt,0.986,,Apple M5
+YOLO26n propio,ONNX Runtime,chip de IA (CoreML),9.2,9.7,10.6,108.6,147.0,yolo26n_patentes.pt,0.986,,Apple M5
+YOLO26n propio,PyTorch,CPU,22.1,21.8,28.2,45.2,147.0,yolo26n_patentes.pt,1.0,,Apple M5
+YOLO26n propio,PyTorch,GPU de la Mac (MPS),9.3,6.9,14.1,107.2,147.0,yolo26n_patentes.pt,1.0,,Apple M5
+Faster R-CNN propio,ONNX Runtime,CPU,299.1,301.9,358.6,3.3,142.0,faster_rcnn_patentes.pt,1.0,,Apple M5
+Faster R-CNN propio,ONNX Runtime,chip de IA (CoreML),,,,,,faster_rcnn_patentes.pt,,no corre: coreml_execution_provider.cc:226 operator() Input (/roi_heads/box_roi_pool/Squeeze_6_output_0) has a dynamic shape ({-1}) but the runtime shape ({0}) has zero elements. This is not supported by the Co,Apple M5
+Faster R-CNN propio,PyTorch,CPU,253.4,244.7,297.6,3.9,142.0,faster_rcnn_patentes.pt,1.0,,Apple M5
+Faster R-CNN propio,PyTorch,GPU de la Mac (MPS),142.2,141.7,189.3,7.0,142.0,faster_rcnn_patentes.pt,1.0,,Apple M5

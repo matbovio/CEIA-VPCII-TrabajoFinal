@@ -1,0 +1,2 @@
+modelo,split,precision,recall,mAP50,mAP50-95,epoca_elegida,epocas_corridas,minutos,dispositivo
+yolo26n_sin_aumento,val,0.9069,0.8165,0.8235,0.5528,49,69,33.3,mps

@@ -61,3 +61,17 @@ Integrantes: Martin, Gonzalo y Matias.
   muestra cómo se comportaría el sistema en la barrera, y así se va a explicar en el paper.
 - **Material filmado:** los videos propios tienen patentes de terceros. No se suben al repo y en el
   paper se usan patentes propias o difuminadas.
+
+## Datasets
+
+El detector se entrena con tres datasets argentinos de Roboflow Universe, con la versión fijada:
+
+| Dataset | Versión | Enlace |
+|---|---|---|
+| xenon | 1 | [patentes-argentinas-master](https://universe.roboflow.com/xenon-bo5e9/patentes-argentinas-master/dataset/1) |
+| 8aydr | 1 | [patentes-argentinas-ma7n9](https://universe.roboflow.com/patentes-8aydr/patentes-argentinas-ma7n9/dataset/1) |
+| obs9r | 2 | [patentes-n81go](https://universe.roboflow.com/patentes-obs9r/patentes-n81go/dataset/2) |
+
+`prototipo/notebooks/01_dataset.ipynb` los baja, los unifica en una sola clase, saca las fotos repetidas y arma
+el split: 887 fotos, 620 de train, 133 de val y 134 de test. El split queda versionado en
+`prototipo/datos/split/`. Por qué se eligieron estos tres está en `docs/decisiones.md`.

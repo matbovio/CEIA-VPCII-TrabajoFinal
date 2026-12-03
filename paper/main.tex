@@ -50,7 +50,6 @@
   arr/.style={-{Stealth[length=1.6mm]}, draw=black!65},
 }
 
-\renewcommand{\IEEEkeywordsname}{Palabras clave}
 
 % =====================================================================================
 \begin{document}
@@ -61,8 +60,7 @@
 \IEEEauthorblockN{Martín Birman, Gonzalo Castro, Matías Bovio}
 \IEEEauthorblockA{Carrera de Especialización en Inteligencia Artificial (CEIA)\\
 Facultad de Ingeniería, Universidad de Buenos Aires\\
-Buenos Aires, Argentina\\
-\pendiente{correos}}
+Buenos Aires, Argentina}
 }
 
 \maketitle
@@ -74,12 +72,21 @@ Buenos Aires, Argentina\\
 %          números clave: mAP del mejor detector, exactitud del OCR, latencia por patente.
 % FUENTE:  se escribe al final, con los números ya cerrados de la sección de resultados.
 % ESTADO:  se escribe último.
-\pendiente{resumen de unas 150 palabras, se escribe al final}
+% Los 33 ms y los 30 cuadros por segundo son de la M4: si cambian en la M5, actualizar acá también
+% (ver docs/pendientes-m5.md).
+Se presenta un prototipo de control de acceso vehicular para la entrada de un estacionamiento, que
+detecta la patente en el video de una cámara fija, la lee y decide si el vehículo está autorizado.
+El detector se ajustó con 887 fotos de patentes argentinas, depuradas para que ninguna foto
+aparezca en más de una partición. Se compararon un detector de una etapa, YOLO26n, y uno de dos
+etapas, Faster R-CNN, frente a un modelo de terceros sin ajustar, y dos motores de OCR, uno
+genérico y uno específico de patentes, con y sin una corrección basada en los formatos argentinos.
+El ajuste fino mejora el mAP50-95 en más de 0,17 sobre el modelo de terceros. YOLO26n y Faster
+R-CNN empatan en exactitud, pero YOLO26n es unas 14 veces más rápido en CPU, por lo que es el
+detector elegido. El OCR específico lee completas el 94,1\,\% de las patentes, contra menos del
+10\,\% del genérico. El sistema completo procesa una patente en unos 33\,ms en una laptop sin GPU,
+lo que le permite seguir un video de 30 cuadros por segundo.
 \end{abstract}
 
-\begin{IEEEkeywords}
-detección de objetos, reconocimiento de patentes, OCR, YOLO, control de acceso
-\end{IEEEkeywords}
 
 % =====================================================================================
 \section{Introducción}
@@ -123,8 +130,8 @@ software propietario; este trabajo busca la misma función con una sola cámara,
 y modelos abiertos.
 
 El caso argentino tiene una particularidad: conviven dos formatos de patente, el anterior
-(\texttt{ABC 123}) y el Mercosur (\texttt{AB 123 CD}). Los modelos abiertos de lectura de patentes
-se entrenan con placas de muchos países, así que no aprovechan esa estructura. Saber que cada
+(\texttt{ABC 123}) y el Mercosur (\texttt{AB 123 CD}). Los modelos abiertos de uso general para leer
+patentes se entrenan con placas de muchos países, así que no aprovechan esa estructura. Saber que cada
 posición admite solo letras o solo dígitos permite corregir los errores típicos del OCR, como
 confundir un 8 con una B.
 
@@ -137,8 +144,8 @@ lee y decide si el vehículo está autorizado. Sus aportes son:
         (Faster R-CNN), ajustados con ese conjunto, frente a un modelo de terceros sin ajustar;
   \item la comparación de un OCR genérico con uno específico de patentes, con y sin la
         corrección por formato argentino;
-  \item un sistema completo que procesa el video al ritmo en que se reproduce en una laptop, con
-        la latencia de cada etapa medida.
+  \item un sistema completo con la latencia de cada etapa medida en una laptop, que muestra que
+        puede procesar video al ritmo en que se reproduce.
 \end{itemize}
 
 La Sección~\ref{sec:metodologia} describe el alcance, los datos, el sistema y los modelos; la
@@ -162,11 +169,11 @@ conclusiones.
 % FUENTE:  README.md (Alcance) y docs/decisiones.md (2026-12-02, alcance ampliado).
 % ESTADO:  se puede escribir ya.
 El sistema está pensado para la entrada de un estacionamiento con barrera. Una cámara fija apunta
-al carril por donde se acerca un único vehículo, despacio y de frente o de atrás. Funciona de día
-y de noche; de noche se supone una luz que ilumina la patente, como la que suele tener una barrera
-real. Solo se leen patentes argentinas de autos, en sus dos formatos vigentes: el anterior
-(\texttt{ABC 123}) y el Mercosur (\texttt{AB 123 CD}). Las motos quedan fuera porque ninguno de los
-conjuntos de datos disponibles las incluye.
+al carril por donde se acerca un único vehículo, despacio y de frente o de atrás. Está pensado
+para funcionar de día y de noche; de noche se supone una luz que ilumina la patente, como la que
+suele tener una barrera real. Solo se leen patentes argentinas de autos, en sus dos formatos vigentes: el anterior
+(\texttt{ABC 123}) y el Mercosur (\texttt{AB 123 CD}). Las motos quedan fuera porque los conjuntos de
+datos disponibles casi no las incluyen.
 
 La entrada es un video grabado que se procesa al ritmo en que se reproduce, como si viniera de una
 cámara en vivo. Por eso la velocidad del sistema en una laptop sin GPU es parte de los resultados.
@@ -193,8 +200,8 @@ El detector se entrenó con tres conjuntos públicos de Roboflow Universe con pa
 porque el nombre de un conjunto no garantiza el país: dos conjuntos llamados simplemente
 ``patentes'' resultaron ser de Chile y no se usaron. También se descartaron otros con patentes
 ilegibles de cámaras de tránsito, con mezcla de países o tan preprocesados que ya no queda la foto
-original. La versión de cada conjunto se fijó a mano para que el dataset
-no cambie si el autor publica una nueva.
+original. La versión de cada conjunto se fijó a mano, para que los datos
+no cambien si el autor publica una nueva.
 
 Las etiquetas se unificaron en una sola clase, \emph{patente}; las que venían como polígono se
 convirtieron en la caja que las encierra. Varias versiones de Roboflow traen el aumento de datos
@@ -217,7 +224,7 @@ porque cada autor las armó a su manera y sin controlar estas copias.
 % Fuente: prototipo/datos_entrenamiento/dataset_patentes/resumen.csv
 \begin{tabular}{lrrrr}
 \toprule
-Fuente & Train & Val & Test & Total \\
+Fuente & Entren. & Valid. & Prueba & Total \\
 \midrule
 xenon (v1) & 458 & 98 & 99 & 655 \\
 8aydr (v1) & 102 & 22 & 22 & 146 \\
@@ -278,7 +285,7 @@ sistema en la barrera.
   \node[mod,  right=of in]  (det) {Detección\\de patente};
   \node[proc, right=of det] (trk) {Tracking\\del vehículo};
   \node[mod,  right=of trk] (ocr) {OCR del\\recorte};
-  \node[proc, right=of ocr] (pos) {Postproceso\\por formato};
+  \node[proc, right=of ocr] (pos) {Corrección\\por formato};
   \node[proc, right=of pos] (vot) {Votación\\entre cuadros};
   \node[proc, right=of vot] (val) {Validación\\(autorizados)};
   \node[io,   right=of val] (out) {Permitido /\\Denegado};
@@ -309,10 +316,10 @@ votación}}
 % ESTADO:  se puede escribir ya.
 % Modelos exactos: prototipo/deteccion.py (yolo-v9-t-640-license-plate-end2end),
 % prototipo/ocr.py (cct-s-v2-global-model), prototipo/modelos/yolo26n_patentes.json.
-\emph{Detección.} Se compararon dos arquitecturas ajustadas con el dataset de la
+\emph{Detección.} Se compararon dos arquitecturas ajustadas con el conjunto de la
 Sección~\ref{sec:dataset}, las dos partiendo de pesos preentrenados en COCO \cite{lin2014coco}:
 YOLO26 \cite{jocher2026yolo26}, de una etapa, y Faster R-CNN \cite{ren2017fasterrcnn}, de dos
-etapas \pendiente{backbone de Faster R-CNN}. El contraste entre una y dos etapas es el que más
+etapas, en la variante de torchvision con ResNet-50 y FPN. El contraste entre una y dos etapas es el que más
 interesa para este problema: la segunda etapa refina cada propuesta y puede ganar exactitud en
 objetos chicos, a cambio de más tiempo por imagen. De YOLO26 se usó la variante nano, porque la
 aplicación corre en una laptop sin GPU. Se lo prefirió a YOLO11 porque es su sucesor con la misma
@@ -320,7 +327,8 @@ interfaz, el fabricante lo reporta más rápido en CPU (38,9 contra 56,1\,ms en 
 trae una asignación de etiquetas pensada para objetos chicos, como una patente vista de lejos. Esas
 cifras son del fabricante; la latencia propia se mide en la Sección~\ref{sec:resultados}.
 Se descartaron los detectores basados en \emph{transformers}, como RT-DETR y RF-DETR, por ser más
-pesados en CPU.
+pesados en CPU. De Faster R-CNN se descartó la versión v2, más pesada, y el \emph{backbone}
+MobileNet, porque cambiaría a la vez las etapas y el extractor de características.
 
 Como línea base se usó un YOLOv9 \cite{wang2024yolov9} ya entrenado por terceros con patentes de
 muchos países \cite{openimagemodels}, sin ajustarlo. Compararlo con los modelos propios muestra
@@ -347,31 +355,36 @@ lentos para la laptop.
 %            calentamiento previo y hardware anotado.
 % FUENTE:  prototipo/notebooks/02_yolo26.ipynb, prototipo/corridas/*/args.yaml,
 %          specs DE02 (protocolo), DE07 (script de evaluación), DE08 (latencia).
-% ESTADO:  YOLO26 se puede escribir. Faster R-CNN depende de DE05.
-% Fuente: prototipo/corridas/yolo26n/args.yaml, notebook 02 ejecutado, resultados/yolo26n_val.csv
-% (90 épocas corridas, mejor época 70, 54,2 min en MPS), modelos/yolo26n_patentes.json (umbral 0,55),
-% herramientas/medir_latencia.py (10 corridas de calentamiento, ONNX Runtime).
-YOLO26n se ajustó con imágenes llevadas a 640 píxeles de lado, en lotes de 16, durante un máximo de
-100 épocas, sobre la GPU de una Mac con chip M4. El aumento de datos fue el que trae Ultralytics
-por defecto: mosaico de cuatro imágenes (desactivado en las últimas 10 épocas), espejado
-horizontal, cambios de color, escala y posición, y borrado de regiones al azar. El espejado invierte
-el texto de la patente, pero no su forma, que es lo único que necesita el detector. El entrenamiento
-se corta si el mAP50-95 en validación no mejora durante 20 épocas; con esa regla se detuvo en la
-época 90 y se conservaron los pesos de la época 70, que tuvo el mejor valor, después de 54 minutos.
-\pendiente{configuración de Faster R-CNN (DE05)}
+% ESTADO:  escrito con los resultados de la Mac M5 (main, 23/11).
+% Fuente: docs/protocolo-evaluacion.md; specs DE04, DE05, DE06, DE07, DE08 (bitácoras);
+% resultados/yolo26n_val.csv (época 44 de 64, 33,9 min), faster_rcnn_val.csv (época 8 de 15,
+% 56,8 min), *_umbrales_val.csv (umbrales 0,40 / 0,95 / 0,40).
+Los dos modelos se ajustaron en la GPU de una Mac con chip M5, con las imágenes llevadas a 640
+píxeles de lado mayor, y en la misma máquina se midieron los resultados del detector. YOLO26n se entrenó
+con lotes de 16 y el optimizador AdamW, con una tasa inicial de 0,002 que baja en línea recta. El
+entrenamiento se corta si el mAP50-95 en validación no mejora durante 20 épocas: se detuvo en la
+época 64 y se conservaron los pesos de la 44, después de 34 minutos. El aumento de datos fue el que
+trae Ultralytics por defecto: mosaico de cuatro imágenes, espejado horizontal y cambios de color,
+escala y posición. El espejado invierte el texto de la patente, pero no su forma, que es lo único
+que necesita el detector. Faster R-CNN se entrenó 15 épocas completas, con la tasa bajando en
+coseno, y se conservó la época 8; tardó 57 minutos. Su aumento fue espejado horizontal y cambios de
+brillo, contraste y saturación, porque torchvision no trae mosaico.
 
-Todas las decisiones de ajuste se tomaron mirando solo la partición de validación: la época, el
-corte temprano y el umbral de confianza del detector. Para el umbral se probaron valores entre
-0,05 y 0,95 y se eligió el de mayor F1, contando como acierto una caja que se superpone al menos
-en un 50\,\% con la real; resultó 0,55. La partición de prueba se usó una sola vez, al final, con
-el mismo script de evaluación para todos los modelos.
+Todas las decisiones se tomaron mirando solo la partición de validación: la época, el umbral de
+confianza y si se usa aumento de datos. Para el umbral se probaron valores entre 0,05 y 0,95 y se
+eligió el de mayor F1, contando como acierto una caja que se superpone al menos en un 50\,\% con la
+real. Resultó 0,40 para YOLO26n y para la línea base, y 0,95 para Faster R-CNN, que da confianzas
+muy cercanas a 1. La partición de prueba se evaluó una sola vez por modelo terminado, con un único
+script para todos.
 
-Para el detector se informan la precisión, el recall, el mAP50 y el mAP50-95. Este último premia
-las cajas ajustadas, que importan porque el OCR lee lo que queda adentro. Para el OCR se informan
-el porcentaje de patentes leídas completas sin error y la tasa de error por carácter (CER). La
-latencia se mide en milisegundos por imagen, con las imágenes ya cargadas en memoria, después de
-10 corridas de calentamiento y con el hardware anotado. Para comparar detectores entre sí, todos
-corren con el mismo motor de inferencia, ONNX Runtime.
+Para el detector se informan el mAP50 y el mAP50-95, calculados con las mismas funciones de
+Ultralytics para los tres modelos, y la precisión, el recall y el F1 con el umbral elegido. El
+mAP50-95 premia las cajas ajustadas, que importan porque el OCR lee lo que queda adentro. Como se
+hizo una sola corrida por modelo, una diferencia de mAP50-95 menor a 0,031 no se presenta como
+mejora: es lo que variaron dos entrenamientos idénticos de YOLO26n en dos máquinas. Para el OCR se
+informan el porcentaje de patentes leídas completas sin error y la tasa de error por carácter
+(CER). La latencia se mide en milisegundos por imagen, con las imágenes ya cargadas en memoria,
+10 imágenes de calentamiento y tres pasadas por la partición de validación.
 
 % =====================================================================================
 \section{Resultados y análisis}
@@ -385,43 +398,61 @@ corren con el mismo motor de inferencia, ONNX Runtime.
 % QUÉ VA:  Tabla II: comparación de detectores. Análisis: cuánto mejora el ajuste fino frente
 %          a la línea base y el balance entre exactitud y latencia de una y dos etapas.
 % FUENTE:  DE07 (script de evaluación en test), DE08 (latencia), DE09 (tabla comparativa).
-%          Latencia ya medida en prototipo/resultados/latencia_detectores.csv (Apple M4).
-% ESTADO:  falta Faster R-CNN (DE05) y evaluar todo en test (DE07). Lo que hay de YOLO26
-%          (prototipo/resultados/yolo26n_val.csv) es de VALIDACIÓN: no va en esta tabla.
-\pendiente{análisis de la comparación de detectores}
+% ESTADO:  escrito. Números: resultados/evaluacion_publico_test.csv (umbral elegido en val),
+%          latencia_detectores.csv (Apple M5), yolo26n_*_val.csv; lectura en bitácoras DE06-DE08.
+La Tabla~\ref{tab:detectores} resume la comparación en las 134 fotos de prueba, con 153 patentes.
+El ajuste fino es lo que más aporta: los dos modelos propios superan a la línea base por más de
+0,17 de mAP50-95, y con su umbral encuentran entre 12 y 17 patentes más de las 153. La línea base
+fue entrenada con patentes de muchos países y sus cajas ajustan peor a las argentinas.
+
+YOLO26n y Faster R-CNN quedan empatados en exactitud. Faster R-CNN tiene algo más de mAP50 y
+YOLO26n algo más de mAP50-95, pero esa diferencia, de 0,014, está por debajo del margen de 0,031;
+la ventaja de 0,045 que YOLO26n tenía en validación no se sostuvo en la prueba. Con su umbral,
+Faster R-CNN encuentra más patentes y se equivoca menos: 132 aciertos y 13 falsos positivos, contra
+127 y 19 de YOLO26n. La diferencia decisiva es la velocidad. Faster R-CNN tarda 299\,ms por imagen
+en CPU, unas 14 veces más que YOLO26n. Con PyTorch en CPU, el motor de la aplicación, tarda 253\,ms
+y no llega a 4 imágenes por segundo: en un video de 30 cuadros por segundo podría procesar solo uno
+de cada ocho. Con la exactitud empatada, la latencia
+inclina la elección hacia YOLO26n, que es el detector que usa el sistema.
+
+El aumento de datos se decidió en validación, donde quitarlo le resta 0,085 de mAP50-95 a YOLO26n,
+casi el triple del margen (Tabla~\ref{tab:augmentation}). En la prueba la diferencia se mantiene en
+0,066, aunque el F1 con el umbral elegido queda igual (0,850 contra 0,851). Es decir, el aumento no
+cambia cuántas patentes se encuentran sino lo bien que la caja las encierra, y de esa caja sale el
+recorte que lee el OCR.
 
 \begin{table}[t]
 \centering
-\caption{Comparación de detectores en el conjunto de test. Latencia media en CPU (Apple M4,
-ONNX Runtime)}
+\caption{Comparación de detectores en la partición de prueba. P, R y F1 con el umbral elegido
+en validación; latencia media en CPU (Apple M5, ONNX Runtime)}
 \label{tab:detectores}
-% ms (CPU): prototipo/resultados/latencia_detectores.csv, filas "ONNX Runtime, CPU" (medido con
-% herramientas/medir_latencia.py sobre las 133 imágenes de validación; la latencia no depende
-% del split). MB: pendiente; conviene que medir_latencia.py también guarde el tamaño del .onnx.
-\setlength{\tabcolsep}{3.5pt}
+% Exactitud: prototipo/resultados/evaluacion_publico_test.csv (precision_umbral, recall_umbral,
+% f1_umbral). Latencia: latencia_detectores.csv, filas "ONNX Runtime, CPU". En PyTorch CPU, que
+% es el motor de la app: YOLO26n 22,1 ms y Faster R-CNN 253,4 ms.
+\setlength{\tabcolsep}{3pt}
 \begin{tabular}{lcccccc}
 \toprule
-Modelo & mAP50 & mAP50-95 & P & R & ms (CPU) & MB \\
+Modelo & mAP50 & mAP50-95 & P & R & F1 & ms \\
 \midrule
-YOLOv9 (base, terceros) & \pend & \pend & \pend & \pend & 23,6 & \pend \\
-YOLO26n ajustado        & \pend & \pend & \pend & \pend & 15,8 & \pend \\
-Faster R-CNN ajustado   & \pend & \pend & \pend & \pend & \pend & \pend \\
+YOLOv9 (base)  & 0,737 & 0,351 & 0,821 & 0,752 & 0,785 & 33,7 \\
+YOLO26n        & 0,848 & 0,536 & 0,870 & 0,830 & 0,850 & 20,7 \\
+Faster R-CNN   & 0,865 & 0,522 & 0,910 & 0,863 & 0,886 & 299,1 \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-% Tabla de augmentation: opcional, entra si alcanza el espacio (si no, una oración con el número).
-% FUENTE: DE06. ESTADO: pendiente.
 \begin{table}[t]
 \centering
-\caption{Efecto del aumento de datos en YOLO26n (test)}
+\caption{Efecto del aumento de datos en YOLO26n (mAP50-95)}
 \label{tab:augmentation}
+% Validación: resultados/yolo26n_val.csv y yolo26n_sin_aumento_val.csv.
+% Prueba: evaluacion_publico_test.csv. Bitácora DE06.
 \begin{tabular}{lcc}
 \toprule
-Entrenamiento & mAP50 & mAP50-95 \\
+Entrenamiento & Validación & Prueba \\
 \midrule
-Sin aumento de datos & \pend & \pend \\
-Con aumento de datos & \pend & \pend \\
+Sin aumento de datos & 0,553 & 0,470 \\
+Con aumento de datos & 0,638 & 0,536 \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -431,21 +462,48 @@ Con aumento de datos & \pend & \pend \\
 \label{sec:res-ocr}
 % QUÉ VA:  Tabla IV: los dos motores, con y sin postproceso por formato (solo autos). Análisis: OCR genérico contra específico y cuánto suma el postproceso.
 % FUENTE:  OC05 (evaluación del OCR), DT10 (set de recortes con texto real).
-% ESTADO:  pendiente.
-\pendiente{análisis de la comparación de motores de OCR}
+% ESTADO:  escrito con la etapa 1 de DT10 (85 patentes de obs9r). Números:
+%          prototipo/resultados/evaluacion_ocr.csv (conjunto "todo DT10"); errores en
+%          evaluacion_ocr_detalle.csv; bitácora de OC05. Latencia medida en la M4: hay que
+%          repetirla en la M5 (protocolo) y actualizar la tabla.
+Para medir el OCR por separado del detector se recortaron las patentes con sus cajas reales, con
+el mismo margen que usa el sistema. Solo uno de los tres conjuntos trae el texto de cada patente:
+de sus 86 fotos salen 85 patentes de auto con el texto verificado a ojo, después de excluir dos
+motos y una caja que cortaba la patente. Como el OCR no se entrena, se usaron las tres
+particiones de ese conjunto sin riesgo de fuga. \pendiente{sumar las patentes transcriptas de la
+partición de prueba}
+
+La Tabla~\ref{tab:ocr} muestra que el OCR específico de patentes supera ampliamente al genérico:
+fast-plate-ocr lee completas 80 de las 85 patentes, con un error por carácter del 1\,\%, y tarda
+7\,ms por recorte, diez veces menos que EasyOCR. EasyOCR acierta menos del 10\,\%: muchas veces lee
+el marco de la chapa o la leyenda impresa en lugar de la patente, o pierde caracteres, y su tiempo
+es muy variable. La columna \emph{Mal} cuenta las lecturas que tienen un formato válido pero son
+incorrectas, que son las peligrosas, porque el sistema las aceptaría como buenas.
+
+La corrección por formato no le suma aciertos a fast-plate-ocr. Sus cinco errores son confusiones
+que la corrección no puede resolver: letras parecidas entre sí (W y M, G y C, N y M), un 0 leído
+como 8 en una posición de dígito y un carácter de más. Este último sí lo detecta: al no encajar en
+ningún formato, la lectura pasa a no confiable y el sistema pide que el vehículo se acerque, en
+lugar de decidir con una patente equivocada. En EasyOCR la corrección suma dos aciertos, pero
+también convierte lecturas malas en patentes con formato válido.
 
 \begin{table}[t]
 \centering
-\caption{Comparación de motores de OCR sobre recortes del test}
+\caption{Motores de OCR sobre 85 recortes de patentes de auto. Corr.: con corrección por formato;
+No conf.: lecturas sin formato; Mal: formato válido pero incorrectas. Latencia media en CPU
+(Apple M4) \pendiente{repetir latencia en la M5}}
 \label{tab:ocr}
-\begin{tabular}{llccc}
+% Fuente: prototipo/resultados/evaluacion_ocr.csv, conjunto "todo DT10".
+% Comando: .venv/bin/python herramientas/evaluar_ocr.py (desde prototipo/).
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lcccccc}
 \toprule
-Motor & Postproceso & Exacta (\%) & CER & ms/recorte \\
+Motor & Corr. & Exactas & CER & No conf. & Mal & ms \\
 \midrule
-EasyOCR        & no & \pend & \pend & \pend \\
-EasyOCR        & sí & \pend & \pend & \pend \\
-fast-plate-ocr & no & \pend & \pend & \pend \\
-fast-plate-ocr & sí & \pend & \pend & \pend \\
+EasyOCR        & no & 7,1\,\%  & 0,513 & --       & --  & 73,4 \\
+EasyOCR        & sí & 9,4\,\%  & 0,505 & 62,4\,\% & 24  & 73,4 \\
+fast-plate-ocr & no & 94,1\,\% & 0,010 & --       & --  & 7,0 \\
+fast-plate-ocr & sí & 94,1\,\% & 0,010 & 1,2\,\%  & 4   & 7,0 \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -459,37 +517,41 @@ fast-plate-ocr & sí & \pend & \pend & \pend \\
 %          Como el video se muestra "en vivo", comparar los FPS que da el sistema con los del
 %          video (ej. 30): si no llega, hay que saltear cuadros.
 % FUENTE:  pendiente: script nuevo (o extender prototipo/herramientas/medir_latencia.py).
-% ESTADO:  pendiente. Depende de elegir detector (DE12) y OCR (OC06) finales.
-\pendiente{análisis de la latencia por etapa}
+% ESTADO:  escrito con la medición de la M4 (PI12). PENDIENTE: repetir en la M5 de Martín,
+%          enchufada, y actualizar números y título de la tabla.
+% Fuente: prototipo/resultados/latencia_etapas.csv; comando
+%         .venv/bin/python herramientas/medir_latencia_etapas.py (desde prototipo/). Bitácora PI12.
+La Tabla~\ref{tab:latencia} desglosa el tiempo del sistema completo con los modelos elegidos,
+YOLO26n y fast-plate-ocr, en el mismo motor que usa la aplicación, PyTorch; por eso la detección
+no coincide con la de la Tabla~\ref{tab:detectores}, medida con ONNX Runtime
+\pendiente{y en otra máquina, hasta repetirla en la M5}. Una patente tarda unos 33\,ms
+desde que entra la imagen hasta que se decide si está autorizada. El 80\,\% de ese tiempo es la
+detección y el 20\,\%, el OCR; el recorte, la corrección por formato y la consulta a la lista de
+autorizados juntos no llegan a 0,25\,ms. Una imagen completa se procesa a unos 30 cuadros por
+segundo, el ritmo de un video común, así que el sistema puede mostrar el video como si fuera en
+vivo. En video el margen es mayor, porque el OCR solo se corre sobre los vehículos que todavía no
+tienen una decisión: en la mayoría de los cuadros el costo es solo la detección.
 
 \begin{table}[t]
 \centering
-\caption{Latencia por etapa para una patente \pendiente{hardware}}
+\caption{Latencia por etapa del sistema completo (YOLO26n y fast-plate-ocr, PyTorch en CPU,
+Apple M4) \pendiente{repetir en la M5}}
 \label{tab:latencia}
+% Fuente: prototipo/resultados/latencia_etapas.csv (133 imágenes, 137 patentes, 3 pasadas).
 \begin{tabular}{lcc}
 \toprule
 Etapa & Media (ms) & p95 (ms) \\
 \midrule
-Detección                  & \pend & \pend \\
-Recorte y preprocesado     & \pend & \pend \\
-OCR                        & \pend & \pend \\
-Postproceso por formato    & \pend & \pend \\
-Validación                 & \pend & \pend \\
+Detección                  & 26,5 & 32,6 \\
+Recorte                    & 0,03 & 0,08 \\
+OCR                        & 6,5  & 6,8  \\
+Corrección por formato     & 0,01 & 0,01 \\
+Validación                 & 0,18 & 0,22 \\
 \midrule
-Total                      & \pend & \pend \\
+Total por patente          & 33,0 & 39,3 \\
 \bottomrule
 \end{tabular}
 \end{table}
-
-% -------------------------------------------------------------------------------------
-\subsection{Evaluación en video}
-\label{sec:res-video}
-% QUÉ VA:  porcentaje de vehículos bien decididos, un solo cuadro contra votación, cuadros y
-%          segundos hasta la decisión, cuántos terminaron en "acérquese", FPS del sistema.
-% FUENTE:  PI06 (evaluación de punta a punta), DT08/DT09 (videos propios anotados).
-% ESTADO:  DEPENDE DE GRABAR VIDEOS PROPIOS. Si no llegan, se saca esta subsección y pasa a
-%          limitaciones y trabajo futuro.
-\pendiente{depende de los videos propios; si no hay, se saca}
 
 % -------------------------------------------------------------------------------------
 \subsection{Análisis de errores}
@@ -499,8 +561,36 @@ Total                      & \pend & \pend \\
 %          ejemplos. Patentes propias o difuminadas. Si hay videos de noche: comparar día contra
 %          noche con iluminación.
 % FUENTE:  DE11 (análisis de errores), DE10 (robustez por condición, si hay set propio).
-% ESTADO:  pendiente.
-\pendiente{errores agrupados por causa, con figura de ejemplos}
+% ESTADO:  escrito con los pesos de la M4 (DE11). PENDIENTE: repetir con los pesos de la M5 (ver
+%          docs/pendientes-m5.md) y actualizar conteos y figura.
+% Fuente: prototipo/resultados/errores_detector_test.csv, prototipo/datos/errores/causas_de11.csv;
+%         figura: herramientas/analizar_errores.py. Bitácoras DE11 y OC05.
+Para entender dónde falla el detector se revisaron a ojo sus 40 errores en la partición de prueba
+y se agruparon por causa \pendiente{conteos con el modelo de la M4; repetir con el de la M5}. Casi la
+mitad, 19, son problemas de las etiquetas y no del modelo. En una foto, una sola caja real abarca
+una pila de cinco patentes y el modelo marca cada una por separado (Fig.~\ref{fig:errores}a); en
+otras, la caja real cubre todo el paragolpes o el frente del auto (Fig.~\ref{fig:errores}b). Además,
+el modelo encuentra tres patentes reales que no tienen caja y que cuentan como falsos positivos
+(Fig.~\ref{fig:errores}c). Estas etiquetas no se corrigieron, para no modificar la partición de
+prueba, así que las métricas de la Tabla~\ref{tab:detectores} subestiman al detector.
+
+De los 21 errores que sí son del modelo, la causa principal es la distancia: nueve patentes de menos
+de 65 píxeles de ancho, varias de 10 a 25 píxeles en fotos de 3000 o 4000
+(Fig.~\ref{fig:errores}d). En la barrera el vehículo se acerca a la cámara, así que es el caso que
+menos preocupa. Siguen cuatro patentes que el modelo encuentra con una confianza bajo el umbral,
+cuatro tapadas o muy de costado (Fig.~\ref{fig:errores}e) y dos en sombra
+(Fig.~\ref{fig:errores}f). En el OCR, los errores de fast-plate-ocr son letras parecidas entre sí
+(Fig.~\ref{fig:errores}g) y un 0 leído como 8 (Fig.~\ref{fig:errores}h).
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figuras/errores.png}
+\caption{Ejemplos de errores. En verde, la caja real; en rojo, la del detector. (a)--(c) Problemas de
+la etiqueta: una caja para cinco patentes, una caja que cubre el auto y una patente sin etiquetar.
+(d)--(f) Errores del detector: patente lejana, de costado y en sombra. (g)--(h) Errores de
+fast-plate-ocr.}
+\label{fig:errores}
+\end{figure*}
 
 % =====================================================================================
 \section{Conclusiones}
@@ -510,26 +600,47 @@ Total                      & \pend & \pend \\
 %   1. Cuánto mejora el ajuste fino frente a la línea base YOLOv9.
 %   2. Balance exactitud/latencia entre una etapa (YOLO26) y dos etapas (Faster R-CNN).
 %   3. OCR específico de patentes contra OCR genérico.
-%   4. Cuánto suma el postproceso por formato argentino.
+%   4. La corrección por formato no suma aciertos a fast-plate-ocr, pero frena lecturas con
+%      caracteres de más (pasan a no confiables en vez de equivocadas).
 %   5. Que el sistema corre en una laptop sin GPU, con X ms por patente.
 %   6. Cuánto suma la votación entre cuadros (si hay videos).
 %   7. Cómo rinde de noche con iluminación frente a de día.
-%   8. Limitaciones y trabajo futuro: varios vehículos, cámara real conectada, motos.
+%   (Limitaciones y trabajo futuro van en la presentación, no en el paper: decisión de Gonzalo.)
 % ESTADO:  se escribe cuando estén los resultados.
+% Cada conclusión cita su número; fuentes en las tablas de la Sección III.
+Se desarrolló un prototipo de control de acceso vehicular que detecta, lee y valida patentes
+argentinas con modelos abiertos en una laptop sin GPU. De los experimentos se desprenden las
+siguientes conclusiones:
 \begin{enumerate}
-  \item \pendiente{conclusión 1}
-  \item \pendiente{conclusión 2}
-  \item \pendiente{conclusión 3}
-  \item \pendiente{conclusión 4}
-  \item \pendiente{conclusión 5}
+  \item \emph{El ajuste fino con patentes argentinas es lo que más aporta.} Los dos detectores
+        propios superan al modelo de terceros por más de 0,17 de mAP50-95 en la partición de prueba
+        (0,536 y 0,522 contra 0,351) y encuentran entre 12 y 17 patentes más de las 153.
+  \item \emph{Para este problema, un detector de una etapa alcanza.} YOLO26n y Faster R-CNN quedan
+        empatados en exactitud, con una diferencia de mAP50-95 de 0,014, menor que la variación entre
+        corridas, pero Faster R-CNN es unas 14 veces más lento en CPU (299 contra 21\,ms) y no podría
+        seguir un video de 30 cuadros por segundo. Por eso el sistema usa YOLO26n.
+  \item \emph{El aumento de datos mejora el ajuste de la caja, no la cantidad de patentes
+        encontradas.} Quitarlo le resta 0,085 de mAP50-95 en validación y 0,066 en prueba, con el
+        mismo F1. Una caja más ajustada importa porque de ella sale el recorte que lee el OCR.
+  \item \emph{Un OCR específico de patentes supera por mucho a uno genérico.} fast-plate-ocr lee
+        completas el 94,1\,\% de las patentes, con un error por carácter del 1\,\% y 7\,ms por
+        recorte; EasyOCR no llega al 10\,\% y tarda diez veces más.
+  \item \emph{La corrección por formato no suma aciertos, pero hace más seguro al sistema.} Los
+        errores de fast-plate-ocr son letras parecidas entre sí, que la corrección no puede
+        resolver; lo que sí hace es descartar las lecturas que no encajan en ningún formato, que
+        pasan a pedir que el vehículo se acerque en lugar de decidir con una patente equivocada.
+  \item \emph{El sistema completo puede funcionar en vivo en una laptop.} Una patente tarda unos
+        33\,ms desde que entra la imagen hasta la decisión, el 80\,\% en la detección, lo que da unos
+        30 cuadros por segundo \pendiente{confirmar en la M5}.
+  \item \emph{Las métricas subestiman al detector.} Casi la mitad de sus errores en la partición de
+        prueba (19 de 40) se deben a etiquetas mal hechas o faltantes. Entre los errores propios del
+        modelo, el más común es la patente lejana, que en una barrera se resuelve cuando el vehículo
+        se acerca.
 \end{enumerate}
 
-\pendiente{limitaciones y trabajo futuro}
 
 % =====================================================================================
-% Referencias: van en referencias.bib. Hacen falta al menos 5 citadas en el texto.
-% Mientras el texto no esté escrito, \nocite las muestra igual para ver cómo quedan.
-\nocite{*}
+% Referencias: van en referencias.bib. Solo aparecen las citadas en el texto (hacen falta 5 o más).
 \bibliographystyle{IEEEtran}
 \bibliography{referencias}
 

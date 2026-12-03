@@ -55,8 +55,7 @@
 % =====================================================================================
 \begin{document}
 
-\title{Control de acceso vehicular con detección y lectura de patentes argentinas en video
-\pendiente{título definitivo}}
+\title{Sistema de control de acceso vehicular}
 
 \author{
 \IEEEauthorblockN{Martín Birman, Gonzalo Castro, Matías Bovio}
@@ -90,24 +89,61 @@ detección de objetos, reconocimiento de patentes, OCR, YOLO, control de acceso
 %      tiempos de espera, registro de entradas). Qué es un sistema ALPR en una o dos líneas.
 %   2. Caso real (OBLIGATORIO, de 2018 en adelante): peajes sin barreras (free flow) de AUSA en
 %      las autopistas porteñas. Paseo del Bajo desde 2019, Illia en 2023, Perito Moreno desde el
-%      1/11/2025. Los pórticos fotografían la patente y buscan el TelePASE; con "TelePASE por
+%      1/11/2025. Las cámaras sobre la calzada fotografían la patente y buscan el TelePASE; con "TelePASE por
 %      patente" la patente es el único identificador, y la multa también se labra por patente.
 %      Citas: gcba2024peritomoreno, lanacion2025cabinas, iprofesional2025telepase.
-%      Diferencia con nuestro trabajo: ellos usan pórticos con hardware dedicado y vehículos
+%      Diferencia con nuestro trabajo: ellos usan cámaras y hardware dedicados y vehículos
 %      en movimiento; nosotros una cámara, una laptop y modelos abiertos, con barrera.
 %      Laroca et al. 2018 y 2021 quedan como respaldo técnico (ALPR con YOLO).
 %   3. Qué tiene de particular el caso argentino: dos formatos (viejo ABC 123 y Mercosur
-%      AB 123 CD), autos y motos.
+%      AB 123 CD). Solo autos: las motos quedan como trabajo futuro.
 %   4. Objetivo del trabajo y aportes, en una lista corta.
 %   5. Organización del resto del paper (una oración).
 % FUENTE:  README.md (sección Alcance), docs/decisiones.md (2026-11-16, tema y enfoque).
 % ESTADO:  se puede escribir ya, salvo el caso real (hay que buscarlo).
 
-\pendiente{contexto del problema}
+En la entrada de un estacionamiento privado, la barrera suele abrirla una persona que mira el
+vehículo y decide si puede pasar, o el propio conductor con una tarjeta o un control. Las dos
+opciones tienen costos: un operador en cada turno, demoras en la fila y entradas que no quedan
+registradas. Leer la patente con una cámara resuelve las tres cosas, porque la patente ya
+identifica al vehículo y no hace falta entregar nada al conductor. Es la idea de los sistemas de
+reconocimiento automático de patentes (ALPR), que se apoyan en la detección de objetos con redes
+neuronales para ubicar la patente y en un OCR para leerla \cite{laroca2018robust,laroca2021efficient}.
 
-\pendiente{caso real de 2018 en adelante, con cita}
+En Buenos Aires esta tecnología ya está en uso a gran escala. Las autopistas que administra AUSA
+cobran el peaje sin barreras: el Paseo del Bajo funciona así desde su inauguración en 2019, la
+Illia se sumó en 2023 y el peaje de Parque Avellaneda de la Perito Moreno quedó exclusivamente
+automático en noviembre de 2025 \cite{lanacion2025cabinas}. En cada punto de cobro, una cámara
+ubicada sobre la calzada fotografía la patente y una antena busca el dispositivo TelePASE para
+registrar el paso
+\cite{gcba2024peritomoreno}. También se puede adherir solo con la patente, sin
+dispositivo, y a quien pasa sin TelePASE se lo multa a partir de la lectura de su patente
+\cite{iprofesional2025telepase,lanacion2025cabinas}. Estos sistemas usan hardware dedicado y
+software propietario; este trabajo busca la misma función con una sola cámara, una laptop sin GPU
+y modelos abiertos.
 
-\pendiente{objetivo y aportes del trabajo}
+El caso argentino tiene una particularidad: conviven dos formatos de patente, el anterior
+(\texttt{ABC 123}) y el Mercosur (\texttt{AB 123 CD}). Los modelos abiertos de lectura de patentes
+se entrenan con placas de muchos países, así que no aprovechan esa estructura. Saber que cada
+posición admite solo letras o solo dígitos permite corregir los errores típicos del OCR, como
+confundir un 8 con una B.
+
+El objetivo del trabajo es un prototipo de control de acceso que detecta la patente en video, la
+lee y decide si el vehículo está autorizado. Sus aportes son:
+\begin{itemize}
+  \item un conjunto de 887 fotos de patentes argentinas sin copias entre particiones, armado a
+        partir de tres conjuntos públicos;
+  \item la comparación de un detector de una etapa (YOLO26) con uno de dos etapas
+        (Faster R-CNN), ajustados con ese conjunto, frente a un modelo de terceros sin ajustar;
+  \item la comparación de un OCR genérico con uno específico de patentes, con y sin la
+        corrección por formato argentino;
+  \item un sistema completo que procesa el video al ritmo en que se reproduce en una laptop, con
+        la latencia de cada etapa medida.
+\end{itemize}
+
+La Sección~\ref{sec:metodologia} describe el alcance, los datos, el sistema y los modelos; la
+Sección~\ref{sec:resultados} presenta los resultados y la Sección~\ref{sec:conclusiones}, las
+conclusiones.
 
 % =====================================================================================
 \section{Metodología}
@@ -125,7 +161,17 @@ detección de objetos, reconocimiento de patentes, OCR, YOLO, control de acceso
 %          Corto: un párrafo.
 % FUENTE:  README.md (Alcance) y docs/decisiones.md (2026-12-02, alcance ampliado).
 % ESTADO:  se puede escribir ya.
-\pendiente{escenario y supuestos}
+El sistema está pensado para la entrada de un estacionamiento con barrera. Una cámara fija apunta
+al carril por donde se acerca un único vehículo, despacio y de frente o de atrás. Funciona de día
+y de noche; de noche se supone una luz que ilumina la patente, como la que suele tener una barrera
+real. Solo se leen patentes argentinas de autos, en sus dos formatos vigentes: el anterior
+(\texttt{ABC 123}) y el Mercosur (\texttt{AB 123 CD}). Las motos quedan fuera porque ninguno de los
+conjuntos de datos disponibles las incluye.
+
+La entrada es un video grabado que se procesa al ritmo en que se reproduce, como si viniera de una
+cámara en vivo. Por eso la velocidad del sistema en una laptop sin GPU es parte de los resultados.
+Quedan fuera del alcance las escenas con varios vehículos a la vez, la conexión a una cámara real y
+el control físico de la barrera.
 
 % -------------------------------------------------------------------------------------
 \subsection{Conjunto de datos}
@@ -140,7 +186,29 @@ detección de objetos, reconocimiento de patentes, OCR, YOLO, control de acceso
 % FUENTE:  docs/decisiones.md (2026-11-18, datasets), prototipo/notebooks/01_dataset.ipynb,
 %          prototipo/datos_entrenamiento/dataset_patentes/resumen.csv (Tabla I).
 % ESTADO:  se puede escribir ya. La Tabla I tiene números reales.
-\pendiente{origen, limpieza y split del dataset}
+% Números: salida ejecutada de prototipo/datos_entrenamiento/01_dataset_ejecutado.ipynb
+% (937 leídas, 887 distintas, 9 pares por hash, 1041 patentes, 0 motos) y resumen.csv.
+El detector se entrenó con tres conjuntos públicos de Roboflow Universe con patentes argentinas
+\cite{rf_xenon,rf_8aydr,rf_obs9r}. Se eligieron después de recortar y leer a ojo sus patentes,
+porque el nombre de un conjunto no garantiza el país: dos conjuntos llamados simplemente
+``patentes'' resultaron ser de Chile y no se usaron. También se descartaron otros con patentes
+ilegibles de cámaras de tránsito, con mezcla de países o tan preprocesados que ya no queda la foto
+original. La versión de cada conjunto se fijó a mano para que el dataset
+no cambie si el autor publica una nueva.
+
+Las etiquetas se unificaron en una sola clase, \emph{patente}; las que venían como polígono se
+convirtieron en la caja que las encierra. Varias versiones de Roboflow traen el aumento de datos
+ya aplicado, es decir, la misma foto repetida con cambios. Si una copia cae en entrenamiento y otra
+en prueba, el modelo se evalúa con fotos que ya vio. Por eso se dejó una sola copia de cada foto,
+con dos criterios: el mismo nombre original de Roboflow y un \emph{hash} perceptual de 256 bits
+(dHash), que considera iguales dos imágenes que difieren en 15 bits o menos. Un \emph{hash} de 64
+bits resultó demasiado grueso: agrupaba como copias fotos distintas tomadas por una misma cámara
+fija. De 937 imágenes quedaron 887 fotos distintas, con 1041 patentes etiquetadas.
+
+Por último, cada conjunto se dividió por separado en 70\,\% para entrenamiento, 15\,\% para
+validación y 15\,\% para prueba, con semilla fija (Tabla~\ref{tab:dataset}). Así las tres
+fuentes aparecen en todas las particiones. No se usaron las particiones originales de Roboflow,
+porque cada autor las armó a su manera y sin controlar estas copias.
 
 \begin{table}[t]
 \centering
@@ -172,7 +240,36 @@ Total & 620 & 133 & 134 & 887 \\
 % FUENTE:  prototipo/README.md, prototipo/contratos.py, prototipo/postproceso.py,
 %          specs PI03 (tracking), PI04 (votación), PI09 (estados).
 % ESTADO:  imagen fija: se puede escribir. Tracking y votación: dependen de PI03 y PI04.
-\pendiente{descripción del pipeline y de los estados}
+% Detalles: prototipo/contratos.py (interfaces), pipeline.py (recorte con 5 % de margen),
+% postproceso.py (plantillas, MAX_CORRECCIONES = 2, empate = no confiable), validacion.py.
+La Fig.~\ref{fig:pipeline} muestra las etapas por las que pasa cada cuadro del video. El detector
+devuelve las cajas de las patentes y cada una se recorta con un margen del 5\,\%, porque una caja
+justa a veces corta el borde del primer o del último carácter. El recorte pasa al OCR, cuyo texto
+se corrige según el formato argentino. En video, cada vehículo se sigue entre cuadros y sus
+lecturas se combinan por votación \pendiente{método de tracking y regla de votación (PI03, PI04)}.
+La lectura final se compara con la lista de autorizados por coincidencia exacta, para no dejar
+pasar una patente parecida, y cada decisión queda registrada con la hora, la patente, la confianza
+y el resultado.
+
+Las etapas se comunican a través de tres interfaces fijas: una para detectar, una para leer y una
+para validar. El sistema recibe cada módulo como parámetro, así que se puede cambiar YOLO26 por
+Faster R-CNN, o EasyOCR por fast-plate-ocr, sin tocar el resto. Eso permite que todas las
+comparaciones de la Sección~\ref{sec:resultados} se hagan sobre el mismo sistema.
+
+La corrección por formato aprovecha que cada posición de una patente admite solo letras o solo
+dígitos: \texttt{LLLDDD} en el formato anterior y \texttt{LLDDDLL} en el Mercosur. Primero se
+pasa el texto a mayúsculas y se descarta lo que está impreso en la chapa, como
+``REPÚBLICA ARGENTINA''. Después, si en una posición de letra aparece un dígito parecido, o al
+revés, se lo reemplaza (0 por O, 8 por B, 5 por S, entre otros). Se aceptan hasta dos
+reemplazos; con más, o si el texto encaja igual de bien en los dos formatos, la lectura se
+considera no confiable.
+
+Lo que ve el conductor resume el estado de la decisión. Mientras se juntan lecturas se muestra
+\emph{Leyendo}. Si pasan varios cuadros sin una lectura confiable, o la patente se ve demasiado
+chica, se pide \emph{Acérquese a la cámara}: el sistema nunca deniega el paso por no poder leer.
+Cuando la votación llega a una lectura confiable, se muestra \emph{Permitido} o \emph{Denegado}.
+En un video grabado nadie reacciona a estos mensajes; se muestran para ver cómo se comportaría el
+sistema en la barrera.
 
 \begin{figure*}[t]
 \centering
@@ -189,8 +286,9 @@ Total & 620 & 133 & 134 & 887 \\
   \draw[arr] (ocr) -- (pos); \draw[arr] (pos) -- (vot); \draw[arr] (vot) -- (val);
   \draw[arr] (val) -- (out);
 \end{tikzpicture}
-\caption{Etapas del sistema. En azul, las etapas con modelos de deep learning.
-\pendiente{revisar cuando estén tracking y votación}}
+\caption{Etapas del sistema para cada cuadro del video. En azul, las etapas con modelos de
+\emph{deep learning}; en gris, las basadas en reglas. \pendiente{revisar cuando estén tracking y
+votación}}
 \label{fig:pipeline}
 \end{figure*}
 
@@ -209,9 +307,34 @@ Total & 620 & 133 & 134 & 887 \\
 %              lenguaje (motivos en decisiones.md).
 % FUENTE:  docs/decisiones.md (2026-11-18, detectores y motores de OCR).
 % ESTADO:  se puede escribir ya.
-\pendiente{detectores elegidos y descartados, con el porqué}
+% Modelos exactos: prototipo/deteccion.py (yolo-v9-t-640-license-plate-end2end),
+% prototipo/ocr.py (cct-s-v2-global-model), prototipo/modelos/yolo26n_patentes.json.
+\emph{Detección.} Se compararon dos arquitecturas ajustadas con el dataset de la
+Sección~\ref{sec:dataset}, las dos partiendo de pesos preentrenados en COCO \cite{lin2014coco}:
+YOLO26 \cite{jocher2026yolo26}, de una etapa, y Faster R-CNN \cite{ren2017fasterrcnn}, de dos
+etapas \pendiente{backbone de Faster R-CNN}. El contraste entre una y dos etapas es el que más
+interesa para este problema: la segunda etapa refina cada propuesta y puede ganar exactitud en
+objetos chicos, a cambio de más tiempo por imagen. De YOLO26 se usó la variante nano, porque la
+aplicación corre en una laptop sin GPU. Se lo prefirió a YOLO11 porque es su sucesor con la misma
+interfaz, el fabricante lo reporta más rápido en CPU (38,9 contra 56,1\,ms en la versión nano) y
+trae una asignación de etiquetas pensada para objetos chicos, como una patente vista de lejos. Esas
+cifras son del fabricante; la latencia propia se mide en la Sección~\ref{sec:resultados}.
+Se descartaron los detectores basados en \emph{transformers}, como RT-DETR y RF-DETR, por ser más
+pesados en CPU.
 
-\pendiente{motores de OCR elegidos y descartados, con el porqué}
+Como línea base se usó un YOLOv9 \cite{wang2024yolov9} ya entrenado por terceros con patentes de
+muchos países \cite{openimagemodels}, sin ajustarlo. Compararlo con los modelos propios muestra
+cuánto aporta el ajuste fino con patentes argentinas.
+
+\emph{Lectura de caracteres.} Se compararon un OCR genérico y uno específico de patentes, los dos
+capaces de correr en CPU. EasyOCR \cite{easyocr} primero detecta líneas de texto en el recorte y
+después las lee con una red recurrente. fast-plate-ocr \cite{fastplateocr} recibe la patente
+entera y devuelve todos sus caracteres de una vez; se usó su modelo global, entrenado con patentes
+de muchos países. Los dos quedan detrás de la misma interfaz, así que se pueden intercambiar sin
+tocar el resto del sistema. Se descartaron Tesseract, que rinde mal en fotos de patentes; PaddleOCR,
+por lo pesado de su instalación; ajustar un lector como TrOCR o PARSeq, porque el OCR es la parte
+complementaria del trabajo y no daba el tiempo; y los modelos de visión y lenguaje, demasiado
+lentos para la laptop.
 
 % -------------------------------------------------------------------------------------
 \subsection{Entrenamiento y protocolo de evaluación}
@@ -225,7 +348,30 @@ Total & 620 & 133 & 134 & 887 \\
 % FUENTE:  prototipo/notebooks/02_yolo26.ipynb, prototipo/corridas/*/args.yaml,
 %          specs DE02 (protocolo), DE07 (script de evaluación), DE08 (latencia).
 % ESTADO:  YOLO26 se puede escribir. Faster R-CNN depende de DE05.
-\pendiente{configuración de entrenamiento y métricas}
+% Fuente: prototipo/corridas/yolo26n/args.yaml, notebook 02 ejecutado, resultados/yolo26n_val.csv
+% (90 épocas corridas, mejor época 70, 54,2 min en MPS), modelos/yolo26n_patentes.json (umbral 0,55),
+% herramientas/medir_latencia.py (10 corridas de calentamiento, ONNX Runtime).
+YOLO26n se ajustó con imágenes llevadas a 640 píxeles de lado, en lotes de 16, durante un máximo de
+100 épocas, sobre la GPU de una Mac con chip M4. El aumento de datos fue el que trae Ultralytics
+por defecto: mosaico de cuatro imágenes (desactivado en las últimas 10 épocas), espejado
+horizontal, cambios de color, escala y posición, y borrado de regiones al azar. El espejado invierte
+el texto de la patente, pero no su forma, que es lo único que necesita el detector. El entrenamiento
+se corta si el mAP50-95 en validación no mejora durante 20 épocas; con esa regla se detuvo en la
+época 90 y se conservaron los pesos de la época 70, que tuvo el mejor valor, después de 54 minutos.
+\pendiente{configuración de Faster R-CNN (DE05)}
+
+Todas las decisiones de ajuste se tomaron mirando solo la partición de validación: la época, el
+corte temprano y el umbral de confianza del detector. Para el umbral se probaron valores entre
+0,05 y 0,95 y se eligió el de mayor F1, contando como acierto una caja que se superpone al menos
+en un 50\,\% con la real; resultó 0,55. La partición de prueba se usó una sola vez, al final, con
+el mismo script de evaluación para todos los modelos.
+
+Para el detector se informan la precisión, el recall, el mAP50 y el mAP50-95. Este último premia
+las cajas ajustadas, que importan porque el OCR lee lo que queda adentro. Para el OCR se informan
+el porcentaje de patentes leídas completas sin error y la tasa de error por carácter (CER). La
+latencia se mide en milisegundos por imagen, con las imágenes ya cargadas en memoria, después de
+10 corridas de calentamiento y con el hardware anotado. Para comparar detectores entre sí, todos
+corren con el mismo motor de inferencia, ONNX Runtime.
 
 % =====================================================================================
 \section{Resultados y análisis}
@@ -246,15 +392,19 @@ Total & 620 & 133 & 134 & 887 \\
 
 \begin{table}[t]
 \centering
-\caption{Comparación de detectores en el conjunto de test}
+\caption{Comparación de detectores en el conjunto de test. Latencia media en CPU (Apple M4,
+ONNX Runtime)}
 \label{tab:detectores}
+% ms (CPU): prototipo/resultados/latencia_detectores.csv, filas "ONNX Runtime, CPU" (medido con
+% herramientas/medir_latencia.py sobre las 133 imágenes de validación; la latencia no depende
+% del split). MB: pendiente; conviene que medir_latencia.py también guarde el tamaño del .onnx.
 \setlength{\tabcolsep}{3.5pt}
 \begin{tabular}{lcccccc}
 \toprule
 Modelo & mAP50 & mAP50-95 & P & R & ms (CPU) & MB \\
 \midrule
-YOLOv9 (base, terceros) & \pend & \pend & \pend & \pend & \pend & \pend \\
-YOLO26n ajustado        & \pend & \pend & \pend & \pend & \pend & \pend \\
+YOLOv9 (base, terceros) & \pend & \pend & \pend & \pend & 23,6 & \pend \\
+YOLO26n ajustado        & \pend & \pend & \pend & \pend & 15,8 & \pend \\
 Faster R-CNN ajustado   & \pend & \pend & \pend & \pend & \pend & \pend \\
 \bottomrule
 \end{tabular}
@@ -279,8 +429,7 @@ Con aumento de datos & \pend & \pend \\
 % -------------------------------------------------------------------------------------
 \subsection{Lectura de caracteres}
 \label{sec:res-ocr}
-% QUÉ VA:  Tabla IV: los dos motores, con y sin postproceso por formato, autos y motos aparte
-%          si hay motos. Análisis: OCR genérico contra específico y cuánto suma el postproceso.
+% QUÉ VA:  Tabla IV: los dos motores, con y sin postproceso por formato (solo autos). Análisis: OCR genérico contra específico y cuánto suma el postproceso.
 % FUENTE:  OC05 (evaluación del OCR), DT10 (set de recortes con texto real).
 % ESTADO:  pendiente.
 \pendiente{análisis de la comparación de motores de OCR}

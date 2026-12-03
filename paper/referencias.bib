@@ -1,6 +1,6 @@
 % Referencias del paper. Hacen falta al menos 5 citadas en el texto.
-% Antes de entregar: verificar cada entrada (autores, año, páginas) contra la fuente original.
-% Las de software (Ultralytics, EasyOCR, fast-plate-ocr, open-image-models) llevan la versión
+% Verificadas el 2026-12-03 contra DBLP, arXiv, Springer y las páginas de los autores.
+% Las de software (EasyOCR, fast-plate-ocr, open-image-models) apuntan a su repositorio y llevan la versión
 % que figura en prototipo/requirements.txt.
 
 % ---------------- Detección ----------------
@@ -18,16 +18,21 @@
 @inproceedings{wang2024yolov9,
   author    = {Wang, Chien-Yao and Yeh, I-Hau and Liao, Hong-Yuan Mark},
   title     = {{YOLOv9}: Learning What You Want to Learn Using Programmable Gradient Information},
-  booktitle = {European Conference on Computer Vision (ECCV)},
+  booktitle = {Computer Vision -- ECCV 2024},
+  series    = {Lecture Notes in Computer Science},
+  volume    = {15089},
+  publisher = {Springer},
+  doi       = {10.1007/978-3-031-72751-1_1},
   year      = {2024}
 }
 
-@misc{ultralytics2025yolo26,
-  author       = {{Ultralytics}},
-  title        = {{YOLO26}},
-  howpublished = {\url{https://docs.ultralytics.com/models/yolo26/}},
-  note         = {Biblioteca ultralytics 8.4.215. Verificar autores y año de la cita recomendada},
-  year         = {2025}
+@misc{jocher2026yolo26,
+  author       = {Jocher, Glenn and Qiu, Jing and Liu, Mengyu and Lyu, Shuai and Akyon, Fatih Cagatay
+                  and Kalfaoglu, Muhammet Esat},
+  title        = {Ultralytics {YOLO26}: Unified Real-Time End-to-End Vision Models},
+  howpublished = {arXiv:2606.03748},
+  doi          = {10.48550/arXiv.2606.03748},
+  year         = {2026}
 }
 
 @inproceedings{lin2014coco,
@@ -40,14 +45,15 @@
 }
 
 % ---------------- Lectura de patentes (ALPR) ----------------
-% Candidatos para el "caso real de 2018 en adelante" de la introducción. Son trabajos aplicados;
-% conviene sumar además un sistema en uso real (estacionamiento, peaje, municipio).
+% Respaldo técnico de la introducción (el caso real es el de AUSA, más abajo).
 
 @inproceedings{laroca2018robust,
   author    = {Laroca, Rayson and Severo, Evair and Zanlorensi, Luiz A. and Oliveira, Luiz S. and
                Gon{\c{c}}alves, Gabriel Resende and Schwartz, William Robson and Menotti, David},
   title     = {A Robust Real-Time Automatic License Plate Recognition Based on the {YOLO} Detector},
   booktitle = {International Joint Conference on Neural Networks (IJCNN)},
+  pages     = {1--10},
+  doi       = {10.1109/IJCNN.2018.8489629},
   year      = {2018}
 }
 
@@ -60,12 +66,13 @@
   volume  = {15},
   number  = {4},
   pages   = {483--503},
+  doi     = {10.1049/itr2.12030},
   year    = {2021}
 }
 
 % ---------------- Caso real: peajes sin barreras de AUSA (Buenos Aires) ----------------
 % Elegido como el caso real de la introducción (2018 en adelante). Fuentes leídas el 2026-12-02.
-% gcba2024: fuente oficial, explica que los pórticos fotografían la patente y buscan el TelePASE.
+% gcba2024: fuente oficial, explica que las cámaras fotografían la patente y buscan el TelePASE.
 % lanacion2025: fechas (Paseo del Bajo 2019, Illia 2023, Perito Moreno 1/11/2025) y fiscalización
 %               por lectura automática de patente.
 % iprofesional2025: "TelePASE por patente", donde la patente es el único identificador.
@@ -127,7 +134,10 @@
   author    = {Zhang, Yifu and Sun, Peize and Jiang, Yi and Yu, Dongdong and Weng, Fucheng and
                Yuan, Zehuan and Luo, Ping and Liu, Wenyu and Wang, Xinggang},
   title     = {{ByteTrack}: Multi-Object Tracking by Associating Every Detection Box},
-  booktitle = {European Conference on Computer Vision (ECCV)},
+  booktitle = {Computer Vision -- ECCV 2022},
+  series    = {Lecture Notes in Computer Science},
+  publisher = {Springer},
+  doi       = {10.1007/978-3-031-20047-2_1},
   year      = {2022}
 }
 

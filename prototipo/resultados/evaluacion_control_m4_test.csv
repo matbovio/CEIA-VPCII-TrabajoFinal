@@ -1,0 +1,2 @@
+modelo,conjunto,split,imagenes,patentes,precision,recall,mAP50,mAP50-95,umbral,vp,fp,fn,precision_umbral,recall_umbral,f1_umbral,pesos,dispositivo,equipo
+yolo26n,control_m4,test,134,153,0.8878,0.8431,0.8453,0.5574,0.55,126,13,27,0.9065,0.8235,0.863,yolo26n_patentes.pt,cpu,Apple M4

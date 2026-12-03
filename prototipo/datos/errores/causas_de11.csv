@@ -1,0 +1,41 @@
+error,causa,detalle
+e01,confianza bajo el umbral,"patente sucia y en ángulo; el modelo la encuentra con 0,15"
+e02,etiqueta mal hecha,segunda caja real floja sobre la misma patente
+e03,patente sin etiquetar,el modelo encuentra una patente real que no tiene caja
+e04,confianza bajo el umbral,"patente clara; el modelo la encuentra con 0,23"
+e05,patente sin etiquetar,el modelo encuentra una patente real que no tiene caja
+e06,patente lejana,24 px de ancho y borrosa
+e07,etiqueta mal hecha,una sola caja real para una pila de cinco patentes; el modelo marca cada una
+e08,etiqueta mal hecha,una sola caja real para una pila de cinco patentes; el modelo marca cada una
+e09,etiqueta mal hecha,una sola caja real para una pila de cinco patentes; el modelo marca cada una
+e10,etiqueta mal hecha,una sola caja real para una pila de cinco patentes; el modelo marca cada una
+e11,etiqueta mal hecha,una sola caja real para una pila de cinco patentes; el modelo marca cada una
+e12,etiqueta mal hecha,una sola caja real para una pila de cinco patentes; el modelo marca cada una
+e13,etiqueta mal hecha,la caja real cubre todo el paragolpes; la del modelo es la patente
+e14,etiqueta mal hecha,la caja real cubre todo el paragolpes; la del modelo es la patente
+e15,patente sin etiquetar,patente lejana en una foto oscura que no tiene caja
+e16,patente lejana,58 px de ancho y foto oscura
+e17,etiqueta mal hecha,la caja real cubre casi toda la foto; la del modelo es la patente
+e18,etiqueta mal hecha,la caja real cubre casi toda la foto; la del modelo es la patente
+e19,patente oscura o borrosa,"patente en sombra; el modelo la encuentra con 0,04"
+e20,etiqueta mal hecha,la caja real cubre todo el frente del auto
+e21,patente lejana,63 px de ancho
+e22,caja del modelo mal ajustada,el modelo marca una caja que abarca la patente y el baúl
+e23,confianza bajo el umbral,"la caja ajustada sale con 0,49"
+e24,confianza bajo el umbral,"patente chica; el modelo la encuentra con 0,51"
+e25,patente tapada o de costado,segunda patente cortada por otro auto
+e26,moto,patente de moto (fuera del alcance)
+e27,etiqueta mal hecha,dos cajas reales sobre la misma patente detrás del burro
+e28,etiqueta mal hecha,dos cajas reales sobre la misma patente detrás del burro
+e29,patente oscura o borrosa,"foto oscura; el modelo la encuentra con 0,29"
+e30,etiqueta mal hecha,"caja real floja: la del modelo queda en IoU 0,498"
+e31,etiqueta mal hecha,"caja real floja: la del modelo queda en IoU 0,498"
+e32,patente tapada o de costado,patente cortada en el borde y borrosa
+e33,patente tapada o de costado,patente muy en ángulo en el costado de una camioneta
+e34,patente lejana,57 px en una foto de 4032 px
+e35,patente lejana,27 px en una foto de 3024 px
+e36,patente lejana,24 px en una foto de 3024 px
+e37,patente lejana,14 px en una foto de 3024 px
+e38,patente lejana,11 px en una foto de 3024 px
+e39,patente lejana,21 px en una foto de 2560 px
+e40,patente tapada o de costado,patente vista muy de costado

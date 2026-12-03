@@ -1,0 +1,8 @@
+etapa,mediciones,ms_media,ms_mediana,ms_p95,fps,detector,ocr,equipo
+Detección,399,26.504,26.243,32.6,,"YOLO26n, PyTorch CPU","fast-plate-ocr cct-s-v2-global-model, CPU",Apple M4
+Recorte,411,0.026,0.017,0.078,,"YOLO26n, PyTorch CPU","fast-plate-ocr cct-s-v2-global-model, CPU",Apple M4
+OCR,411,6.52,6.469,6.789,,"YOLO26n, PyTorch CPU","fast-plate-ocr cct-s-v2-global-model, CPU",Apple M4
+Corrección por formato,411,0.01,0.01,0.012,,"YOLO26n, PyTorch CPU","fast-plate-ocr cct-s-v2-global-model, CPU",Apple M4
+Validación,411,0.18,0.181,0.219,,"YOLO26n, PyTorch CPU","fast-plate-ocr cct-s-v2-global-model, CPU",Apple M4
+Total por patente,411,32.958,32.819,39.289,,"YOLO26n, PyTorch CPU","fast-plate-ocr cct-s-v2-global-model, CPU",Apple M4
+Total por imagen,399,33.446,32.663,40.437,29.9,"YOLO26n, PyTorch CPU","fast-plate-ocr cct-s-v2-global-model, CPU",Apple M4

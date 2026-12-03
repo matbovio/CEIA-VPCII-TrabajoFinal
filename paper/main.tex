@@ -1,0 +1,387 @@
+% ltex: language=es-AR
+% =====================================================================================
+% Paper IEEE del trabajo final de Visión por Computadora II (CEIA, FIUBA).
+%
+% ESQUELETO: todavía no hay texto redactado. Cada sección tiene un bloque de comentarios con
+%   QUÉ VA     lo que tiene que contar la sección
+%   FUENTE     de dónde sale (archivo del repo, spec o tarea del tablero)
+%   ESTADO     si ya se puede escribir o de qué depende
+% Lo que falta se marca en el PDF en rojo con \pendiente{...} o \pend, para ver los huecos de un vistazo.
+%
+% Reglas de la consigna (Pautas_Trabajo_Practico_Final.pdf):
+%   - Formato conferencia IEEE, entre 4 y 6 páginas (obligatorio).
+%   - Introducción con al menos un caso real de un proyecto similar de 2018 en adelante.
+%   - Al menos 5 conclusiones y al menos 5 referencias.
+%   - Priorizar métricas y el "por qué" de cada decisión, no la teoría vista en clase.
+%   - Ningún número inventado: toda cifra sale de un CSV de resultados del repo (ver AGENTS.md).
+%
+% Presupuesto de páginas (máximo 6):
+%   Resumen + Introducción ........ ~1
+%   Metodología .................... ~2
+%   Resultados y análisis .......... ~2
+%   Conclusiones ................... ~0,5
+%   Referencias .................... ~0,5
+% =====================================================================================
+
+\documentclass[conference,a4paper]{IEEEtran}
+
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-tabla,es-noshorthands]{babel} % es-noshorthands: evita choques con TikZ
+\usepackage{cite}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage[hyphens]{url} % permite cortar las URLs largas de la bibliografía en los guiones
+\usepackage{tikz}
+\usetikzlibrary{positioning, arrows.meta}
+
+% --- Marcas de pendiente (se ven en rojo en el PDF) ---
+\newcommand{\pendiente}[1]{\textcolor{red}{[\textbf{PENDIENTE:} #1]}}
+\newcommand{\pend}{\textcolor{red}{?}} % celda de tabla sin número todavía
+
+% --- Estilos TikZ (adaptados del plan de GdP) ---
+\tikzset{
+  bloque/.style={rectangle, rounded corners=2pt, draw=black!45, thin, align=center,
+                 font=\scriptsize, inner sep=3pt, text width=1.55cm, minimum height=0.9cm},
+  mod/.style={bloque, fill=blue!12},   % etapa con un modelo de deep learning
+  proc/.style={bloque, fill=black!6},  % etapa sin aprendizaje (reglas, lógica)
+  io/.style={bloque, fill=black!11},   % entrada o salida
+  arr/.style={-{Stealth[length=1.6mm]}, draw=black!65},
+}
+
+\renewcommand{\IEEEkeywordsname}{Palabras clave}
+
+% =====================================================================================
+\begin{document}
+
+\title{Control de acceso vehicular con detección y lectura de patentes argentinas en video
+\pendiente{título definitivo}}
+
+\author{
+\IEEEauthorblockN{Martín Birman, Gonzalo Castro, Matías Bovio}
+\IEEEauthorblockA{Carrera de Especialización en Inteligencia Artificial (CEIA)\\
+Facultad de Ingeniería, Universidad de Buenos Aires\\
+Buenos Aires, Argentina\\
+\pendiente{correos}}
+}
+
+\maketitle
+
+% -------------------------------------------------------------------------------------
+\begin{abstract}
+% QUÉ VA:  ~150 palabras. Problema (acceso a un estacionamiento con barrera), qué se hizo
+%          (detector ajustado + OCR + postproceso por formato + votación en video) y los
+%          números clave: mAP del mejor detector, exactitud del OCR, latencia por patente.
+% FUENTE:  se escribe al final, con los números ya cerrados de la sección de resultados.
+% ESTADO:  se escribe último.
+\pendiente{resumen de unas 150 palabras, se escribe al final}
+\end{abstract}
+
+\begin{IEEEkeywords}
+detección de objetos, reconocimiento de patentes, OCR, YOLO, control de acceso
+\end{IEEEkeywords}
+
+% =====================================================================================
+\section{Introducción}
+\label{sec:intro}
+% QUÉ VA (~1 página junto con el resumen):
+%   1. Contexto: por qué automatizar el acceso a estacionamientos (costo de un operador,
+%      tiempos de espera, registro de entradas). Qué es un sistema ALPR en una o dos líneas.
+%   2. Caso real (OBLIGATORIO, de 2018 en adelante): peajes sin barreras (free flow) de AUSA en
+%      las autopistas porteñas. Paseo del Bajo desde 2019, Illia en 2023, Perito Moreno desde el
+%      1/11/2025. Los pórticos fotografían la patente y buscan el TelePASE; con "TelePASE por
+%      patente" la patente es el único identificador, y la multa también se labra por patente.
+%      Citas: gcba2024peritomoreno, lanacion2025cabinas, iprofesional2025telepase.
+%      Diferencia con nuestro trabajo: ellos usan pórticos con hardware dedicado y vehículos
+%      en movimiento; nosotros una cámara, una laptop y modelos abiertos, con barrera.
+%      Laroca et al. 2018 y 2021 quedan como respaldo técnico (ALPR con YOLO).
+%   3. Qué tiene de particular el caso argentino: dos formatos (viejo ABC 123 y Mercosur
+%      AB 123 CD), autos y motos.
+%   4. Objetivo del trabajo y aportes, en una lista corta.
+%   5. Organización del resto del paper (una oración).
+% FUENTE:  README.md (sección Alcance), docs/decisiones.md (2026-11-16, tema y enfoque).
+% ESTADO:  se puede escribir ya, salvo el caso real (hay que buscarlo).
+
+\pendiente{contexto del problema}
+
+\pendiente{caso real de 2018 en adelante, con cita}
+
+\pendiente{objetivo y aportes del trabajo}
+
+% =====================================================================================
+\section{Metodología}
+\label{sec:metodologia}
+% QUÉ VA (~2 páginas): cómo se armó todo y POR QUÉ. Cada elección con lo que se descartó.
+
+% -------------------------------------------------------------------------------------
+\subsection{Alcance y escenario}
+\label{sec:alcance}
+% QUÉ VA:  cámara fija en la entrada de un estacionamiento, un vehículo por escena, solo
+%          patentes argentinas. De día y de noche: de noche con una luz que ilumina la patente.
+%          Video grabado que se procesa al ritmo en que se reproduce, como si fuera una cámara
+%          en vivo (el sistema tiene que procesar al menos tantos cuadros por segundo como el video).
+%          Qué queda afuera: varios vehículos a la vez y conectar una cámara real.
+%          Corto: un párrafo.
+% FUENTE:  README.md (Alcance) y docs/decisiones.md (2026-12-02, alcance ampliado).
+% ESTADO:  se puede escribir ya.
+\pendiente{escenario y supuestos}
+
+% -------------------------------------------------------------------------------------
+\subsection{Conjunto de datos}
+\label{sec:dataset}
+% QUÉ VA:  - Tres datasets de Roboflow Universe con patentes argentinas (xenon, 8aydr, obs9r).
+%          - Cómo se verificó el país (recortando y leyendo patentes, no por el título).
+%          - Eliminación de duplicados (mismo nombre original o hash perceptual) para evitar
+%            fugas entre train y test.
+%          - Split 70/15/15 con semilla 42. Val y test solo con patentes argentinas.
+%          - Qué se descartó y por qué (chilenos, ProductReID, electro-3, gallinas).
+%          - Figura opcional con 3 o 4 ejemplos del dataset.
+% FUENTE:  docs/decisiones.md (2026-11-18, datasets), prototipo/notebooks/01_dataset.ipynb,
+%          prototipo/datos_entrenamiento/dataset_patentes/resumen.csv (Tabla I).
+% ESTADO:  se puede escribir ya. La Tabla I tiene números reales.
+\pendiente{origen, limpieza y split del dataset}
+
+\begin{table}[t]
+\centering
+\caption{Imágenes por fuente y partición}
+\label{tab:dataset}
+% Fuente: prototipo/datos_entrenamiento/dataset_patentes/resumen.csv
+\begin{tabular}{lrrrr}
+\toprule
+Fuente & Train & Val & Test & Total \\
+\midrule
+xenon (v1) & 458 & 98 & 99 & 655 \\
+8aydr (v1) & 102 & 22 & 22 & 146 \\
+obs9r (v2) & 60 & 13 & 13 & 86 \\
+\midrule
+Total & 620 & 133 & 134 & 887 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% -------------------------------------------------------------------------------------
+\subsection{Arquitectura del sistema}
+\label{sec:pipeline}
+% QUÉ VA:  - Recorrido de la Fig. 1: detección, tracking, recorte, OCR, postproceso por formato,
+%            votación entre cuadros y validación contra la lista de autorizados.
+%          - Las etapas están separadas por interfaces fijas (detect, read_plate, validate),
+%            así se cambia de modelo sin tocar el resto.
+%          - Estados que ve el conductor: Leyendo / Acérquese a la cámara / Permitido-Denegado.
+%          - Postproceso: corrección de confusiones (0/O, 8/B) según la posición en cada formato.
+% FUENTE:  prototipo/README.md, prototipo/contratos.py, prototipo/postproceso.py,
+%          specs PI03 (tracking), PI04 (votación), PI09 (estados).
+% ESTADO:  imagen fija: se puede escribir. Tracking y votación: dependen de PI03 y PI04.
+\pendiente{descripción del pipeline y de los estados}
+
+\begin{figure*}[t]
+\centering
+\begin{tikzpicture}[node distance=0.35cm]
+  \node[io]   (in)  {Video\\(cuadro)};
+  \node[mod,  right=of in]  (det) {Detección\\de patente};
+  \node[proc, right=of det] (trk) {Tracking\\del vehículo};
+  \node[mod,  right=of trk] (ocr) {OCR del\\recorte};
+  \node[proc, right=of ocr] (pos) {Postproceso\\por formato};
+  \node[proc, right=of pos] (vot) {Votación\\entre cuadros};
+  \node[proc, right=of vot] (val) {Validación\\(autorizados)};
+  \node[io,   right=of val] (out) {Permitido /\\Denegado};
+  \draw[arr] (in) -- (det); \draw[arr] (det) -- (trk); \draw[arr] (trk) -- (ocr);
+  \draw[arr] (ocr) -- (pos); \draw[arr] (pos) -- (vot); \draw[arr] (vot) -- (val);
+  \draw[arr] (val) -- (out);
+\end{tikzpicture}
+\caption{Etapas del sistema. En azul, las etapas con modelos de deep learning.
+\pendiente{revisar cuando estén tracking y votación}}
+\label{fig:pipeline}
+\end{figure*}
+
+% -------------------------------------------------------------------------------------
+\subsection{Selección de modelos}
+\label{sec:modelos}
+% QUÉ VA:  Detección:
+%            - YOLO26n (una etapa, Ultralytics) contra Faster R-CNN (dos etapas, torchvision),
+%              los dos desde pesos de COCO y ajustados con patentes argentinas.
+%            - Línea base: YOLOv9 ya entrenado con patentes por terceros (open-image-models),
+%              sin ajustar. Muestra cuánto aporta el ajuste fino.
+%            - Descartados: YOLO11 (YOLO26 es su sucesor), RT-DETR y RF-DETR (pesados en CPU).
+%          OCR:
+%            - EasyOCR (genérico) contra fast-plate-ocr (específico de patentes).
+%            - Descartados: PaddleOCR, Tesseract, TrOCR/PARSeq ajustados, modelos de visión y
+%              lenguaje (motivos en decisiones.md).
+% FUENTE:  docs/decisiones.md (2026-11-18, detectores y motores de OCR).
+% ESTADO:  se puede escribir ya.
+\pendiente{detectores elegidos y descartados, con el porqué}
+
+\pendiente{motores de OCR elegidos y descartados, con el porqué}
+
+% -------------------------------------------------------------------------------------
+\subsection{Entrenamiento y protocolo de evaluación}
+\label{sec:protocolo}
+% QUÉ VA:  - Hiperparámetros principales (épocas, imgsz, batch, augmentation) y hardware.
+%          - La época y el umbral de confianza se eligen mirando VALIDACIÓN; el test se usa una
+%            sola vez al final (marcado con 🔎 en los notebooks).
+%          - Métricas: mAP50 y mAP50-95, precisión y recall para el detector; patente completa
+%            correcta y error por carácter (CER) para el OCR; latencia en ms por imagen con
+%            calentamiento previo y hardware anotado.
+% FUENTE:  prototipo/notebooks/02_yolo26.ipynb, prototipo/corridas/*/args.yaml,
+%          specs DE02 (protocolo), DE07 (script de evaluación), DE08 (latencia).
+% ESTADO:  YOLO26 se puede escribir. Faster R-CNN depende de DE05.
+\pendiente{configuración de entrenamiento y métricas}
+
+% =====================================================================================
+\section{Resultados y análisis}
+\label{sec:resultados}
+% QUÉ VA (~2 páginas): el corazón del paper. Cada tabla con dos o tres frases de análisis
+% (qué se ve y por qué), no solo los números. Todo en el conjunto de TEST, salvo que se aclare.
+
+% -------------------------------------------------------------------------------------
+\subsection{Detección de patentes}
+\label{sec:res-deteccion}
+% QUÉ VA:  Tabla II: comparación de detectores. Análisis: cuánto mejora el ajuste fino frente
+%          a la línea base y el balance entre exactitud y latencia de una y dos etapas.
+% FUENTE:  DE07 (script de evaluación en test), DE08 (latencia), DE09 (tabla comparativa).
+%          Latencia ya medida en prototipo/resultados/latencia_detectores.csv (Apple M4).
+% ESTADO:  falta Faster R-CNN (DE05) y evaluar todo en test (DE07). Lo que hay de YOLO26
+%          (prototipo/resultados/yolo26n_val.csv) es de VALIDACIÓN: no va en esta tabla.
+\pendiente{análisis de la comparación de detectores}
+
+\begin{table}[t]
+\centering
+\caption{Comparación de detectores en el conjunto de test}
+\label{tab:detectores}
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{lcccccc}
+\toprule
+Modelo & mAP50 & mAP50-95 & P & R & ms (CPU) & MB \\
+\midrule
+YOLOv9 (base, terceros) & \pend & \pend & \pend & \pend & \pend & \pend \\
+YOLO26n ajustado        & \pend & \pend & \pend & \pend & \pend & \pend \\
+Faster R-CNN ajustado   & \pend & \pend & \pend & \pend & \pend & \pend \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% Tabla de augmentation: opcional, entra si alcanza el espacio (si no, una oración con el número).
+% FUENTE: DE06. ESTADO: pendiente.
+\begin{table}[t]
+\centering
+\caption{Efecto del aumento de datos en YOLO26n (test)}
+\label{tab:augmentation}
+\begin{tabular}{lcc}
+\toprule
+Entrenamiento & mAP50 & mAP50-95 \\
+\midrule
+Sin aumento de datos & \pend & \pend \\
+Con aumento de datos & \pend & \pend \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% -------------------------------------------------------------------------------------
+\subsection{Lectura de caracteres}
+\label{sec:res-ocr}
+% QUÉ VA:  Tabla IV: los dos motores, con y sin postproceso por formato, autos y motos aparte
+%          si hay motos. Análisis: OCR genérico contra específico y cuánto suma el postproceso.
+% FUENTE:  OC05 (evaluación del OCR), DT10 (set de recortes con texto real).
+% ESTADO:  pendiente.
+\pendiente{análisis de la comparación de motores de OCR}
+
+\begin{table}[t]
+\centering
+\caption{Comparación de motores de OCR sobre recortes del test}
+\label{tab:ocr}
+\begin{tabular}{llccc}
+\toprule
+Motor & Postproceso & Exacta (\%) & CER & ms/recorte \\
+\midrule
+EasyOCR        & no & \pend & \pend & \pend \\
+EasyOCR        & sí & \pend & \pend & \pend \\
+fast-plate-ocr & no & \pend & \pend & \pend \\
+fast-plate-ocr & sí & \pend & \pend & \pend \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% -------------------------------------------------------------------------------------
+\subsection{Latencia por patente}
+\label{sec:res-latencia}
+% QUÉ VA:  cuánto tarda en procesarse UNA patente, desde que entra la imagen hasta saber si
+%          está autorizada, desglosado por etapa. Se mide sobre imágenes del test (no hace falta
+%          video). Muestra cuál es el cuello de botella. Hardware: la laptop donde corre la app.
+%          Como el video se muestra "en vivo", comparar los FPS que da el sistema con los del
+%          video (ej. 30): si no llega, hay que saltear cuadros.
+% FUENTE:  pendiente: script nuevo (o extender prototipo/herramientas/medir_latencia.py).
+% ESTADO:  pendiente. Depende de elegir detector (DE12) y OCR (OC06) finales.
+\pendiente{análisis de la latencia por etapa}
+
+\begin{table}[t]
+\centering
+\caption{Latencia por etapa para una patente \pendiente{hardware}}
+\label{tab:latencia}
+\begin{tabular}{lcc}
+\toprule
+Etapa & Media (ms) & p95 (ms) \\
+\midrule
+Detección                  & \pend & \pend \\
+Recorte y preprocesado     & \pend & \pend \\
+OCR                        & \pend & \pend \\
+Postproceso por formato    & \pend & \pend \\
+Validación                 & \pend & \pend \\
+\midrule
+Total                      & \pend & \pend \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% -------------------------------------------------------------------------------------
+\subsection{Evaluación en video}
+\label{sec:res-video}
+% QUÉ VA:  porcentaje de vehículos bien decididos, un solo cuadro contra votación, cuadros y
+%          segundos hasta la decisión, cuántos terminaron en "acérquese", FPS del sistema.
+% FUENTE:  PI06 (evaluación de punta a punta), DT08/DT09 (videos propios anotados).
+% ESTADO:  DEPENDE DE GRABAR VIDEOS PROPIOS. Si no llegan, se saca esta subsección y pasa a
+%          limitaciones y trabajo futuro.
+\pendiente{depende de los videos propios; si no hay, se saca}
+
+% -------------------------------------------------------------------------------------
+\subsection{Análisis de errores}
+\label{sec:res-errores}
+% QUÉ VA:  falsos positivos y negativos del detector y errores típicos del OCR, agrupados por
+%          causa (distancia, ángulo, reflejos, patente sucia, poca luz). Una figura con 4 a 6
+%          ejemplos. Patentes propias o difuminadas. Si hay videos de noche: comparar día contra
+%          noche con iluminación.
+% FUENTE:  DE11 (análisis de errores), DE10 (robustez por condición, si hay set propio).
+% ESTADO:  pendiente.
+\pendiente{errores agrupados por causa, con figura de ejemplos}
+
+% =====================================================================================
+\section{Conclusiones}
+\label{sec:conclusiones}
+% QUÉ VA:  AL MENOS 5 conclusiones, cada una respaldada por un número de la sección anterior.
+% Candidatas (confirmar con los resultados):
+%   1. Cuánto mejora el ajuste fino frente a la línea base YOLOv9.
+%   2. Balance exactitud/latencia entre una etapa (YOLO26) y dos etapas (Faster R-CNN).
+%   3. OCR específico de patentes contra OCR genérico.
+%   4. Cuánto suma el postproceso por formato argentino.
+%   5. Que el sistema corre en una laptop sin GPU, con X ms por patente.
+%   6. Cuánto suma la votación entre cuadros (si hay videos).
+%   7. Cómo rinde de noche con iluminación frente a de día.
+%   8. Limitaciones y trabajo futuro: varios vehículos, cámara real conectada, motos.
+% ESTADO:  se escribe cuando estén los resultados.
+\begin{enumerate}
+  \item \pendiente{conclusión 1}
+  \item \pendiente{conclusión 2}
+  \item \pendiente{conclusión 3}
+  \item \pendiente{conclusión 4}
+  \item \pendiente{conclusión 5}
+\end{enumerate}
+
+\pendiente{limitaciones y trabajo futuro}
+
+% =====================================================================================
+% Referencias: van en referencias.bib. Hacen falta al menos 5 citadas en el texto.
+% Mientras el texto no esté escrito, \nocite las muestra igual para ver cómo quedan.
+\nocite{*}
+\bibliographystyle{IEEEtran}
+\bibliography{referencias}
+
+\end{document}

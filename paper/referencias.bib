@@ -1,0 +1,153 @@
+% Referencias del paper. Hacen falta al menos 5 citadas en el texto.
+% Antes de entregar: verificar cada entrada (autores, año, páginas) contra la fuente original.
+% Las de software (Ultralytics, EasyOCR, fast-plate-ocr, open-image-models) llevan la versión
+% que figura en prototipo/requirements.txt.
+
+% ---------------- Detección ----------------
+
+@article{ren2017fasterrcnn,
+  author  = {Ren, Shaoqing and He, Kaiming and Girshick, Ross and Sun, Jian},
+  title   = {Faster {R-CNN}: Towards Real-Time Object Detection with Region Proposal Networks},
+  journal = {IEEE Transactions on Pattern Analysis and Machine Intelligence},
+  volume  = {39},
+  number  = {6},
+  pages   = {1137--1149},
+  year    = {2017}
+}
+
+@inproceedings{wang2024yolov9,
+  author    = {Wang, Chien-Yao and Yeh, I-Hau and Liao, Hong-Yuan Mark},
+  title     = {{YOLOv9}: Learning What You Want to Learn Using Programmable Gradient Information},
+  booktitle = {European Conference on Computer Vision (ECCV)},
+  year      = {2024}
+}
+
+@misc{ultralytics2025yolo26,
+  author       = {{Ultralytics}},
+  title        = {{YOLO26}},
+  howpublished = {\url{https://docs.ultralytics.com/models/yolo26/}},
+  note         = {Biblioteca ultralytics 8.4.215. Verificar autores y año de la cita recomendada},
+  year         = {2025}
+}
+
+@inproceedings{lin2014coco,
+  author    = {Lin, Tsung-Yi and Maire, Michael and Belongie, Serge and Hays, James and
+               Perona, Pietro and Ramanan, Deva and Doll{\'a}r, Piotr and Zitnick, C. Lawrence},
+  title     = {Microsoft {COCO}: Common Objects in Context},
+  booktitle = {European Conference on Computer Vision (ECCV)},
+  pages     = {740--755},
+  year      = {2014}
+}
+
+% ---------------- Lectura de patentes (ALPR) ----------------
+% Candidatos para el "caso real de 2018 en adelante" de la introducción. Son trabajos aplicados;
+% conviene sumar además un sistema en uso real (estacionamiento, peaje, municipio).
+
+@inproceedings{laroca2018robust,
+  author    = {Laroca, Rayson and Severo, Evair and Zanlorensi, Luiz A. and Oliveira, Luiz S. and
+               Gon{\c{c}}alves, Gabriel Resende and Schwartz, William Robson and Menotti, David},
+  title     = {A Robust Real-Time Automatic License Plate Recognition Based on the {YOLO} Detector},
+  booktitle = {International Joint Conference on Neural Networks (IJCNN)},
+  year      = {2018}
+}
+
+@article{laroca2021efficient,
+  author  = {Laroca, Rayson and Zanlorensi, Luiz A. and Gon{\c{c}}alves, Gabriel R. and
+             Todt, Eduardo and Schwartz, William Robson and Menotti, David},
+  title   = {An Efficient and Layout-Independent Automatic License Plate Recognition System
+             Based on the {YOLO} Detector},
+  journal = {IET Intelligent Transport Systems},
+  volume  = {15},
+  number  = {4},
+  pages   = {483--503},
+  year    = {2021}
+}
+
+% ---------------- Caso real: peajes sin barreras de AUSA (Buenos Aires) ----------------
+% Elegido como el caso real de la introducción (2018 en adelante). Fuentes leídas el 2026-12-02.
+% gcba2024: fuente oficial, explica que los pórticos fotografían la patente y buscan el TelePASE.
+% lanacion2025: fechas (Paseo del Bajo 2019, Illia 2023, Perito Moreno 1/11/2025) y fiscalización
+%               por lectura automática de patente.
+% iprofesional2025: "TelePASE por patente", donde la patente es el único identificador.
+
+@misc{gcba2024peritomoreno,
+  author       = {{Gobierno de la Ciudad de Buenos Aires}},
+  title        = {Autopista {Perito Moreno}: iniciaron las obras para transformar el peaje de {Parque Avellaneda} en sentido provincia},
+  howpublished = {\url{https://buenosaires.gob.ar/gcaba_historico/noticias/autopista-perito-moreno-iniciaron-las-obras-para-transformar-el-peaje-de}},
+  month        = jan,
+  year         = {2024},
+  note         = {Consultado el 2 de diciembre de 2026}
+}
+
+@misc{lanacion2025cabinas,
+  author       = {{La Nación}},
+  title        = {Se terminan las cabinas: el peaje que será automático y qué multa aplicarán a quien no tenga {TelePASE}},
+  howpublished = {\url{https://www.lanacion.com.ar/sociedad/se-terminan-las-cabinas-el-peaje-que-sera-automatico-y-que-multa-aplicaran-a-quien-no-tenga-telepase-nid29102025/}},
+  month        = oct,
+  year         = {2025},
+  note         = {Consultado el 2 de diciembre de 2026}
+}
+
+@misc{iprofesional2025telepase,
+  author       = {{iProfesional}},
+  title        = {{TelePASE} por patente: cómo obtener el novedoso método para pagar peajes porteños},
+  howpublished = {\url{https://www.iprofesional.com/economia/436904-telepase-por-patente-como-obtener-el-novedoso-metodo-para-pagar-peajes-portenos}},
+  month        = sep,
+  year         = {2025},
+  note         = {Consultado el 2 de diciembre de 2026}
+}
+
+% ---------------- OCR ----------------
+
+@misc{easyocr,
+  author       = {{JaidedAI}},
+  title        = {{EasyOCR}},
+  howpublished = {\url{https://github.com/JaidedAI/EasyOCR}},
+  note         = {Versión 1.7.2}
+}
+
+@misc{fastplateocr,
+  author       = {Ankandrew},
+  title        = {fast-plate-ocr},
+  howpublished = {\url{https://github.com/ankandrew/fast-plate-ocr}},
+  note         = {Versión 1.1.0}
+}
+
+@misc{openimagemodels,
+  author       = {Ankandrew},
+  title        = {open-image-models},
+  howpublished = {\url{https://github.com/ankandrew/open-image-models}},
+  note         = {Versión 0.6.0. Origen del YOLOv9 de línea base}
+}
+
+% ---------------- Tracking ----------------
+% Dejar solo el método que se use en PI03.
+
+@inproceedings{zhang2022bytetrack,
+  author    = {Zhang, Yifu and Sun, Peize and Jiang, Yi and Yu, Dongdong and Weng, Fucheng and
+               Yuan, Zehuan and Luo, Ping and Liu, Wenyu and Wang, Xinggang},
+  title     = {{ByteTrack}: Multi-Object Tracking by Associating Every Detection Box},
+  booktitle = {European Conference on Computer Vision (ECCV)},
+  year      = {2022}
+}
+
+% ---------------- Datasets (Roboflow Universe) ----------------
+% Workspaces y proyectos tomados de prototipo/notebooks/01_dataset.ipynb.
+
+@misc{rf_xenon,
+  author       = {{xenon-bo5e9}},
+  title        = {patentes-argentinas-master (versión 1)},
+  howpublished = {Roboflow Universe, \url{https://universe.roboflow.com/xenon-bo5e9/patentes-argentinas-master}}
+}
+
+@misc{rf_8aydr,
+  author       = {{patentes-8aydr}},
+  title        = {patentes-argentinas-ma7n9 (versión 1)},
+  howpublished = {Roboflow Universe, \url{https://universe.roboflow.com/patentes-8aydr/patentes-argentinas-ma7n9}}
+}
+
+@misc{rf_obs9r,
+  author       = {{patentes-obs9r}},
+  title        = {patentes-n81go (versión 2)},
+  howpublished = {Roboflow Universe, \url{https://universe.roboflow.com/patentes-obs9r/patentes-n81go}}
+}

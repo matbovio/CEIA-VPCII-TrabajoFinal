@@ -1,0 +1,61 @@
+{
+  // --- Compilación ---
+  "latex-workshop.latex.outDir": "%DIR%/build",
+  "latex-workshop.latex.autoBuild.run": "onSave",
+  "latex-workshop.latex.recipe.default": "latexmk",
+  "latex-workshop.latex.tools": [
+    {
+      "name": "latexmk",
+      "command": "latexmk",
+      "args": [
+        "-pdf",
+        "-synctex=1",
+        "-interaction=nonstopmode",
+        "-file-line-error",
+        "-outdir=%OUTDIR%",
+        "%DOC%"
+      ]
+    }
+  ],
+  "latex-workshop.latex.recipes": [
+    { "name": "latexmk", "tools": ["latexmk"] }
+  ],
+
+  // --- Visor de PDF ---
+  "latex-workshop.view.pdf.viewer": "tab",
+  "latex-workshop.synctex.afterBuild.enabled": true,
+
+  // --- Limpieza de auxiliares ---
+  "latex-workshop.latex.autoClean.run": "onBuilt",
+  "latex-workshop.latex.clean.subfolder.enabled": true,
+
+  // --- Ortografía / gramática (LTeX) ---
+  "ltex.language": "es-AR",
+  "ltex.additionalRules.enablePickyRules": false,
+  // Muestra los avisos como "hint" (3 puntitos discretos) en vez de subrayado marcado.
+  "ltex.diagnosticSeverity": "hint",
+  // Palabras propias que LTeX no debe marcar. Se amplía sola con Quick Fix (Cmd+.).
+  "ltex.dictionary": {
+    "es-AR": [
+      "FIUBA", "CEIA", "IEEE", "YOLO", "YOLOv9", "YOLO26", "COCO", "OCR", "ALPR",
+      "EasyOCR", "Roboflow", "Ultralytics", "Streamlit", "ONNX", "CoreML", "mAP",
+      "tracking", "dataset", "datasets", "hardware", "LaTeX", "Mercosur", "Birman", "Bovio", "Castro"
+    ]
+  },
+  // Frases que LTeX marca mal pero están bien. Se llena sola con "Ocultar falso positivo".
+  "ltex.hiddenFalsePositives": { "es-AR": [] },
+  // MORFOLOGIK_RULE_ES = el corrector ortográfico (marca "palabra desconocida").
+  // Desactivado para no tener que cargar nombres/siglas/jerga al diccionario.
+  // Se sigue chequeando GRAMÁTICA: tildes, concordancia, puntuación, "haber/a ver", etc.
+  // Si querés typos también, sacá "MORFOLOGIK_RULE_ES" de la lista y recargá la ventana.
+  "ltex.disabledRules": {
+    "es-AR": ["MORFOLOGIK_RULE_ES"]
+  },
+
+  // --- Edición ---
+  "editor.wordWrap": "on",
+  "[latex]": {
+    "editor.wordWrapColumn": 100,
+    "editor.rulers": [100]
+  }
+}

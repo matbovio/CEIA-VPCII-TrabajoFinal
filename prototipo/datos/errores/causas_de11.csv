@@ -1,41 +1,41 @@
-error,causa,detalle
-e01,confianza bajo el umbral,"patente sucia y en ángulo; el modelo la encuentra con 0,15"
-e02,etiqueta mal hecha,segunda caja real floja sobre la misma patente
-e03,patente sin etiquetar,el modelo encuentra una patente real que no tiene caja
-e04,confianza bajo el umbral,"patente clara; el modelo la encuentra con 0,23"
-e05,patente sin etiquetar,el modelo encuentra una patente real que no tiene caja
-e06,patente lejana,24 px de ancho y borrosa
-e07,etiqueta mal hecha,una sola caja real para una pila de cinco patentes; el modelo marca cada una
-e08,etiqueta mal hecha,una sola caja real para una pila de cinco patentes; el modelo marca cada una
-e09,etiqueta mal hecha,una sola caja real para una pila de cinco patentes; el modelo marca cada una
-e10,etiqueta mal hecha,una sola caja real para una pila de cinco patentes; el modelo marca cada una
-e11,etiqueta mal hecha,una sola caja real para una pila de cinco patentes; el modelo marca cada una
-e12,etiqueta mal hecha,una sola caja real para una pila de cinco patentes; el modelo marca cada una
-e13,etiqueta mal hecha,la caja real cubre todo el paragolpes; la del modelo es la patente
-e14,etiqueta mal hecha,la caja real cubre todo el paragolpes; la del modelo es la patente
-e15,patente sin etiquetar,patente lejana en una foto oscura que no tiene caja
-e16,patente lejana,58 px de ancho y foto oscura
-e17,etiqueta mal hecha,la caja real cubre casi toda la foto; la del modelo es la patente
-e18,etiqueta mal hecha,la caja real cubre casi toda la foto; la del modelo es la patente
-e19,patente oscura o borrosa,"patente en sombra; el modelo la encuentra con 0,04"
-e20,etiqueta mal hecha,la caja real cubre todo el frente del auto
-e21,patente lejana,63 px de ancho
-e22,caja del modelo mal ajustada,el modelo marca una caja que abarca la patente y el baúl
-e23,confianza bajo el umbral,"la caja ajustada sale con 0,49"
-e24,confianza bajo el umbral,"patente chica; el modelo la encuentra con 0,51"
-e25,patente tapada o de costado,segunda patente cortada por otro auto
-e26,moto,patente de moto (fuera del alcance)
-e27,etiqueta mal hecha,dos cajas reales sobre la misma patente detrás del burro
-e28,etiqueta mal hecha,dos cajas reales sobre la misma patente detrás del burro
-e29,patente oscura o borrosa,"foto oscura; el modelo la encuentra con 0,29"
-e30,etiqueta mal hecha,"caja real floja: la del modelo queda en IoU 0,498"
-e31,etiqueta mal hecha,"caja real floja: la del modelo queda en IoU 0,498"
-e32,patente tapada o de costado,patente cortada en el borde y borrosa
-e33,patente tapada o de costado,patente muy en ángulo en el costado de una camioneta
-e34,patente lejana,57 px en una foto de 4032 px
-e35,patente lejana,27 px en una foto de 3024 px
-e36,patente lejana,24 px en una foto de 3024 px
-e37,patente lejana,14 px en una foto de 3024 px
-e38,patente lejana,11 px en una foto de 3024 px
-e39,patente lejana,21 px en una foto de 2560 px
-e40,patente tapada o de costado,patente vista muy de costado
+imagen,tipo,caja,causa,detalle
+8aydr__00110.jpg,falso negativo,194 145 399 250,confianza bajo el umbral,"patente sucia y en ángulo; el modelo la encuentra con 0,15"
+8aydr__00110.jpg,falso negativo,303 179 395 213,etiqueta mal hecha,segunda caja real floja sobre la misma patente
+obs9r__00031.jpg,falso positivo,150 447 191 466,patente sin etiquetar,el modelo encuentra una patente real que no tiene caja
+obs9r__00032.jpg,falso negativo,806 424 899 497,confianza bajo el umbral,"patente clara; el modelo la encuentra con 0,23"
+obs9r__00038.jpg,falso positivo,371 406 411 425,patente sin etiquetar,el modelo encuentra una patente real que no tiene caja
+xenon__00007.jpg,falso negativo,914 583 939 596,patente lejana,24 px de ancho y borrosa
+xenon__00045.jpg,falso positivo,38 124 169 169,etiqueta mal hecha,una sola caja real para una pila de cinco patentes; el modelo marca cada una
+xenon__00045.jpg,falso positivo,31 172 172 225,etiqueta mal hecha,una sola caja real para una pila de cinco patentes; el modelo marca cada una
+xenon__00045.jpg,falso positivo,47 13 135 50,etiqueta mal hecha,una sola caja real para una pila de cinco patentes; el modelo marca cada una
+xenon__00045.jpg,falso positivo,34 84 159 122,etiqueta mal hecha,una sola caja real para una pila de cinco patentes; el modelo marca cada una
+xenon__00045.jpg,falso positivo,45 52 135 84,etiqueta mal hecha,una sola caja real para una pila de cinco patentes; el modelo marca cada una
+xenon__00045.jpg,falso negativo,32 13 174 225,etiqueta mal hecha,una sola caja real para una pila de cinco patentes; el modelo marca cada una
+xenon__00072.jpg,falso positivo,216 160 386 254,etiqueta mal hecha,la caja real cubre todo el paragolpes; la del modelo es la patente
+xenon__00072.jpg,falso negativo,1 0 719 297,etiqueta mal hecha,la caja real cubre todo el paragolpes; la del modelo es la patente
+xenon__00074.jpg,falso positivo,59 45 86 65,patente sin etiquetar,patente lejana en una foto oscura que no tiene caja
+xenon__00081.jpg,falso negativo,390 326 449 364,patente lejana,58 px de ancho y foto oscura
+xenon__00090.jpg,falso positivo,270 101 468 266,etiqueta mal hecha,la caja real cubre casi toda la foto; la del modelo es la patente
+xenon__00090.jpg,falso negativo,61 0 719 643,etiqueta mal hecha,la caja real cubre casi toda la foto; la del modelo es la patente
+xenon__00218.jpg,falso negativo,217 293 267 322,patente oscura o borrosa,"patente en sombra; el modelo la encuentra con 0,04"
+xenon__00225.jpg,falso negativo,0 0 400 400,etiqueta mal hecha,la caja real cubre todo el frente del auto
+xenon__00229.jpg,falso negativo,344 43 407 86,patente lejana,63 px de ancho
+xenon__00285.jpg,falso positivo,56 2 640 268,caja del modelo mal ajustada,el modelo marca una caja que abarca la patente y el baúl
+xenon__00285.jpg,falso negativo,161 108 470 261,confianza bajo el umbral,"la caja ajustada sale con 0,49"
+xenon__00297.jpg,falso negativo,552 365 600 399,confianza bajo el umbral,"patente chica; el modelo la encuentra con 0,51"
+xenon__00297.jpg,falso negativo,89 376 112 424,patente tapada o de costado,segunda patente cortada por otro auto
+xenon__00323.jpg,falso negativo,52 0 215 91,moto,patente de moto (fuera del alcance)
+xenon__00324.jpg,falso positivo,361 83 409 125,etiqueta mal hecha,dos cajas reales sobre la misma patente detrás del burro
+xenon__00324.jpg,falso negativo,340 73 426 132,etiqueta mal hecha,dos cajas reales sobre la misma patente detrás del burro
+xenon__00333.jpg,falso negativo,240 247 313 309,patente oscura o borrosa,"foto oscura; el modelo la encuentra con 0,29"
+xenon__00349.jpg,falso positivo,45 366 128 425,etiqueta mal hecha,"caja real floja: la del modelo queda en IoU 0,498"
+xenon__00349.jpg,falso negativo,11 363 143 437,etiqueta mal hecha,"caja real floja: la del modelo queda en IoU 0,498"
+xenon__00388.jpg,falso negativo,1220 1229 1276 1281,patente tapada o de costado,patente cortada en el borde y borrosa
+xenon__00430.jpg,falso negativo,0 1443 404 1618,patente tapada o de costado,patente muy en ángulo en el costado de una camioneta
+xenon__00433.jpg,falso negativo,3758 1332 3816 1366,patente lejana,57 px en una foto de 4032 px
+xenon__00628.jpg,falso negativo,163 1308 190 1324,patente lejana,27 px en una foto de 3024 px
+xenon__00628.jpg,falso negativo,348 1281 373 1293,patente lejana,24 px en una foto de 3024 px
+xenon__00628.jpg,falso negativo,505 1258 519 1268,patente lejana,14 px en una foto de 3024 px
+xenon__00628.jpg,falso negativo,608 1247 619 1252,patente lejana,11 px en una foto de 3024 px
+xenon__00648.jpg,falso negativo,1780 243 1802 268,patente lejana,21 px en una foto de 2560 px
+xenon__00651.jpg,falso negativo,422 642 517 809,patente tapada o de costado,patente vista muy de costado

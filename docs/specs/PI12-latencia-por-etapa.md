@@ -1,6 +1,6 @@
 # PI12 · Medir la latencia por etapa sobre imagen
 
-- **Estado de la spec:** implementada (medida en la M4; falta la M5)
+- **Estado de la spec:** implementada
 - **Responsable:** Gonzalo
 - **Horas estimadas:** 2
 
@@ -57,9 +57,10 @@ ritmo de un video de 30 cuadros por segundo.
 - [x] `latencia_etapas.csv` con las cinco etapas, los dos totales y los FPS.
 - [x] La suma de las medias de las etapas da el total por patente (con una diferencia menor al 5 %, por el
       tiempo que no está dentro de ningún cronómetro). Las etapas suman el 100,0 % del total por imagen.
-- [ ] La detección de YOLO26n en PyTorch CPU da un número parecido al de DE08 en la misma máquina. No se
-      cumple del todo: 26,5 ms contra 21,2 ms de la M4 en DE08 (ver problemas).
-- [x] El registro de la app (`prototipo/salidas/registro.csv`) no cambia: 8 líneas antes y después.
+- [x] La detección de YOLO26n en PyTorch CPU da un número parecido al de DE08 en la misma máquina: 23,6 ms
+      contra 22,1 ms en la M5, con las mismas 147 patentes.
+- [x] El registro de la app (`prototipo/salidas/registro.csv`) no cambia: 7400 líneas antes y después, con el
+      mismo contenido.
 
 ## Cómo verificar
 
@@ -86,35 +87,35 @@ Desde `prototipo/`:
     cronómetro en cada una. El OCR se llama sin la corrección, para medirla aparte.
   - Además del total, controla cuánto tiempo queda fuera de los cronómetros: las etapas suman el 100,0 %.
 - **Decisiones y por qué:**
-  - **Se midió en la Mac M4 de Gonzalo**, no en la M5 que pide el protocolo (DE02). Los números del paper
-    quedan marcados como de la M4 hasta que se repita en la M5.
-  - Los pesos de YOLO26n son los de la M4 (los de la M5 están en la máquina de Martín). Para la latencia da
-    igual: es la misma red con el mismo tamaño de entrada; cambian los pesos, no las cuentas.
+  - **Se midió en la Mac M5, con los pesos de YOLO26n de la tabla del paper (umbral 0,40),** como pide el
+    protocolo (DE02).
 - **Problemas encontrados:**
-  - **La detección dio 26,5 ms, contra 21,2 ms que midió DE08 en esta misma M4 en noviembre** (commit
-    `13d7b00`). Dos corridas seguidas dieron casi lo mismo (26,8 y 26,5), así que no es ruido de una corrida.
-    Lo más probable: esta vez la Mac estaba a batería, y DE08 pide medir enchufada y sin modo de bajo consumo.
-    Por eso conviene que el número del paper salga de la M5, enchufada.
+  - **Una primera medición en una M4, a batería, dio 26,5 ms de detección,** contra 21,2 ms de DE08 en esa
+    misma máquina. Dos corridas dieron casi lo mismo, así que no era ruido: la latencia cambia si la Mac no
+    está enchufada. Por eso se repitió en la M5, enchufada y sin modo de bajo consumo.
+  - **Un proceso del sistema (el servidor de Bluetooth de macOS) ocupaba un núcleo de la CPU** durante la
+    medición, y también durante las anteriores en la M5, incluida DE08. No se puede frenar sin reiniciar. La
+    detección coincide con DE08, así que las mediciones de la M5 son comparables entre sí.
 - **Resultados** (con el comando que los generó):
-  - `.venv/bin/python herramientas/medir_latencia_etapas.py`, Apple M4, CPU, a batería.
-    Tabla en `resultados/latencia_etapas.csv`. 137 patentes detectadas en las 133 fotos, 3 pasadas.
+  - `caffeinate -is .venv/bin/python herramientas/medir_latencia_etapas.py`, Apple M5, CPU, enchufada y sin
+    modo de bajo consumo. Tabla en `resultados/latencia_etapas.csv`. 147 patentes detectadas en las 133
+    fotos, 3 pasadas.
 
     | Etapa | Media (ms) | p95 (ms) |
     |---|---|---|
-    | Detección (YOLO26n, PyTorch) | 26,5 | 32,6 |
-    | Recorte | 0,03 | 0,08 |
-    | OCR (fast-plate-ocr) | 6,5 | 6,8 |
-    | Corrección por formato | 0,01 | 0,01 |
-    | Validación | 0,18 | 0,22 |
-    | **Total por patente** | **33,0** | **39,3** |
-    | Total por imagen | 33,4 | 40,4 |
+    | Detección (YOLO26n, PyTorch) | 23,6 | 28,5 |
+    | Recorte | 0,03 | 0,06 |
+    | OCR (fast-plate-ocr) | 7,8 | 9,6 |
+    | Corrección por formato | 0,01 | 0,02 |
+    | Validación | 0,17 | 0,25 |
+    | **Total por patente** | **31,3** | **36,9** |
+    | Total por imagen | 32,5 | 42,6 |
 
   - **Lectura:**
-    - Una patente tarda unos 33 ms de punta a punta. El 80 % es la detección y el 20 % el OCR. Recorte,
+    - Una patente tarda unos 31 ms de punta a punta. El 75 % es la detección y el 25 % el OCR. Recorte,
       corrección y validación juntos no llegan a 0,25 ms.
-    - Por imagen da unos 30 cuadros por segundo: justo el ritmo de un video de 30 fps. En PI06, con video,
+    - Por imagen da 30,8 cuadros por segundo: justo el ritmo de un video de 30 fps. En PI06, con video,
       el OCR se corre solo hasta decidir cada vehículo, así que en la mayoría de los cuadros el costo es solo
       la detección.
 - **Pendientes que quedaron:**
-  - **Repetir la medición en la Mac M5 de Martín**, enchufada y sin modo de bajo consumo, con el mismo
-    comando, y actualizar la tabla del paper (sección III-C).
+  - Pasar estos números al paper: la tabla de latencia (sección III-C), la conclusión 6 y el resumen.

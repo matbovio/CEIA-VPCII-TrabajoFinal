@@ -1,5 +1,9 @@
 # El registro tiene patentes de terceros: no se sube.
 salidas/
+# Los datos de la app de la playa: videos, titulares y patentes de terceros (PI07).
+datos_locales/
+videos/*
+!videos/LEEME.md
 .venv/
 datos_entrenamiento/
 corridas/

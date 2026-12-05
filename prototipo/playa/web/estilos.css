@@ -1,0 +1,471 @@
+/* Garita: la sala donde se mira cómo el modelo encuentra y lee las patentes.
+
+   Ideas del diseño, para quien lo toque después:
+   - Fondo gris neutro medio, como en una sala de corrección de color: no tiñe el video ni las cajas.
+   - Los paneles son más oscuros que el fondo y tienen borde, para que se distingan bien. Los botones siempre tienen
+     relleno o borde: ninguno es solo texto.
+   - Dos colores propios del tema: el blanco de la chapa (acciones principales y la traza del modelo activo) y el
+     azul de la banda Mercosur (selección y umbral). Los colores de estado son los mismos que dibuja overlay.py, y
+     cada detector tiene el suyo en las trazas y en la comparación.
+   - Una sola familia para la interfaz (Avenir Next, con su versión condensada para números) y la tipografía de
+     chapa solo para las patentes.
+   - Lo memorable es la traza de confianza de cada cámara. Todo lo demás se mantiene quieto. */
+
+:root {
+  --sala: #3b3d41;
+  --panel: #26282b;
+  --panel-2: #303236;
+  --borde: #4d5157;
+  --control: #4a4e54;
+  --control-borde: #666b72;
+  --control-alto: #5a5f66;
+  --texto: #ecebe6;
+  --texto-2: #bcbdbe;
+  --texto-3: #93969a;
+  --chapa: #f4f4ef;
+  --mercosur: #2d5fc4;
+  --mercosur-claro: #9bb9f3;
+  --leyendo: #7fb2ee;
+  --reposicionarse: #e5a23c;
+  --permitido: #5cc174;
+  --denegado: #e0584d;
+  --no_confiable: #9b9da0;
+  --ui: "Avenir Next", Avenir, "Segoe UI", "Helvetica Neue", sans-serif;
+  --angosta: "Avenir Next Condensed", "Avenir Next", "Arial Narrow", "Segoe UI", sans-serif;
+  --placa: "DIN Condensed", "DIN Alternate", Bahnschrift, "Arial Narrow", sans-serif;
+  --barra: 52px;
+  --arriba: 68px; /* debajo de la barra de arriba, con el margen del contenido */
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; min-height: 100%; }
+body { background: var(--sala); color: var(--texto); font: 400 14px/1.45 var(--ui); -webkit-font-smoothing: antialiased; }
+button, input, select { font: inherit; color: inherit; }
+img { display: block; max-width: 100%; }
+a { color: var(--mercosur-claro); }
+[hidden] { display: none !important; }
+:focus-visible { outline: 2px solid var(--mercosur-claro); outline-offset: 2px; }
+.numeros { font-family: var(--angosta); font-variant-numeric: tabular-nums; }
+.tenue { color: var(--texto-2); }
+.muy-tenue { color: var(--texto-3); }
+h1, h2, h3 { font-weight: 600; margin: 0; }
+
+/* ---------- Patentes: como son ---------- */
+.chapa { display: inline-flex; flex-direction: column; border-radius: 3px; overflow: hidden; vertical-align: middle;
+  font-family: var(--placa); line-height: 1; white-space: nowrap; font-size: 17px; min-width: 6.2em; flex: none; }
+.chapa .banda { font-size: 0.34em; letter-spacing: 0.15em; padding: 2px 5px 1px; text-align: center; font-weight: 700; }
+.chapa .num { letter-spacing: 0.09em; padding: 3px 7px 2px; text-align: center; font-weight: 700; }
+.chapa.mercosur { background: #fbfbf7; color: #151515; border: 1.5px solid #151515; }
+.chapa.mercosur .banda { background: #1d3c8f; color: #fff; }
+.chapa.vieja { background: #101010; color: #f3f3ef; border: 1.5px solid #a9adb1; }
+.chapa.vieja .banda { color: #a9adb1; padding-bottom: 0; }
+.chapa.vacia { color: var(--texto-3); border: 1.5px dashed var(--borde); background: none; }
+.chapa.grande { font-size: 24px; }
+.chapa.chica { font-size: 13px; min-width: 5.4em; }
+
+/* ---------- Controles ---------- */
+.boton { display: inline-flex; align-items: center; justify-content: center; gap: 6px; height: 32px; padding: 0 12px;
+  border: 1px solid var(--control-borde); border-radius: 4px; background: var(--control); color: var(--texto);
+  cursor: pointer; font-weight: 500; font-size: 13px; white-space: nowrap; text-decoration: none; flex: none; }
+.boton:hover { background: var(--control-alto); }
+.boton:disabled { opacity: 0.5; cursor: default; }
+.boton.principal { background: var(--chapa); border-color: var(--chapa); color: #1a1a1a; font-weight: 600; }
+.boton.principal:hover { background: #fff; }
+.boton.texto { background: transparent; }
+.boton.texto:hover { background: var(--control); }
+.boton.chico { height: 26px; padding: 0 9px; font-size: 12.5px; }
+.boton.peligro { color: #ffa198; border-color: rgba(224, 88, 77, 0.6); background: transparent; }
+.boton.peligro:hover { background: rgba(224, 88, 77, 0.18); }
+.boton.grande { height: 42px; font-size: 15px; }
+.boton.icono { width: 32px; padding: 0; }
+.boton.icono.grande { width: 42px; height: 36px; }
+.boton svg { width: 16px; height: 16px; }
+.boton[aria-pressed="true"] { background: var(--mercosur); border-color: var(--mercosur-claro); color: #fff; }
+
+.campo { display: grid; gap: 5px; min-width: 0; }
+.campo > span { font-size: 13px; color: var(--texto-2); }
+.campo small { color: var(--texto-3); font-size: 12.5px; }
+.entrada { height: 34px; padding: 0 10px; border-radius: 4px; border: 1px solid var(--control-borde); background: #1c1e21;
+  color: var(--texto); width: 100%; min-width: 0; }
+.entrada:focus { outline: none; border-color: var(--mercosur-claro); }
+.entrada.patente { font: 700 18px/1 var(--placa); letter-spacing: 0.1em; text-transform: uppercase; padding-top: 3px; }
+select.entrada { padding-right: 4px; }
+input[type="range"] { accent-color: var(--mercosur); width: 100%; }
+input[type="checkbox"] { accent-color: var(--mercosur); }
+input[type="file"]::file-selector-button { margin-right: 10px; height: 26px; padding: 0 10px; border: 1px solid var(--control-borde);
+  border-radius: 3px; background: var(--control); color: var(--texto); cursor: pointer; }
+.grupo { display: inline-flex; border-radius: 4px; overflow: hidden; border: 1px solid var(--control-borde); flex: none; }
+.grupo .boton { border: 0; border-radius: 0; }
+.grupo .boton + .boton { border-left: 1px solid var(--control-borde); }
+.grupo .boton[aria-current] { background: var(--mercosur); color: #fff; }
+.grupo.ancho { display: flex; width: 100%; }
+.grupo.ancho .boton { flex: 1 1 0; }
+
+/* ---------- Ingreso ----------
+   Centrado. El nombre va en una chapa Mercosur; abajo del formulario, la barrera de la playa, que se levanta al
+   entrar. Al fondo, muy tenues, las líneas de los lugares de estacionamiento. */
+.login { position: relative; min-height: 100vh; display: grid; place-items: center; padding: 40px 16px 150px; overflow: hidden;
+  background: radial-gradient(ellipse 70% 55% at 50% 40%, #46484d 0%, var(--sala) 72%); }
+.login::before { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 140px; pointer-events: none;
+  background: linear-gradient(rgba(244, 244, 239, 0.13), rgba(244, 244, 239, 0.13)) top / 100% 2px no-repeat,
+    repeating-linear-gradient(90deg, rgba(244, 244, 239, 0.13) 0 2px, transparent 2px 112px);
+  -webkit-mask-image: linear-gradient(to bottom, #000 30%, transparent); mask-image: linear-gradient(to bottom, #000 30%, transparent); }
+.login-centro { position: relative; z-index: 1; width: min(400px, 100%); display: grid; justify-items: center;
+  animation: aparecer 0.6s ease-out both; }
+@keyframes aparecer { from { opacity: 0; transform: translateY(10px); } }
+.chapa.gigante { font-size: 54px; min-width: 0; margin: 0; border-width: 3px; border-radius: 9px;
+  box-shadow: 0 16px 34px rgba(0, 0, 0, 0.38), 0 2px 0 rgba(0, 0, 0, 0.3); }
+.chapa.gigante .banda { position: relative; font-size: 11px; letter-spacing: 0.24em; padding: 5px 40px 4px; }
+.chapa.gigante .num { letter-spacing: 0.13em; padding: 11px 28px 6px; }
+.chapa .bandera { position: absolute; right: 9px; top: 50%; width: 16px; height: 10px; transform: translateY(-50%); border-radius: 1px;
+  background: linear-gradient(#74acdf 33.3%, #fff 33.3% 66.6%, #74acdf 66.6%); }
+.login .bajada { color: var(--texto-2); margin: 18px 0 22px; text-align: center; font-size: 15px; text-wrap: balance; }
+.tarjeta-login { width: 100%; display: grid; gap: 14px; padding: 22px 22px 20px; background: var(--panel);
+  border: 1px solid var(--borde); border-radius: 10px; box-shadow: 0 18px 40px rgba(0, 0, 0, 0.28); }
+.tarjeta-login .entrada { height: 40px; font-size: 15px; }
+.login .error { color: #ffa198; min-height: 18px; margin: -4px 0; font-size: 13px; }
+.login .pie-login { margin: 28px 0 0; color: var(--texto-3); font-size: 12.5px; text-align: center; }
+.login.pasando { animation: salir 0.25s 0.6s ease-in forwards; }
+@keyframes salir { to { opacity: 0; } }
+
+/* ---------- Estructura ---------- */
+.barra { display: flex; align-items: center; gap: 18px; height: var(--barra); padding: 0 20px; background: var(--panel);
+  border-bottom: 1px solid var(--borde); position: sticky; top: 0; z-index: 10; }
+.barra .marca { display: flex; align-items: center; gap: 9px; font-size: 17px; font-weight: 600; letter-spacing: -0.01em;
+  color: var(--texto); text-decoration: none; }
+.barra .marca svg { width: 30px; height: 19px; flex: none; }
+.barra nav { display: flex; gap: 4px; }
+.barra nav a { display: flex; align-items: center; height: 34px; padding: 0 14px; border-radius: 6px; color: var(--texto-2);
+  text-decoration: none; font-weight: 500; border: 1px solid transparent; }
+.barra nav a:hover { color: var(--texto); background: var(--panel-2); }
+.barra nav a[aria-current="page"] { color: var(--texto); background: var(--control); border-color: var(--control-borde); }
+.barra .derecha { margin-left: auto; display: flex; align-items: center; gap: 14px; color: var(--texto-2); font-size: 13px; }
+.conexion { color: #ffa198; }
+.reloj { font-family: var(--angosta); font-size: 15px; color: var(--texto); font-variant-numeric: tabular-nums; }
+.contenido { padding: 16px 20px 32px; }
+
+/* Los paneles: más oscuros que el fondo y con borde. */
+.camara, .bloque, .ficha, .pantalla, .tabla, .tira button { background: var(--panel); border: 1px solid var(--borde); border-radius: 6px; }
+
+/* ---------- Sala ---------- */
+.sala { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 16px; align-items: start; }
+.sala.inspeccionando { grid-template-columns: minmax(0, 1fr); }
+.sala.inspeccionando .lateral { display: none; }
+.muro { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(380px, 100%), 1fr)); gap: 14px; }
+
+.camara { overflow: hidden; display: flex; flex-direction: column; outline: 2px solid transparent; outline-offset: -1px;
+  transition: outline-color 0.25s; }
+.camara[data-estado="permitido"] { outline-color: var(--permitido); }
+.camara[data-estado="denegado"] { outline-color: var(--denegado); }
+.camara-cabeza { display: flex; align-items: center; gap: 9px; padding: 8px 12px; min-width: 0; border-bottom: 1px solid var(--borde); }
+.camara-cabeza h2 { font-size: 15px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+/* El número de cada cámara, como la etiqueta pegada en un monitor. */
+.numero-camara { flex: none; font: 600 12.5px/1 var(--ui); padding: 4px 7px 3px; border-radius: 3px; background: var(--chapa);
+  color: #1a1a1a; white-space: nowrap; }
+.camara-cabeza .modelo { margin-left: auto; font-size: 13px; color: var(--texto-2); white-space: nowrap; }
+.camara-cabeza .modelo i { font-style: normal; display: inline-block; width: 8px; height: 8px; border-radius: 2px;
+  margin-right: 5px; background: var(--c); }
+
+.visor { position: relative; background: #000; aspect-ratio: 16 / 10; overflow: hidden; cursor: zoom-in; touch-action: none; }
+.lienzo { position: absolute; inset: 0; transform-origin: 0 0; }
+.lienzo.siguiendo { transition: transform 0.12s linear; }
+.lienzo img, .lienzo svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.lienzo img { object-fit: contain; }
+.lienzo svg { overflow: visible; pointer-events: none; }
+.lienzo svg rect { fill: none; vector-effect: non-scaling-stroke; }
+.lienzo svg text { font-family: var(--angosta); font-weight: 600; }
+.visor .espera { position: absolute; inset: 0; display: grid; place-items: center; color: var(--texto-3); }
+.visor .sobre { position: absolute; z-index: 1; font: 500 12px/1 var(--angosta); color: rgba(255, 255, 255, 0.9);
+  text-shadow: 0 1px 2px #000; font-variant-numeric: tabular-nums; pointer-events: none; }
+.visor .sobre.izq { top: 9px; left: 10px; }
+.visor .sobre.der { top: 9px; right: 10px; }
+.visor .pausa-marca { background: var(--chapa); color: #111; text-shadow: none; padding: 3px 6px 2px; border-radius: 2px; }
+.mensaje { position: absolute; z-index: 1; left: 0; bottom: 0; padding: 6px 12px 6px 10px; background: rgba(0, 0, 0, 0.78);
+  border-left: 4px solid var(--c, var(--texto-3)); font-size: 14px; font-weight: 500; pointer-events: none; }
+
+.traza { display: block; width: 100%; height: 58px; background: #1c1e21; cursor: pointer; touch-action: none;
+  border-top: 1px solid var(--borde); border-bottom: 1px solid var(--borde); }
+.camara-pie { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 10px; padding: 9px 12px 10px; }
+.lectura { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.lectura .quien { font-size: 13px; color: var(--texto-2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.lectura .quien strong { color: var(--texto); font-weight: 600; }
+.camara-pie .acciones { display: flex; gap: 10px; align-items: center; }
+
+/* La barrera: el brazo gira sobre la luz. Sube parejo y al bajar rebota apenas contra el apoyo. */
+.barrera { flex: none; display: block; }
+.barrera .piso { stroke: #565a60; stroke-width: 1; }
+.barrera .gabinete { fill: #8d9196; }
+.barrera .apoyo { fill: #6f7379; }
+.barrera .brazo { transform-box: view-box; transform-origin: 9px 36px; transition: transform 0.9s cubic-bezier(0.4, 0, 0.55, 1.12); }
+.barrera.abierta .brazo { transform: rotate(-86deg); transition: transform 1s cubic-bezier(0.45, 0, 0.25, 1); }
+.barrera .brazo rect { fill: url(#rayas-barrera); }
+.barrera .luz { fill: var(--denegado); stroke: #1c1e21; stroke-width: 1.2; transition: fill 0.2s; }
+.barrera.abierta .luz { fill: var(--permitido); }
+/* La de cada cámara, en su recuadro: entra entera tanto baja como levantada. */
+.barrera:not(.barrera-grande) { width: 44px; height: 44px; background: #1c1e21; border: 1px solid var(--borde); border-radius: 5px;
+  overflow: hidden; transition: border-color 0.3s; }
+.barrera:not(.barrera-grande).abierta { border-color: rgba(92, 193, 116, 0.7); }
+/* La del ingreso, a lo ancho: al entrar se levanta por encima del formulario. */
+.barrera-grande { position: relative; z-index: 2; width: 100%; height: auto; margin-top: 16px; overflow: visible; }
+.barrera-grande .brazo { transform-origin: 17px 23px; }
+.barrera-grande .brazo rect { fill: url(#rayas-barrera-grande); }
+.barrera-grande .luz { stroke-width: 2; }
+.barrera-grande.abierta .brazo { transform: rotate(-84deg); transition-duration: 0.8s; }
+.barrera-grande.negando .brazo { animation: negar 0.6s ease-in-out; }
+.barrera-grande.negando .luz { animation: titilar 0.3s steps(1) 2; }
+@keyframes negar { 0%, 100% { transform: rotate(0); } 30% { transform: rotate(-6deg); } 60% { transform: rotate(0); } 80% { transform: rotate(-2deg); } }
+@keyframes titilar { 50% { fill: #5b201c; } }
+
+.agregar { display: grid; place-items: center; align-content: center; min-height: 160px; border: 2px dashed var(--control-borde);
+  border-radius: 6px; background: none; color: var(--texto); cursor: pointer; font-size: 15px; }
+.agregar:hover { border-color: var(--chapa); background: rgba(244, 244, 239, 0.04); }
+.agregar span { display: block; font-size: 13px; color: var(--texto-2); margin-top: 4px; text-align: center; max-width: 30ch; }
+
+/* ---------- Columna derecha: lo que pasó y los autorizados ----------
+   Ocupa el alto de la ventana y cada lista tiene su propio scroll: nada queda fuera de la pantalla, ni con zoom. */
+.lateral { position: sticky; top: var(--arriba); height: calc(100vh - var(--arriba) - 16px); min-height: 360px;
+  display: flex; flex-direction: column; gap: 14px; }
+.bloque { display: flex; flex-direction: column; min-height: 0; }
+.bloque > header { padding: 11px 14px 10px; border-bottom: 1px solid var(--borde); }
+.bloque > header h2 { font-size: 15px; }
+.bloque > header p { margin: 2px 0 0; color: var(--texto-2); font-size: 13px; }
+.pasaron { flex: 0 1 42%; }
+.pasaron ol { list-style: none; margin: 0; padding: 0; overflow-y: auto; flex: 1 1 auto; min-height: 0; }
+.paso { display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 10px; padding: 9px 14px; }
+.paso + .paso { border-top: 1px solid #383b3f; }
+.paso .recorte { width: 56px; height: 34px; object-fit: cover; border-radius: 2px; background: var(--control); image-rendering: pixelated; }
+.paso .fila { display: flex; align-items: center; gap: 8px; justify-content: space-between; }
+.paso .decision { font-size: 13px; font-weight: 600; color: var(--c); }
+.paso small { display: block; color: var(--texto-3); font-size: 12.5px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.paso .boton { margin-top: 6px; }
+.paso .autorizar { display: flex; gap: 6px; margin-top: 6px; }
+.paso .autorizar .boton { margin-top: 0; }
+.paso.nuevo { animation: llega 1.2s ease-out; }
+@keyframes llega { from { background: rgba(244, 244, 239, 0.08); } to { background: transparent; } }
+
+.autorizados { flex: 1 1 58%; }
+.autorizados .alta { display: grid; grid-template-columns: 110px minmax(0, 1fr) auto; gap: 6px; padding: 10px 14px 4px; }
+.autorizados .previa { padding: 0 14px 6px; min-height: 22px; font-size: 12.5px; color: var(--texto-3); }
+.autorizados .previa.mal { color: #ffa198; }
+.autorizados .previa.bien { color: var(--permitido); }
+.autorizados .buscar { padding: 0 14px 8px; }
+.autorizados ul { list-style: none; margin: 0; padding: 0; overflow-y: auto; flex: 1 1 auto; min-height: 0;
+  border-top: 1px solid var(--borde); }
+.autorizado { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 12px; align-items: start; padding: 9px 14px; }
+.autorizado + .autorizado { border-top: 1px solid #383b3f; }
+.autorizado .datos { display: grid; gap: 5px; min-width: 0; }
+.autorizado .nombre { background: none; border: 0; padding: 0; text-align: left; cursor: text; min-width: 0; width: 100%; }
+.autorizado .nombre strong { display: block; font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.autorizado .nombre small { display: block; color: var(--texto-3); font-size: 12.5px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.autorizado.suspendido .chapa, .autorizado.suspendido .nombre { opacity: 0.45; }
+.autorizado .editar { display: grid; gap: 5px; }
+.autorizado .acciones { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; font-size: 12.5px; }
+
+/* ---------- Inspector ----------
+   Es una sola pantalla, sin scroll: ocupa justo el alto de la ventana. El video toma el alto que dejan los controles
+   y la línea de tiempo, y el panel de la derecha no crece. */
+.contenido:has(> .sala.inspeccionando) { padding-top: 12px; padding-bottom: 12px; }
+.sala.inspeccionando { display: block; height: calc(100vh - var(--barra) - 24px); min-height: 300px; }
+.sala.inspeccionando > #principal { height: 100%; }
+.inspector { height: 100%; display: grid; grid-template-rows: auto minmax(0, 1fr); gap: 10px; }
+.inspector-cabeza { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.inspector-cabeza .nombre-camara { flex: 0 1 300px; min-width: 150px; font-size: 16px; font-weight: 600; height: 34px; }
+.inspector-cabeza .archivo { flex: 1 1 0; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  color: var(--texto-3); font-size: 13px; }
+.cambiar-camara { display: flex; align-items: center; gap: 8px; flex: none; }
+.cambiar-camara > span { color: var(--texto-2); font-size: 13px; }
+.cambiar-camara .boton { min-width: 34px; padding: 0 10px; }
+.mesa { height: 100%; min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr) clamp(290px, 27vw, 370px); gap: 12px; }
+.mesa > * { min-width: 0; }
+.pantalla { display: grid; grid-template-rows: auto minmax(0, 1fr) auto auto; grid-template-columns: minmax(0, 1fr); min-height: 0;
+  overflow: hidden; container-type: inline-size; }
+/* Si la columna del video queda angosta, se esconden los controles que tienen atajo: Ajustar (tecla 0 o doble clic)
+   y el valor del zoom. */
+@container (max-width: 600px) {
+  .herramientas [data-zoom="ajustar"], .herramientas .zoom-valor { display: none; }
+}
+@container (max-width: 500px) {
+  .transporte .tiempo small { display: none; }
+}
+.pantalla .visor { aspect-ratio: auto; height: auto; min-height: 0; }
+.pantalla .visor.zoom { cursor: grab; }
+.pantalla .visor.arrastrando { cursor: grabbing; }
+/* Las herramientas del visor van en su propia fila, arriba del video: no tapan ninguna caja. */
+.herramientas { display: flex; justify-content: flex-end; align-items: center; gap: 6px; padding: 7px 8px;
+  border-bottom: 1px solid var(--borde); }
+.herramientas .separador { flex: 1 1 auto; }
+.herramientas .zoom-valor { min-width: 40px; height: 32px; line-height: 32px; text-align: center; font-size: 14px; color: var(--texto-2); }
+.transporte { display: flex; align-items: center; gap: 8px; padding: 7px 8px; border-top: 1px solid var(--borde); min-width: 0; }
+.transporte .tiempo { font-family: var(--angosta); font-size: 15px; font-variant-numeric: tabular-nums; margin-left: 4px;
+  min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.transporte .tiempo small { color: var(--texto-3); font-size: 13px; }
+.transporte .empuje { margin-left: auto; }
+.linea-tiempo { display: block; width: 100%; height: clamp(64px, 15vh, 128px); background: #1c1e21; cursor: crosshair; touch-action: none;
+  border-top: 1px solid var(--borde); }
+
+/* El panel de la derecha: arriba el detector y el OCR, abajo lo que se lee. La lupa es lo único que se achica. */
+.ficha { display: grid; align-content: start; min-width: 0; }
+.ficha section { display: grid; gap: 8px; padding: 12px 14px; min-width: 0; }
+.ficha section > * { min-width: 0; }
+.ficha section + section { border-top: 1px solid var(--borde); }
+.ficha h3 { font-size: 14px; }
+.ficha .fila { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+.ficha .fila > span { font-size: 13px; color: var(--texto-2); }
+.ficha output { font: 600 17px var(--angosta); color: var(--mercosur-claro); font-variant-numeric: tabular-nums; }
+.mesa > .ficha { display: flex; flex-direction: column; min-height: 0; overflow: hidden; }
+.mesa > .ficha section { display: flex; flex-direction: column; flex: none; }
+.mesa > .ficha .panel-lectura { flex: 1 1 auto; min-height: 0; }
+.ficha .titulo { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+.ficha .titulo > span { font-size: 12.5px; color: var(--texto-3); white-space: nowrap; }
+.pestanas { display: none; }
+.nota { margin: 0; font-size: 12.5px; color: var(--texto-3); }
+
+/* Cada detector es una fila que se puede elegir: la de la cámara queda marcada con su color. */
+.modelos-vivo { display: grid; gap: 6px; }
+.modelo-fila { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; grid-template-areas: "nombre valor etiqueta" "medidor medidor ms";
+  gap: 6px 10px; align-items: center; width: 100%; padding: 8px 10px 9px; border-radius: 5px; background: var(--panel-2);
+  border: 1px solid var(--borde); color: var(--texto); font-size: 13px; text-align: left; cursor: pointer; }
+.modelo-fila:hover:not(:disabled):not(.propio) { border-color: var(--control-borde); background: #383b3f; }
+.modelo-fila.propio { border-color: var(--c); box-shadow: inset 3px 0 0 var(--c); cursor: default; }
+.modelo-fila:disabled { opacity: 0.5; cursor: default; }
+.modelo-fila .nombre { grid-area: nombre; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.modelo-fila .nombre i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; background: var(--c); margin-right: 7px; vertical-align: -1px; }
+.modelo-fila .valor { grid-area: valor; font-size: 15px; font-weight: 600; min-width: 2.4em; text-align: right; }
+.modelo-fila .valor.pasa { color: var(--permitido); }
+.modelo-fila.apagado .valor { color: var(--texto-3); font-weight: 400; }
+.modelo-fila .ms { grid-area: ms; color: var(--texto-3); font-size: 12.5px; text-align: right; line-height: 1; }
+.modelo-fila .etiqueta { grid-area: etiqueta; min-width: 54px; padding: 2px 8px; border-radius: 3px; font-size: 12px; text-align: center;
+  color: var(--texto-2); border: 1px solid transparent; }
+.modelo-fila:not(.propio):not(:disabled) .etiqueta { color: var(--texto); background: var(--control); border-color: var(--control-borde); }
+.modelo-fila.apagado .medidor { opacity: 0.45; }
+.medidor { grid-area: medidor; position: relative; height: 8px; background: #43464b; border-radius: 4px; }
+.medidor b { display: block; height: 100%; border-radius: 4px; background: var(--c); transition: width 0.15s; }
+.medidor u { position: absolute; top: -3px; bottom: -3px; width: 2px; margin-left: -1px; background: var(--mercosur-claro); }
+.umbral { display: grid; gap: 2px; }
+.umbral .fila { display: flex; justify-content: space-between; align-items: center; gap: 8px; min-height: 28px; }
+.umbral label { font-size: 13px; color: var(--texto-2); }
+.umbral output { margin-left: 4px; }
+.umbral .muy-tenue { font-size: 12.5px; }
+
+.lupa { background: #000; border-radius: 3px; min-height: 64px; display: grid; place-items: center; overflow: hidden; }
+.lupa img { width: 100%; image-rendering: pixelated; }
+.lupa p { color: var(--texto-3); font-size: 13px; padding: 10px 12px; margin: 0; text-align: center; }
+/* En el inspector la lupa es lo único que se achica si falta alto. */
+.panel-lectura .lupa { position: relative; flex: 1 1 90px; min-height: 56px; max-height: 170px; }
+.panel-lectura .lupa img { position: absolute; inset: 0; height: 100%; object-fit: contain; }
+.lectura-ocr { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 3px 10px; font-size: 13px; margin: 0; }
+.lectura-ocr dt { color: var(--texto-3); }
+.lectura-ocr dd { margin: 0; }
+.leyo { display: flex; align-items: center; gap: 10px; font-size: 13px; }
+.leyo:empty { display: none; }
+.leyo small { display: block; color: var(--texto-3); font-size: 12px; }
+.votos { display: grid; gap: 5px; }
+.voto { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 8px; align-items: center; font-size: 13px; }
+.voto .barra-voto { height: 6px; border-radius: 3px; background: #43464b; overflow: hidden; }
+.voto .barra-voto i { display: block; height: 100%; background: var(--leyendo); }
+
+/* ---------- Diálogo para agregar cámaras ---------- */
+dialog { border: 1px solid var(--borde); border-radius: 8px; padding: 0; background: var(--panel); color: var(--texto);
+  width: min(780px, calc(100vw - 32px)); max-height: calc(100vh - 48px); }
+dialog::backdrop { background: rgba(10, 10, 12, 0.6); }
+.dialogo { display: grid; gap: 14px; padding: 18px 20px 20px; }
+.dialogo h2 { font-size: 18px; }
+.dialogo p { margin: 0; color: var(--texto-2); }
+.videos { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; max-height: 46vh; overflow-y: auto; padding: 2px; }
+.video { position: relative; display: grid; gap: 4px; padding: 6px; border-radius: 4px; background: var(--sala); cursor: pointer;
+  border: 1px solid var(--borde); outline: 2px solid transparent; }
+.video:has(input:checked) { outline-color: var(--chapa); }
+.video input { position: absolute; opacity: 0; }
+.video img { width: 100%; aspect-ratio: 4 / 3; object-fit: contain; background: #000; border-radius: 2px; }
+.video strong { font-weight: 500; font-size: 13px; overflow-wrap: anywhere; }
+.video small { color: var(--texto-3); font-size: 12px; }
+.subidas { display: grid; gap: 6px; }
+.subida { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 10px; font-size: 13px; }
+.subida .progreso { grid-column: 1 / -1; height: 4px; background: var(--control); border-radius: 2px; overflow: hidden; }
+.subida .progreso i { display: block; height: 100%; width: 0; background: var(--chapa); }
+.dialogo .pie { display: flex; gap: 10px; align-items: end; flex-wrap: wrap; }
+.dialogo .pie .campo { flex: 1 1 200px; }
+.soltar.encima { outline: 2px dashed var(--chapa); outline-offset: 4px; }
+
+/* ---------- Registro y laboratorio ---------- */
+.filtros { display: flex; gap: 10px; flex-wrap: wrap; align-items: end; margin-bottom: 12px; }
+.filtros .campo { min-width: 150px; }
+.filtros .empuje { margin-left: auto; }
+.tabla { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+th { text-align: left; font-weight: 500; color: var(--texto-3); padding: 10px 12px; white-space: nowrap; border-bottom: 1px solid var(--borde); }
+td { padding: 8px 12px; border-bottom: 1px solid #383b3f; vertical-align: middle; }
+tr:last-child td { border-bottom: 0; }
+td.estado { color: var(--c); font-weight: 600; }
+.pie-tabla { color: var(--texto-3); font-size: 13px; }
+.laboratorio { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr)); gap: 14px; align-items: start; }
+#resultados > .ficha { padding: 12px 14px; gap: 10px; }
+.laboratorio .ficha p { margin: 0; color: var(--texto-2); font-size: 13px; max-width: 60ch; }
+.resultado-foto { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 14px; }
+.resultado-foto > img { border-radius: 4px; background: #000; }
+.vacio { color: var(--texto-2); padding: 18px 14px; margin: 0; }
+
+/* ---------- Avisos ---------- */
+#avisos { position: fixed; left: 20px; bottom: 20px; z-index: 50; display: grid; gap: 6px; }
+.aviso { padding: 9px 12px; border-radius: 4px; background: var(--chapa); color: #1a1a1a; font-size: 13.5px; max-width: 380px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35); }
+.aviso.mal { background: var(--denegado); color: #fff; }
+
+/* ---------- Pantallas chicas o con zoom ---------- */
+@media (max-width: 1100px) {
+  .sala { grid-template-columns: minmax(0, 1fr); }
+  .lateral { position: static; height: auto; min-height: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); align-items: start; }
+  .pasaron ol { max-height: 340px; }
+  .autorizados ul { max-height: 420px; }
+  .inspector-cabeza .archivo { display: none; }
+}
+/* Con la ventana baja (por ejemplo, con zoom del navegador) el panel del inspector muestra una cosa por vez, con
+   dos pestañas. Así sigue entrando en la pantalla sin scroll. */
+@media (max-height: 760px) and (min-width: 821px) {
+  .pestanas { display: flex; gap: 4px; padding: 8px 8px 0; border-bottom: 1px solid var(--borde); flex: none; }
+  .pestanas button { flex: 1 1 0; height: 34px; margin-bottom: -1px; border: 1px solid transparent; border-bottom: 0;
+    border-radius: 5px 5px 0 0; background: none; color: var(--texto-2); font-weight: 500; cursor: pointer; }
+  .pestanas button:hover { color: var(--texto); }
+  .pestanas button[aria-selected="true"] { background: var(--panel-2); border-color: var(--borde); color: var(--texto); }
+  .ficha[data-pestana="detector"] [data-panel="lectura"], .ficha[data-pestana="lectura"] [data-panel="detector"] { display: none; }
+  .ficha[data-pestana="lectura"] .panel-lectura { border-top: 0; }
+  .panel-lectura .lupa { max-height: none; }
+}
+@media (max-height: 560px) and (min-width: 821px) {
+  .herramientas, .transporte { padding-top: 4px; padding-bottom: 4px; }
+  .mesa > .ficha section { padding-top: 9px; padding-bottom: 9px; gap: 6px; }
+  .panel-ocr { flex-direction: row !important; flex-wrap: wrap; align-items: center; }
+  .panel-ocr .titulo { flex: none; }
+  .panel-ocr .grupo { flex: 1 1 0; width: auto; }
+  .panel-ocr select { flex: 1 1 100%; }
+  .panel-lectura .lupa { min-height: 40px; }
+  .voto ~ .nota { display: none; }
+}
+/* Angosto (un celular): el inspector se apila y la página scrollea. */
+@media (max-width: 820px) {
+  .sala.inspeccionando { height: auto; min-height: 0; }
+  .inspector, .mesa { height: auto; }
+  .mesa { grid-template-columns: minmax(0, 1fr); }
+  .pantalla .visor { height: 56vh; }
+  .mesa > .ficha { overflow: visible; }
+  .inspector-cabeza { flex-wrap: wrap; }
+  .inspector-cabeza .nombre-camara { flex: 1 1 100%; order: 5; }
+  .transporte { flex-wrap: wrap; }
+}
+@media (max-width: 900px) {
+  .resultado-foto { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 640px) {
+  .barra { gap: 10px; padding: 0 12px; }
+  .barra .derecha .reloj, .barra .derecha .usuario { display: none; }
+  .barra .marca { font-size: 0; gap: 0; }
+  .barra nav a { padding: 0 9px; }
+  .contenido { padding: 12px 12px 28px; }
+  .chapa.gigante { font-size: 40px; }
+  .chapa.gigante .banda { font-size: 9px; padding: 4px 32px 3px; }
+  .herramientas .boton[data-zoom="ajustar"], .herramientas .zoom-valor { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}

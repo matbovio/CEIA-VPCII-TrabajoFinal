@@ -39,7 +39,7 @@ EJEMPLOS_DETECTOR = [
     ("xenon__00045.jpg", "falso positivo"),  # etiqueta mal hecha: una caja para cinco patentes
     ("xenon__00225.jpg", "falso negativo"),  # etiqueta mal hecha: la caja cubre el auto
     ("obs9r__00031.jpg", "falso positivo"),  # patente sin etiquetar
-    ("xenon__00229.jpg", "falso negativo"),  # patente lejana
+    ("xenon__00628.jpg", "falso negativo"),  # patente lejana: 27 px en una foto de 3024 px
     ("xenon__00430.jpg", "falso negativo"),  # patente de costado
     ("xenon__00333.jpg", "falso negativo"),  # patente oscura
 ]

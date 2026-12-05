@@ -1,8 +1,9 @@
 imagen,tipo,caja,causa,detalle
-8aydr__00110.jpg,falso negativo,194 145 399 250,confianza bajo el umbral,"patente sucia y en ángulo; el modelo la encuentra con 0,15"
+8aydr__00110.jpg,falso negativo,194 145 399 250,patente oscura o borrosa,"patente vieja, sucia y en sombra; el modelo la encuentra con 0,003"
 8aydr__00110.jpg,falso negativo,303 179 395 213,etiqueta mal hecha,segunda caja real floja sobre la misma patente
 obs9r__00031.jpg,falso positivo,150 447 191 466,patente sin etiquetar,el modelo encuentra una patente real que no tiene caja
 obs9r__00032.jpg,falso negativo,806 424 899 497,confianza bajo el umbral,"patente clara; el modelo la encuentra con 0,23"
+obs9r__00032.jpg,falso positivo,281 294 336 314,patente sin etiquetar,"patente de un auto estacionado al fondo, sin caja"
 obs9r__00038.jpg,falso positivo,371 406 411 425,patente sin etiquetar,el modelo encuentra una patente real que no tiene caja
 xenon__00007.jpg,falso negativo,914 583 939 596,patente lejana,24 px de ancho y borrosa
 xenon__00045.jpg,falso positivo,38 124 169 169,etiqueta mal hecha,una sola caja real para una pila de cinco patentes; el modelo marca cada una
@@ -14,25 +15,35 @@ xenon__00045.jpg,falso negativo,32 13 174 225,etiqueta mal hecha,una sola caja r
 xenon__00072.jpg,falso positivo,216 160 386 254,etiqueta mal hecha,la caja real cubre todo el paragolpes; la del modelo es la patente
 xenon__00072.jpg,falso negativo,1 0 719 297,etiqueta mal hecha,la caja real cubre todo el paragolpes; la del modelo es la patente
 xenon__00074.jpg,falso positivo,59 45 86 65,patente sin etiquetar,patente lejana en una foto oscura que no tiene caja
-xenon__00081.jpg,falso negativo,390 326 449 364,patente lejana,58 px de ancho y foto oscura
+xenon__00081.jpg,falso negativo,390 326 449 364,etiqueta mal hecha,"caja real floja: la del modelo es la patente, con 0,60, y queda en IoU 0,37"
+xenon__00081.jpg,falso positivo,400 337 439 358,etiqueta mal hecha,"caja real floja: la del modelo es la patente, con 0,60, y queda en IoU 0,37"
 xenon__00090.jpg,falso positivo,270 101 468 266,etiqueta mal hecha,la caja real cubre casi toda la foto; la del modelo es la patente
 xenon__00090.jpg,falso negativo,61 0 719 643,etiqueta mal hecha,la caja real cubre casi toda la foto; la del modelo es la patente
-xenon__00218.jpg,falso negativo,217 293 267 322,patente oscura o borrosa,"patente en sombra; el modelo la encuentra con 0,04"
+xenon__00128.jpg,falso negativo,537 139 609 215,moto,"patente de moto (fuera del alcance); el modelo la encuentra con 0,33"
+xenon__00164.jpg,falso negativo,1146 893 1298 1033,moto,"patente de moto (fuera del alcance); el modelo la encuentra con 0,25"
+xenon__00218.jpg,falso negativo,217 293 267 322,etiqueta mal hecha,"caja real floja: la del modelo es la patente, con 0,53, y queda en IoU 0,26"
+xenon__00218.jpg,falso positivo,231 299 256 314,etiqueta mal hecha,"caja real floja: la del modelo es la patente, con 0,53, y queda en IoU 0,26"
+xenon__00224.jpg,falso positivo,560 1 640 124,fondo confundido con patente,el modelo marca el borde de un cordón de cemento
 xenon__00225.jpg,falso negativo,0 0 400 400,etiqueta mal hecha,la caja real cubre todo el frente del auto
-xenon__00229.jpg,falso negativo,344 43 407 86,patente lejana,63 px de ancho
+xenon__00229.jpg,falso negativo,344 43 407 86,etiqueta mal hecha,"caja real floja: la del modelo es la patente, con 0,64, y queda en IoU 0,19"
+xenon__00229.jpg,falso positivo,357 53 391 68,etiqueta mal hecha,"caja real floja: la del modelo es la patente, con 0,64, y queda en IoU 0,19"
+xenon__00251.jpg,falso positivo,223 164 554 640,moto,patente de moto en dos renglones: el modelo la encuentra y suma una segunda caja sobre la mitad de abajo
+xenon__00271.jpg,falso positivo,135 118 640 640,moto,patente vieja de moto que llena la foto: el modelo la encuentra y suma una segunda caja corrida
 xenon__00285.jpg,falso positivo,56 2 640 268,caja del modelo mal ajustada,el modelo marca una caja que abarca la patente y el baúl
 xenon__00285.jpg,falso negativo,161 108 470 261,confianza bajo el umbral,"la caja ajustada sale con 0,49"
-xenon__00297.jpg,falso negativo,552 365 600 399,confianza bajo el umbral,"patente chica; el modelo la encuentra con 0,51"
+xenon__00297.jpg,falso negativo,552 365 600 399,patente lejana,"48 px y tapada en parte por el taxi; el modelo la encuentra con 0,02"
 xenon__00297.jpg,falso negativo,89 376 112 424,patente tapada o de costado,segunda patente cortada por otro auto
 xenon__00323.jpg,falso negativo,52 0 215 91,moto,patente de moto (fuera del alcance)
 xenon__00324.jpg,falso positivo,361 83 409 125,etiqueta mal hecha,dos cajas reales sobre la misma patente detrás del burro
 xenon__00324.jpg,falso negativo,340 73 426 132,etiqueta mal hecha,dos cajas reales sobre la misma patente detrás del burro
-xenon__00333.jpg,falso negativo,240 247 313 309,patente oscura o borrosa,"foto oscura; el modelo la encuentra con 0,29"
+xenon__00333.jpg,falso negativo,240 247 313 309,patente oscura o borrosa,"foto oscura; el modelo la encuentra con 0,02"
 xenon__00349.jpg,falso positivo,45 366 128 425,etiqueta mal hecha,"caja real floja: la del modelo queda en IoU 0,498"
 xenon__00349.jpg,falso negativo,11 363 143 437,etiqueta mal hecha,"caja real floja: la del modelo queda en IoU 0,498"
+xenon__00353.jpg,falso positivo,1 236 256 561,caja del modelo mal ajustada,el modelo marca una caja que abarca todo el auto blanco; las dos patentes las encuentra bien
 xenon__00388.jpg,falso negativo,1220 1229 1276 1281,patente tapada o de costado,patente cortada en el borde y borrosa
 xenon__00430.jpg,falso negativo,0 1443 404 1618,patente tapada o de costado,patente muy en ángulo en el costado de una camioneta
 xenon__00433.jpg,falso negativo,3758 1332 3816 1366,patente lejana,57 px en una foto de 4032 px
+xenon__00605.jpg,falso positivo,292 844 375 889,patente sin etiquetar,la foto no tiene ninguna caja real; el modelo encuentra la patente del auto
 xenon__00628.jpg,falso negativo,163 1308 190 1324,patente lejana,27 px en una foto de 3024 px
 xenon__00628.jpg,falso negativo,348 1281 373 1293,patente lejana,24 px en una foto de 3024 px
 xenon__00628.jpg,falso negativo,505 1258 519 1268,patente lejana,14 px en una foto de 3024 px

@@ -63,8 +63,7 @@ Solo autos. El preprocesado de OC01 queda afuera porque esa tarea no está hecha
 - [x] Además, las mismas cuatro filas solo con las patentes del test público, para poder citarlas aparte.
 - [x] Los tests de la distancia de edición pasan.
 - [x] Revisión a mano de 10 filas al azar del detalle: el texto real, el leído y el acierto coinciden.
-- [ ] Tabla lista para el paper, con el equipo y el motor anotados. Falta: la latencia es de la M4, y el
-      protocolo pide la M5 (ver pendientes).
+- [x] Tabla lista para el paper, con el equipo y el motor anotados: Apple M5, CPU.
 
 ## Cómo verificar
 
@@ -96,27 +95,32 @@ Desde `prototipo/`:
 - **Problemas encontrados:**
   - **Dos etiquetas de obs9r traían un espacio** (`UFA 770`, `GOL 428`) y contaban como error aunque el OCR
     leyera bien. Se corrigió en `armar_recortes_ocr.py` (DT10): el texto real queda solo con letras y números.
+  - **Un proceso del sistema (el servidor de Bluetooth de macOS) ocupaba un núcleo de la CPU** durante la
+    medición de latencia en la M5, y también durante las anteriores en esa máquina (DE08). No se puede frenar sin
+    reiniciar. Las mediciones de la M5 son comparables entre sí (ver PI12).
   - **La corrección por formato todavía tiene las plantillas de moto.** Con EasyOCR, varias lecturas malas de
     autos se "arreglan" hasta encajar en un formato de moto (`IQ097II`, `HB521OW`). Con las motos fuera del
     alcance, conviene sacar esas plantillas de `postproceso.py` y volver a medir (queda como pendiente, toca
     OC04).
 - **Resultados** (con el comando que los generó):
-  - `.venv/bin/python herramientas/evaluar_ocr.py`, en una Mac con Apple M4, CPU.
-    Tablas en `resultados/evaluacion_ocr.csv` y `evaluacion_ocr_detalle.csv`.
+  - `.venv/bin/python herramientas/evaluar_ocr.py`, en la Mac con Apple M5, CPU, enchufada y sin modo de bajo
+    consumo. Tablas en `resultados/evaluacion_ocr.csv` y `evaluacion_ocr_detalle.csv`.
+  - La exactitud no depende de la máquina: una corrida anterior en una M4 dio las mismas 170 lecturas. Solo
+    cambia la latencia.
   - **Las 85 patentes:**
 
     | Motor | Corrección | Correctas | CER | No confiables | Con formato pero mal | ms (media / p95) |
     |---|---|---|---|---|---|---|
-    | EasyOCR | no | 6 (7,1 %) | 0,513 | — | — | 73,4 / 355,2 |
-    | EasyOCR | sí | 8 (9,4 %) | 0,505 | 62,4 % | 24 | 73,4 / 355,2 |
-    | fast-plate-ocr | no | 80 (94,1 %) | 0,010 | — | — | 7,0 / 9,3 |
-    | fast-plate-ocr | sí | 80 (94,1 %) | 0,010 | 1,2 % | 4 | 7,0 / 9,3 |
+    | EasyOCR | no | 6 (7,1 %) | 0,513 | — | — | 76,8 / 338,0 |
+    | EasyOCR | sí | 8 (9,4 %) | 0,505 | 62,4 % | 24 | 76,8 / 338,0 |
+    | fast-plate-ocr | no | 80 (94,1 %) | 0,010 | — | — | 7,3 / 8,8 |
+    | fast-plate-ocr | sí | 80 (94,1 %) | 0,010 | 1,2 % | 4 | 7,3 / 8,8 |
 
   - **Test público (13 patentes):** EasyOCR 0 correctas; fast-plate-ocr 12 (92,3 %).
   - **Lectura:**
     - fast-plate-ocr lee bien 94 de cada 100 patentes y es 10 veces más rápido que EasyOCR.
     - EasyOCR no sirve para este problema: muchas veces lee el marco o "ARGENTINA" en vez de la patente, o
-      pierde caracteres, y su tiempo es muy irregular (p95 de 355 ms).
+      pierde caracteres, y su tiempo es muy irregular (p95 de 338 ms).
     - **La corrección por formato no le suma nada a fast-plate-ocr.** Sus 5 errores son confusiones entre
       letras parecidas (W/M, G/C, N/M), un 0 leído como 8 en una posición de dígito y un carácter de más. La
       corrección solo cambia letras por dígitos y al revés, así que no puede arreglarlos. El de más sí lo
@@ -124,7 +128,6 @@ Desde `prototipo/`:
     - A EasyOCR la corrección le suma 2 aciertos, pero también convierte lecturas malas en patentes con
       formato válido (24 de 85).
 - **Pendientes que quedaron:**
-  - Latencia en la M5, para cumplir el protocolo: `.venv/bin/python herramientas/evaluar_ocr.py` en esa Mac.
   - Sacar las plantillas de moto de `postproceso.py` (OC04) y volver a correr.
   - Sumar las patentes transcriptas del test (etapa 2 de DT10).
   - Idea: probar `argentinian-plates-cnn-model` de fast-plate-ocr como una fila más.

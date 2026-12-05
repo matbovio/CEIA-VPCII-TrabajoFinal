@@ -1,9 +1,9 @@
 motor,variante,conjunto,patentes,correctas,correctas_pct,cer,no_confiables_pct,equivocadas_con_formato,ms_media,ms_mediana,ms_p95,equipo
-EasyOCR,sin corrección,todo DT10,85,6,7.1,0.5126,,,73.4,30.2,355.2,Apple M4
-EasyOCR,con corrección,todo DT10,85,8,9.4,0.5053,62.4,24.0,73.4,30.2,355.2,Apple M4
-fast-plate-ocr,sin corrección,todo DT10,85,80,94.1,0.0098,,,7.0,6.6,9.3,Apple M4
-fast-plate-ocr,con corrección,todo DT10,85,80,94.1,0.0098,1.2,4.0,7.0,6.6,9.3,Apple M4
-EasyOCR,sin corrección,test público,13,0,0.0,0.478,,,46.6,24.2,147.7,Apple M4
-EasyOCR,con corrección,test público,13,0,0.0,0.4652,76.9,3.0,46.6,24.2,147.7,Apple M4
-fast-plate-ocr,sin corrección,test público,13,12,92.3,0.0128,,,7.2,6.6,9.0,Apple M4
-fast-plate-ocr,con corrección,test público,13,12,92.3,0.0128,0.0,1.0,7.2,6.6,9.0,Apple M4
+EasyOCR,sin corrección,todo DT10,85,6,7.1,0.5126,,,76.8,28.3,338.0,Apple M5
+EasyOCR,con corrección,todo DT10,85,8,9.4,0.5053,62.4,24.0,76.8,28.3,338.0,Apple M5
+fast-plate-ocr,sin corrección,todo DT10,85,80,94.1,0.0098,,,7.3,7.0,8.8,Apple M5
+fast-plate-ocr,con corrección,todo DT10,85,80,94.1,0.0098,1.2,4.0,7.3,7.0,8.8,Apple M5
+EasyOCR,sin corrección,test público,13,0,0.0,0.478,,,44.0,22.6,140.5,Apple M5
+EasyOCR,con corrección,test público,13,0,0.0,0.4652,76.9,3.0,44.0,22.6,140.5,Apple M5
+fast-plate-ocr,sin corrección,test público,13,12,92.3,0.0128,,,7.7,7.5,9.0,Apple M5
+fast-plate-ocr,con corrección,test público,13,12,92.3,0.0128,0.0,1.0,7.7,7.5,9.0,Apple M5

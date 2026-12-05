@@ -25,3 +25,40 @@ Antes de correr OC05 y DE11 hacen falta los recortes del OCR:
 `.venv/bin/python herramientas/armar_recortes_ocr.py` (necesita los datasets crudos en `datos_entrenamiento/crudos/`).
 
 Cuando esté hecho, borrar este archivo y sacar los `\pendiente{...repetir en la M5}` de `paper/main.tex`.
+
+## Prompt para pasarle a un agente
+
+Si lo corre un agente (Claude Code, Cursor, Codex), Martín le puede pegar esto, abierto en la carpeta del repo:
+
+```text
+Necesito volver a correr en esta Mac (Apple M5) tres mediciones que Gonzalo hizo en su M4, para que todos
+los números del paper salgan de la misma máquina, como pide docs/protocolo-evaluacion.md.
+
+Antes de empezar, leé AGENTS.md y docs/pendientes-m5.md. Trabajá en la rama prototipo/mockup-pipeline
+(hacé git pull). Todo se corre desde prototipo/ con .venv/bin/python.
+
+1. Comprobá lo necesario y frená si falta algo:
+   - prototipo/modelos/yolo26n_patentes.pt y yolo26n_patentes.json, con "umbral": 0.4. Si el umbral no es
+     0.4, no son los pesos de la M5: avisame.
+   - prototipo/datos_entrenamiento/dataset_patentes/ y prototipo/datos_entrenamiento/crudos/obs9r/.
+   - Que la Mac esté enchufada y sin modo de bajo consumo (pmset -g batt y pmset -g). Si no, avisame.
+2. herramientas/armar_recortes_ocr.py. Tiene que decir 88 patentes de obs9r, 85 ok y 3 excluidas.
+3. herramientas/evaluar_ocr.py. La exactitud no depende de la máquina: fast-plate-ocr tiene que dar 80 de
+   85 correctas y EasyOCR 8 con corrección. Si da otra cosa, frená y avisame. Lo que cambia es la latencia.
+4. caffeinate -is .venv/bin/python herramientas/medir_latencia_etapas.py. Comprobá que las etapas sumen
+   cerca del 100 % del total y que salidas/registro.csv tenga las mismas líneas antes y después.
+5. herramientas/analizar_errores.py. Los totales de falsos positivos y negativos tienen que coincidir con
+   resultados/evaluacion_publico_test.csv (fila yolo26n: fp 19, fn 26).
+   - Al final lista los errores sin causa. Para cada uno, mirá la grilla resultados/errores_detector_test.png
+     y proponé una causa usando solo las categorías que ya están en datos/errores/causas_de11.csv. No las
+     agregues al CSV todavía: mostrame la lista (foto, tipo, caja, causa propuesta, por qué) y esperá que la
+     revise.
+   - Si avisa que algún ejemplo de la figura ya no es un error, decime cuál y proponé un reemplazo con la
+     misma causa.
+6. Cuando apruebe las causas, agregalas al CSV y volvé a correr el paso 5.
+7. Completá las bitácoras de OC05, PI12 y DE11 (docs/specs/): reemplazá los números de la M4 por los de la
+   M5 y dejá anotado el equipo y el comando. No toques paper/main.tex: los números del paper los actualiza
+   Gonzalo.
+8. Mostrame un resumen con los números nuevos de cada tabla (OCR, latencia por etapa, errores por causa)
+   comparados con los de la M4, y frená. El commit lo hago yo después de revisar el diff.
+```

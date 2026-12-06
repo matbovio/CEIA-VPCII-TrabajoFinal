@@ -14,6 +14,71 @@ Formato:
 
 ---
 
+## 2026-12-02 · La app simula una playa con varias cámaras, con página propia y login (tareas PI07, PI10 y PI11)
+- Qué se decidió:
+  - La app pasa a ser "Garita", en `prototipo/playa/`: la garita de una playa de estacionamiento.
+  - Cada cámara reproduce en loop un video de la carpeta `prototipo/videos/`, como si fuera en vivo, y lo procesa en
+    tiempo real.
+  - Cada cámara se puede inspeccionar para mostrar cómo trabaja el modelo: zoom, pausa, cuadro a cuadro, su propio
+    detector y umbral, y la comparación de los tres detectores.
+  - Tiene login de demo (`admin` / `admin`) y una lista de vehículos autorizados con su titular, editable desde la
+    pantalla principal.
+  - La configuración general queda aparte, en el Laboratorio, junto con la prueba con fotos de la app anterior.
+  - Se hizo con un servidor propio (Starlette y uvicorn) y una página web, sin Streamlit.
+- Qué se descartó:
+  - **Seguir con Streamlit.** Vuelve a correr todo el script en cada interacción y no está pensado para mostrar
+    varios videos en vivo a la vez.
+  - **Subir un video, procesarlo entero y ofrecer la descarga dentro de la app.** El video procesado lo deja
+    `herramientas/procesar_video.py` (PI05).
+- Por qué:
+  - La demo muestra el caso de uso completo: una playa que autoriza el acceso sola.
+  - Starlette, uvicorn y websockets ya venían con Streamlit, así que no se suman dependencias.
+- **Cambia el Alcance acordado en SE01,** que decía "una app de Streamlit" y dejaba afuera "varias cámaras".
+  - Lo que no cambia: cada cámara sigue siendo un video grabado con un solo vehículo por escena, y la app corre
+    local.
+  - Las varias cámaras son varios videos procesados por separado: no hay coordinación entre cámaras.
+  - **Falta que el grupo lo apruebe.** Si se aprueba, se actualiza la sección Alcance del README.
+
+## 2026-12-02 · En la app, cada cámara elige su detector y se ve lo que el detector descarta (tarea PI07)
+- Qué se decidió:
+  - Cada cámara tiene su detector, su umbral y su OCR, que se cambian en vivo.
+  - Los detectores corren desde una confianza de 0,10, y el umbral de cada cámara se aplica después.
+  - Lo que queda entre 0,10 y el umbral se dibuja como descartado.
+  - El seguimiento y la votación usan solo lo que pasa el umbral.
+- Qué se descartó: un solo modelo para toda la app, filtrado por el umbral dentro del detector.
+- Por qué:
+  - La demo tiene que mostrar cómo trabaja el modelo.
+  - Ver en el mismo video cómo cambia la confianza con cada detector, y qué deja afuera cada umbral, explica en vivo
+    lo que el paper muestra con números (DE07 y DE08).
+  - Las métricas del paper no cambian: las sigue calculando `herramientas/evaluar_detectores.py`, con su protocolo
+    (DE02).
+
+## 2026-12-02 · Seguimiento: un solo vehículo por escena une los huecos del detector (tarea PI03)
+- Qué se decidió: si ByteTrack da un ID nuevo poco después de que se dejó de ver otro vehículo (hasta 45 cuadros),
+  se lo toma como el mismo vehículo. Se puede apagar.
+- Qué se descartó: ajustar solo ByteTrack. Ninguna combinación de espera y superposición mínima mantuvo el ID en el
+  video de prueba.
+- Por qué:
+  - Cuando el auto dobla lejos de la cámara, el detector pierde la patente casi un segundo, y la patente reaparece en
+    otro lugar del cuadro. ByteTrack le daba un ID nuevo.
+  - Con eso, el mismo auto quedaba dos veces en el registro: una como "no confiable" y otra con la decisión.
+  - Se apoya en el supuesto del Alcance: un solo vehículo por escena. Con la regla, el auto mantiene un ID procesando
+    todos los cuadros y uno de cada 2, 3 y 4 (PI03).
+
+## 2026-12-02 · Parámetros iniciales de la lectura en video (tareas PI04 y PI09)
+- Qué se decidió:
+  - Se decide con 3 lecturas iguales.
+  - Vota la lectura con formato argentino y una confianza del OCR de 0,5 o más.
+  - Con la patente de menos de 40 px de ancho, se pide "Acérquese a la cámara" y no se corre el OCR.
+  - A los 30 cuadros con OCR sin decidir, se pide "Detenga el vehículo".
+  - Un vehículo visto en menos de 5 cuadros es ruido del detector.
+- Qué se descartó: decidir con una sola lectura, cuadro por cuadro.
+- Por qué:
+  - En el video de prueba, el OCR empezó a leer bien la patente recién desde unos 36 px de ancho; más chica, leía
+    basura.
+  - Procesando uno de cada 4 cuadros, una lectura con una letra cambiada quedó afuera por 3 votos contra 1.
+  - Son valores de arranque con un solo video: se eligen con datos en PI06, y se pueden cambiar desde la app.
+
 ## 2026-11-23 · Se mantiene el aumento de datos en el detector (tarea DE06)
 - Qué se decidió: YOLO26n se sigue entrenando con el aumento de datos. Por ahora es el que trae Ultralytics por
   defecto: mosaico, escala, desplazamiento, espejado y color.

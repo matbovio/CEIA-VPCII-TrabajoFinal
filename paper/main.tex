@@ -81,8 +81,8 @@ etapas, Faster R-CNN, frente a un modelo de terceros sin ajustar, y dos motores 
 genérico y uno específico de patentes, con y sin una corrección basada en los formatos argentinos.
 El ajuste fino mejora el mAP50-95 en más de 0,17 sobre el modelo de terceros. YOLO26n y Faster
 R-CNN empatan en exactitud, pero YOLO26n es unas 14 veces más rápido en CPU, por lo que es el
-detector elegido. El OCR específico lee completas el 94,1\,\% de las patentes, contra menos del
-10\,\% del genérico. El sistema completo procesa una patente en unos 31\,ms en una laptop sin GPU,
+detector elegido. El OCR específico lee completas el 94,9\,\% de las patentes, contra menos del
+12\,\% del genérico. El sistema completo procesa una patente en unos 31\,ms en una laptop sin GPU,
 lo que le permite seguir un video de 30 cuadros por segundo.
 \end{abstract}
 
@@ -469,33 +469,36 @@ Con aumento de datos & 0,638 & 0,536 \\
 \label{sec:res-ocr}
 % QUÉ VA:  Tabla IV: los dos motores, con y sin postproceso por formato (solo autos). Análisis: OCR genérico contra específico y cuánto suma el postproceso.
 % FUENTE:  OC05 (evaluación del OCR), DT10 (set de recortes con texto real).
-% ESTADO:  escrito con la etapa 1 de DT10 (85 patentes de obs9r). Números:
+% ESTADO:  escrito con DT10 completo (85 de obs9r + 93 transcriptas del test = 178). Exactitud:
 %          prototipo/resultados/evaluacion_ocr.csv (conjunto "todo DT10"); errores en
-%          evaluacion_ocr_detalle.csv; bitácora de OC05. Latencia medida en la M5.
+%          evaluacion_ocr_detalle.csv; bitácora de OC05. La columna ms sale de la corrida de Martín en
+%          la M5 (commit c123535, 85 recortes); la latencia por recorte no depende de cuántos hay.
 Para medir el OCR por separado del detector se recortaron las patentes con sus cajas reales, con
-el mismo margen que usa el sistema. Solo uno de los tres conjuntos trae el texto de cada patente:
-de sus 86 fotos salen 85 patentes de auto con el texto verificado a ojo, después de excluir dos
-motos y una caja que cortaba la patente. Como el OCR no se entrena, se usaron las tres
-particiones de ese conjunto sin riesgo de fuga. \pendiente{sumar las patentes transcriptas de la
-partición de prueba}
+el mismo margen que usa el sistema, y se anotó el texto de cada una. Uno de los tres conjuntos ya
+trae ese texto: de sus 86 fotos salen 85 patentes de auto verificadas a ojo; como el OCR no se
+entrena, se usaron sus tres particiones sin riesgo de fuga. Las 140 patentes restantes de la
+partición de prueba se transcribieron con un modelo de lenguaje y se revisaron todas a mano: 93 se leen completas, 25 son ilegibles y 22 quedan
+fuera del alcance (19 de motos y 3 extranjeras). El conjunto final tiene 178 patentes.
 
 La Tabla~\ref{tab:ocr} muestra que el OCR específico de patentes supera ampliamente al genérico:
-fast-plate-ocr lee completas 80 de las 85 patentes, con un error por carácter del 1\,\%, y tarda
-7\,ms por recorte, diez veces menos que EasyOCR. EasyOCR acierta menos del 10\,\%: muchas veces lee
-el marco de la chapa o la leyenda impresa en lugar de la patente, o pierde caracteres, y su tiempo
-es muy variable. La columna \emph{Mal} cuenta las lecturas que tienen un formato válido pero son
-incorrectas, que son las peligrosas, porque el sistema las aceptaría como buenas.
+fast-plate-ocr lee completas 169 de las 178 patentes, con un error por carácter del 2\,\%, y tarda
+7\,ms por recorte, diez veces menos que EasyOCR. Sobre las 106 de la partición de prueba el
+resultado es el mismo (95,3\,\%), así que no depende del conjunto. EasyOCR acierta alrededor del
+12\,\%: muchas veces lee el marco de la chapa o la leyenda impresa en lugar de la patente, o pierde
+caracteres, y su tiempo es muy variable. La columna \emph{Mal} cuenta las lecturas que tienen un
+formato válido pero son incorrectas, que son las peligrosas, porque el sistema las aceptaría como
+buenas.
 
-La corrección por formato no le suma aciertos a fast-plate-ocr. Sus cinco errores son confusiones
-que la corrección no puede resolver: letras parecidas entre sí (W y M, G y C, N y M), un 0 leído
-como 8 en una posición de dígito y un carácter de más. Este último sí lo detecta: al no encajar en
-ningún formato, la lectura pasa a no confiable y el sistema pide que el vehículo se acerque, en
-lugar de decidir con una patente equivocada. En EasyOCR la corrección suma dos aciertos, pero
-también convierte lecturas malas en patentes con formato válido.
+La corrección por formato no le suma aciertos a fast-plate-ocr. Cinco de sus nueve errores son
+confusiones que la corrección no puede resolver: letras parecidas entre sí (W y M, G y C, N y M, D y
+O) y un 0 leído como 8 en una posición de dígito. Los otros cuatro son lecturas con caracteres de
+más o de menos, y ahí sí actúa: al no encajar en ningún formato, pasan a no confiables y el sistema
+pide que el vehículo se acerque, en lugar de decidir con una patente equivocada. En EasyOCR la
+corrección suma dos aciertos, pero también convierte lecturas malas en patentes con formato válido.
 
 \begin{table}[t]
 \centering
-\caption{Motores de OCR sobre 85 recortes de patentes de auto. Corr.: con corrección por formato;
+\caption{Motores de OCR sobre 178 recortes de patentes de auto. Corr.: con corrección por formato;
 No conf.: lecturas sin formato; Mal: formato válido pero incorrectas. Latencia media en CPU
 (Apple M5)}
 \label{tab:ocr}
@@ -506,10 +509,10 @@ No conf.: lecturas sin formato; Mal: formato válido pero incorrectas. Latencia 
 \toprule
 Motor & Corr. & Exactas & CER & No conf. & Mal & ms \\
 \midrule
-EasyOCR        & no & 7,1\,\%  & 0,513 & --       & --  & 76,8 \\
-EasyOCR        & sí & 9,4\,\%  & 0,505 & 62,4\,\% & 24  & 76,8 \\
-fast-plate-ocr & no & 94,1\,\% & 0,010 & --       & --  & 7,3 \\
-fast-plate-ocr & sí & 94,1\,\% & 0,010 & 1,2\,\%  & 4   & 7,3 \\
+EasyOCR        & no & 10,7\,\% & 0,456 & --       & --  & 76,8 \\
+EasyOCR        & sí & 11,8\,\% & 0,453 & 61,8\,\% & 47  & 76,8 \\
+fast-plate-ocr & no & 94,9\,\% & 0,021 & --       & --  & 7,3 \\
+fast-plate-ocr & sí & 94,9\,\% & 0,021 & 2,2\,\%  & 5   & 7,3 \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -627,8 +630,8 @@ siguientes conclusiones:
         encontradas.} Quitarlo le resta 0,085 de mAP50-95 en validación y 0,066 en prueba, con el
         mismo F1. Una caja más ajustada importa porque de ella sale el recorte que lee el OCR.
   \item \emph{Un OCR específico de patentes supera por mucho a uno genérico.} fast-plate-ocr lee
-        completas el 94,1\,\% de las patentes, con un error por carácter del 1\,\% y 7\,ms por
-        recorte; EasyOCR no llega al 10\,\% y tarda diez veces más.
+        completas el 94,9\,\% de 178 patentes, con un error por carácter del 2\,\% y 7\,ms por
+        recorte; EasyOCR no llega al 12\,\% y tarda diez veces más.
   \item \emph{La corrección por formato no suma aciertos, pero hace más seguro al sistema.} Los
         errores de fast-plate-ocr son letras parecidas entre sí, que la corrección no puede
         resolver; lo que sí hace es descartar las lecturas que no encajan en ningún formato, que

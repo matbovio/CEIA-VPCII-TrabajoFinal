@@ -1,8 +1,9 @@
 # Prototipo (mock-up) del pipeline
 
-Prueba de la arquitectura de punta a punta con **fotos**: detectar la patente → recortarla → leerla con
-OCR → validarla contra la lista de autorizados. No reemplaza las tareas del tablero: sirve para probar las
-interfaces (SE06) y tener números tempranos antes de hacerlo bien en `src/`.
+Prueba de la arquitectura de punta a punta: detectar la patente → recortarla → leerla con OCR → validarla
+contra la lista de autorizados. Con fotos, y con video: seguimiento, votación entre cuadros y estados. No
+reemplaza las tareas del tablero: sirve para probar las interfaces (SE06) y tener números tempranos antes de
+hacerlo bien en `src/`.
 
 Las decisiones que salieron de acá están en [`../docs/decisiones.md`](../docs/decisiones.md).
 
@@ -16,14 +17,22 @@ Las decisiones que salieron de acá están en [`../docs/decisiones.md`](../docs/
 | `postproceso.py` | Encaja la lectura en los 4 formatos argentinos y corrige confusiones (0/O, 8/B…) según la posición |
 | `validacion.py` | Lista de autorizados (`datos/autorizadas.csv`) y registro de cada decisión |
 | `pipeline.py` | Une las etapas; recibe las funciones como parámetros, así se cambia de modelo sin tocarlo |
-| `app.py` | App de Streamlit: subir fotos y ver cada etapa |
+| `seguimiento.py` | Video: le da un ID a cada vehículo entre cuadros, con ByteTrack (PI03) |
+| `votacion.py` | Video: junta las lecturas de un vehículo y decide con la más votada (PI04) |
+| `estados.py` | Video: estado de cada vehículo: leyendo, "Acérquese a la cámara", "Detenga el vehículo", permitido, denegado o no confiable (PI09) |
+| `overlay.py` | Video: dibuja la caja, la patente con sus votos y el cartel del estado (PI05) |
+| `catalogo.py` | Arma cada detector y cada OCR a partir de una clave corta; lo usan la app y las herramientas |
+| `playa/` | **App "Garita"**: la playa de estacionamiento en tiempo real, con varias cámaras, un inspector por cámara para ver cómo trabaja el modelo, y login (PI07, PI10 y PI11) |
+| `videos/` | La carpeta de videos de las cámaras. Fuera de git, salvo su `LEEME.md` |
+| `app.py` | App de Streamlit anterior: subir fotos y ver cada etapa. La nueva app la incluye en el Laboratorio |
 | `notebooks/01_dataset.ipynb` | Arma el dataset desde Roboflow: solo patentes argentinas, sin copias, split 70/15/15 sin fugas |
 | `notebooks/02_yolo26.ipynb` | Entrena YOLO26 y elige época y umbral **con validación** (marcado con 🔎) |
 | `notebooks/03_faster_rcnn.ipynb` | Entrena Faster R-CNN con el mismo dataset y el mismo criterio que el 02; mide el mAP con las funciones de Ultralytics |
 | `herramientas/evaluar_detectores.py` | Evalúa cualquier detector sobre validación o test con el mismo código; es lo único que abre el test (DE07) |
 | `herramientas/medir_latencia.py` | Latencia de los detectores con el mismo motor y el mismo hardware |
+| `herramientas/procesar_video.py` | Pasa un video entero por el pipeline de video y deja el video dibujado en `salidas/` (PI05) |
 | `resultados/` | Métricas generadas por los notebooks y scripts. El test solo aparece en `evaluacion_publico_test.csv` |
-| `tests/` | 25 tests de postproceso y validación |
+| `tests/` | 62 tests: postproceso, validación, seguimiento, votación, estados y la app |
 
 ## Cómo correrlo
 
@@ -35,9 +44,28 @@ uv pip install --python .venv/bin/python -r requirements.txt
 ```
 
 - **Tests:** `.venv/bin/pytest -q`
-- **App:** `.venv/bin/streamlit run app.py` y abrir `http://127.0.0.1:8501`. Sin pesos propios, usa el YOLOv9
-  de terceros; el YOLO26 aparece cuando existe `modelos/yolo26n_patentes.pt` (lo genera el notebook 02) y el
-  Faster R-CNN cuando existe `modelos/faster_rcnn_patentes.pt` (lo genera el notebook 03).
+- **App de la playa (Garita):** `.venv/bin/python -m playa` y abrir `http://127.0.0.1:8000`, con usuario `admin` y
+  clave `admin`.
+  - **Cámaras:** "Agregar cámara" elige un video de `videos/` o sube uno nuevo a esa carpeta (también se pueden
+    copiar a mano). Cada cámara reproduce su video en loop, como si fuera en vivo.
+  - **Inspector:** con un clic en una cámara se abre su inspector. Entra en una sola pantalla: si la ventana es baja,
+    el panel de la derecha pasa a dos pestañas.
+    - Zoom con la rueda o siguiendo la patente.
+    - Pausa con la barra espaciadora, cuadro a cuadro con las flechas, ir a un cuadro con un clic en la línea de
+      tiempo, y velocidad de ¼× a 2×.
+    - Detector, umbral y OCR propios de la cámara. El detector se elige con un clic en su fila, y el umbral también
+      se arrastra sobre la traza.
+    - "Comparar modelos" (tecla C): los tres detectores en cada cuadro, en vivo o en pausa.
+  - **Autorizados:** se cargan y se editan al costado de las cámaras. Si la patente leída está en la lista, la
+    barrera se abre sola.
+  - **Laboratorio:** el modelo de las cámaras nuevas, los parámetros de la lectura en video y la prueba con fotos
+    de la app anterior.
+  - **Modelos:** sin pesos propios usa el YOLOv9 de terceros. El YOLO26 aparece cuando existe
+    `modelos/yolo26n_patentes.pt` (lo genera el notebook 02), y el Faster R-CNN cuando existe
+    `modelos/faster_rcnn_patentes.pt` (lo genera el notebook 03).
+- **Video procesado, sin la app:** `.venv/bin/python herramientas/procesar_video.py <video>` deja el video dibujado
+  en `salidas/` e imprime los estados de cada vehículo.
+- **App de fotos anterior:** `.venv/bin/streamlit run app.py` y abrir `http://127.0.0.1:8501`.
 - **Dataset:** `notebooks/01_dataset.ipynb`. Necesita la API key de Roboflow en la variable de entorno
   `ROBOFLOW_API_KEY` (o en los secretos de Colab). Deja todo en `datos_entrenamiento/`.
 - **Entrenar YOLO26:** `notebooks/02_yolo26.ipynb` con `ETAPA = "completo"` (34 minutos en una Mac M5).
@@ -45,8 +73,8 @@ uv pip install --python .venv/bin/python -r requirements.txt
 - **Entrenar Faster R-CNN:** `notebooks/03_faster_rcnn.ipynb` con `ETAPA = "completo"` (15 épocas, unos
   57 minutos en una Mac M5). Con `ETAPA = "humo"` corre 3 épocas en unos 10 minutos.
 
-`datos_entrenamiento/`, `modelos/`, `corridas/` y `salidas/` están fuera de git: tienen fotos y patentes de
-terceros, y los pesos se publican aparte.
+`datos_entrenamiento/`, `modelos/`, `corridas/`, `salidas/`, `datos_locales/` y los videos de `videos/` están fuera
+de git: tienen fotos, videos, nombres y patentes de terceros, y los pesos se publican aparte.
 
 ## Resultados hasta ahora
 
@@ -60,7 +88,9 @@ terceros, y los pesos se publican aparte.
 
 ## Pendiente
 
-- Pasar de fotos a video: tracking y votación entre cuadros.
+- Que el grupo apruebe el cambio de Alcance de la app: varias cámaras simuladas, login y página propia en vez de
+  Streamlit (ver `docs/decisiones.md`). Y decidir si se borra `app.py`.
+- Elegir con videos propios los parámetros de la lectura en video y medir los FPS de la app (PI06).
 - Evaluar con fotos y videos propios (DT07, DT08), con `herramientas/evaluar_detectores.py --datos`.
 - Confirmar con el grupo el contrato de `validate`: recibe la `Lectura` entera, no solo el texto, para
   poder registrar la confianza.

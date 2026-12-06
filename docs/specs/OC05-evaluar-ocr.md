@@ -127,7 +127,24 @@ Desde `prototipo/`:
       detecta: pasa a no confiable en lugar de dar una patente equivocada.
     - A EasyOCR la corrección le suma 2 aciertos, pero también convierte lecturas malas en patentes con
       formato válido (24 de 85).
+- **Resultados con las 178 patentes (2026-12-06):** con la etapa 2 de DT10 se sumaron 93 transcriptas del
+  test. `.venv/bin/python herramientas/evaluar_ocr.py`, en la M4 de Gonzalo (solo para la exactitud, que no
+  depende de la máquina).
+
+    | Motor | Corrección | Correctas | CER | No confiables | Con formato pero mal |
+    |---|---|---|---|---|---|
+    | EasyOCR | no | 19 (10,7 %) | 0,456 | — | — |
+    | EasyOCR | sí | 21 (11,8 %) | 0,453 | 61,8 % | 47 |
+    | fast-plate-ocr | no | 169 (94,9 %) | 0,021 | — | — |
+    | fast-plate-ocr | sí | 169 (94,9 %) | 0,021 | 2,2 % | 5 |
+
+  - Solo la partición de prueba (106 patentes): fast-plate-ocr 101 (95,3 %). La preocupación de que obs9r
+    fuera más fácil no se confirmó: en el test da lo mismo.
+  - Los 9 errores de fast-plate-ocr: 5 confusiones con formato válido (W/M, G/C, N/M, D/O y 0/8) y 4 lecturas
+    con caracteres de más o de menos, que la corrección pasa a no confiables.
+  - **La latencia del paper sigue siendo la de la M5** (corrida de Martín, commit `c123535`, 85 recortes): la
+    latencia por recorte no depende de cuántos haya. El CSV actual tiene la latencia de la M4 de esta corrida;
+    si se quiere el CSV entero de la M5, Martín vuelve a correr el mismo comando.
 - **Pendientes que quedaron:**
   - Sacar las plantillas de moto de `postproceso.py` (OC04) y volver a correr.
-  - Sumar las patentes transcriptas del test (etapa 2 de DT10).
   - Idea: probar `argentinian-plates-cnn-model` de fast-plate-ocr como una fila más.

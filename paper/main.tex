@@ -72,8 +72,7 @@ Buenos Aires, Argentina}
 %          números clave: mAP del mejor detector, exactitud del OCR, latencia por patente.
 % FUENTE:  se escribe al final, con los números ya cerrados de la sección de resultados.
 % ESTADO:  se escribe último.
-% Los 33 ms y los 30 cuadros por segundo son de la M4: si cambian en la M5, actualizar acá también
-% (ver docs/pendientes-m5.md).
+% Los 31 ms y los 30 cuadros por segundo salen de prototipo/resultados/latencia_etapas.csv (M5).
 Se presenta un prototipo de control de acceso vehicular para la entrada de un estacionamiento, que
 detecta la patente en el video de una cámara fija, la lee y decide si el vehículo está autorizado.
 El detector se ajustó con 887 fotos de patentes argentinas, depuradas para que ninguna foto
@@ -83,7 +82,7 @@ genérico y uno específico de patentes, con y sin una corrección basada en los
 El ajuste fino mejora el mAP50-95 en más de 0,17 sobre el modelo de terceros. YOLO26n y Faster
 R-CNN empatan en exactitud, pero YOLO26n es unas 14 veces más rápido en CPU, por lo que es el
 detector elegido. El OCR específico lee completas el 94,1\,\% de las patentes, contra menos del
-10\,\% del genérico. El sistema completo procesa una patente en unos 33\,ms en una laptop sin GPU,
+10\,\% del genérico. El sistema completo procesa una patente en unos 31\,ms en una laptop sin GPU,
 lo que le permite seguir un video de 30 cuadros por segundo.
 \end{abstract}
 
@@ -360,7 +359,7 @@ lentos para la laptop.
 % resultados/yolo26n_val.csv (época 44 de 64, 33,9 min), faster_rcnn_val.csv (época 8 de 15,
 % 56,8 min), *_umbrales_val.csv (umbrales 0,40 / 0,95 / 0,40).
 Los dos modelos se ajustaron en la GPU de una Mac con chip M5, con las imágenes llevadas a 640
-píxeles de lado mayor, y en la misma máquina se midieron los resultados del detector. YOLO26n se entrenó
+píxeles de lado mayor, y en la misma máquina se midieron todos los resultados. YOLO26n se entrenó
 con lotes de 16 y el optimizador AdamW, con una tasa inicial de 0,002 que baja en línea recta. El
 entrenamiento se corta si el mAP50-95 en validación no mejora durante 20 épocas: se detuvo en la
 época 64 y se conservaron los pesos de la 44, después de 34 minutos. El aumento de datos fue el que
@@ -464,8 +463,7 @@ Con aumento de datos & 0,638 & 0,536 \\
 % FUENTE:  OC05 (evaluación del OCR), DT10 (set de recortes con texto real).
 % ESTADO:  escrito con la etapa 1 de DT10 (85 patentes de obs9r). Números:
 %          prototipo/resultados/evaluacion_ocr.csv (conjunto "todo DT10"); errores en
-%          evaluacion_ocr_detalle.csv; bitácora de OC05. Latencia medida en la M4: hay que
-%          repetirla en la M5 (protocolo) y actualizar la tabla.
+%          evaluacion_ocr_detalle.csv; bitácora de OC05. Latencia medida en la M5.
 Para medir el OCR por separado del detector se recortaron las patentes con sus cajas reales, con
 el mismo margen que usa el sistema. Solo uno de los tres conjuntos trae el texto de cada patente:
 de sus 86 fotos salen 85 patentes de auto con el texto verificado a ojo, después de excluir dos
@@ -491,7 +489,7 @@ también convierte lecturas malas en patentes con formato válido.
 \centering
 \caption{Motores de OCR sobre 85 recortes de patentes de auto. Corr.: con corrección por formato;
 No conf.: lecturas sin formato; Mal: formato válido pero incorrectas. Latencia media en CPU
-(Apple M4) \pendiente{repetir latencia en la M5}}
+(Apple M5)}
 \label{tab:ocr}
 % Fuente: prototipo/resultados/evaluacion_ocr.csv, conjunto "todo DT10".
 % Comando: .venv/bin/python herramientas/evaluar_ocr.py (desde prototipo/).
@@ -500,10 +498,10 @@ No conf.: lecturas sin formato; Mal: formato válido pero incorrectas. Latencia 
 \toprule
 Motor & Corr. & Exactas & CER & No conf. & Mal & ms \\
 \midrule
-EasyOCR        & no & 7,1\,\%  & 0,513 & --       & --  & 73,4 \\
-EasyOCR        & sí & 9,4\,\%  & 0,505 & 62,4\,\% & 24  & 73,4 \\
-fast-plate-ocr & no & 94,1\,\% & 0,010 & --       & --  & 7,0 \\
-fast-plate-ocr & sí & 94,1\,\% & 0,010 & 1,2\,\%  & 4   & 7,0 \\
+EasyOCR        & no & 7,1\,\%  & 0,513 & --       & --  & 76,8 \\
+EasyOCR        & sí & 9,4\,\%  & 0,505 & 62,4\,\% & 24  & 76,8 \\
+fast-plate-ocr & no & 94,1\,\% & 0,010 & --       & --  & 7,3 \\
+fast-plate-ocr & sí & 94,1\,\% & 0,010 & 1,2\,\%  & 4   & 7,3 \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -517,16 +515,14 @@ fast-plate-ocr & sí & 94,1\,\% & 0,010 & 1,2\,\%  & 4   & 7,0 \\
 %          Como el video se muestra "en vivo", comparar los FPS que da el sistema con los del
 %          video (ej. 30): si no llega, hay que saltear cuadros.
 % FUENTE:  pendiente: script nuevo (o extender prototipo/herramientas/medir_latencia.py).
-% ESTADO:  escrito con la medición de la M4 (PI12). PENDIENTE: repetir en la M5 de Martín,
-%          enchufada, y actualizar números y título de la tabla.
+% ESTADO:  escrito con la medición de la M5 (PI12).
 % Fuente: prototipo/resultados/latencia_etapas.csv; comando
 %         .venv/bin/python herramientas/medir_latencia_etapas.py (desde prototipo/). Bitácora PI12.
 La Tabla~\ref{tab:latencia} desglosa el tiempo del sistema completo con los modelos elegidos,
 YOLO26n y fast-plate-ocr, en el mismo motor que usa la aplicación, PyTorch; por eso la detección
-no coincide con la de la Tabla~\ref{tab:detectores}, medida con ONNX Runtime
-\pendiente{y en otra máquina, hasta repetirla en la M5}. Una patente tarda unos 33\,ms
-desde que entra la imagen hasta que se decide si está autorizada. El 80\,\% de ese tiempo es la
-detección y el 20\,\%, el OCR; el recorte, la corrección por formato y la consulta a la lista de
+no coincide con la de la Tabla~\ref{tab:detectores}, medida con ONNX Runtime. Una patente tarda unos 31\,ms
+desde que entra la imagen hasta que se decide si está autorizada. El 75\,\% de ese tiempo es la
+detección y el 25\,\%, el OCR; el recorte, la corrección por formato y la consulta a la lista de
 autorizados juntos no llegan a 0,25\,ms. Una imagen completa se procesa a unos 30 cuadros por
 segundo, el ritmo de un video común, así que el sistema puede mostrar el video como si fuera en
 vivo. En video el margen es mayor, porque el OCR solo se corre sobre los vehículos que todavía no
@@ -535,20 +531,20 @@ tienen una decisión: en la mayoría de los cuadros el costo es solo la detecci�
 \begin{table}[t]
 \centering
 \caption{Latencia por etapa del sistema completo (YOLO26n y fast-plate-ocr, PyTorch en CPU,
-Apple M4) \pendiente{repetir en la M5}}
+Apple M5)}
 \label{tab:latencia}
 % Fuente: prototipo/resultados/latencia_etapas.csv (133 imágenes, 137 patentes, 3 pasadas).
 \begin{tabular}{lcc}
 \toprule
 Etapa & Media (ms) & p95 (ms) \\
 \midrule
-Detección                  & 26,5 & 32,6 \\
-Recorte                    & 0,03 & 0,08 \\
-OCR                        & 6,5  & 6,8  \\
-Corrección por formato     & 0,01 & 0,01 \\
-Validación                 & 0,18 & 0,22 \\
+Detección                  & 23,6 & 28,5 \\
+Recorte                    & 0,03 & 0,06 \\
+OCR                        & 7,8  & 9,6  \\
+Corrección por formato     & 0,01 & 0,02 \\
+Validación                 & 0,17 & 0,25 \\
 \midrule
-Total por patente          & 33,0 & 39,3 \\
+Total por patente          & 31,3 & 36,9 \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -561,25 +557,25 @@ Total por patente          & 33,0 & 39,3 \\
 %          ejemplos. Patentes propias o difuminadas. Si hay videos de noche: comparar día contra
 %          noche con iluminación.
 % FUENTE:  DE11 (análisis de errores), DE10 (robustez por condición, si hay set propio).
-% ESTADO:  escrito con los pesos de la M4 (DE11). PENDIENTE: repetir con los pesos de la M5 (ver
-%          docs/pendientes-m5.md) y actualizar conteos y figura.
+% ESTADO:  escrito con los pesos de la M5 (DE11): 45 errores, los mismos que cuenta DE07.
 % Fuente: prototipo/resultados/errores_detector_test.csv, prototipo/datos/errores/causas_de11.csv;
 %         figura: herramientas/analizar_errores.py. Bitácoras DE11 y OC05.
-Para entender dónde falla el detector se revisaron a ojo sus 40 errores en la partición de prueba
-y se agruparon por causa \pendiente{conteos con el modelo de la M4; repetir con el de la M5}. Casi la
-mitad, 19, son problemas de las etiquetas y no del modelo. En una foto, una sola caja real abarca
-una pila de cinco patentes y el modelo marca cada una por separado (Fig.~\ref{fig:errores}a); en
-otras, la caja real cubre todo el paragolpes o el frente del auto (Fig.~\ref{fig:errores}b). Además,
-el modelo encuentra tres patentes reales que no tienen caja y que cuentan como falsos positivos
-(Fig.~\ref{fig:errores}c). Estas etiquetas no se corrigieron, para no modificar la partición de
-prueba, así que las métricas de la Tabla~\ref{tab:detectores} subestiman al detector.
+Para entender dónde falla el detector se revisaron a ojo sus 45 errores en la partición de prueba
+y se agruparon por causa. Más de la mitad, 24, son problemas de las etiquetas y no del modelo. En
+una foto, una sola caja real abarca una pila de cinco patentes y el modelo marca cada una por
+separado (Fig.~\ref{fig:errores}a); en otras, la caja real cubre todo el paragolpes o el frente del
+auto (Fig.~\ref{fig:errores}b). Además, el modelo encuentra cuatro patentes reales que no tienen caja
+y que cuentan como falsos positivos (Fig.~\ref{fig:errores}c). Estas etiquetas no se corrigieron,
+para no modificar la partición de prueba, así que las métricas de la Tabla~\ref{tab:detectores}
+subestiman al detector. Otros cinco errores son patentes de motos, que están fuera del alcance pero
+aparecen en la prueba.
 
-De los 21 errores que sí son del modelo, la causa principal es la distancia: nueve patentes de menos
-de 65 píxeles de ancho, varias de 10 a 25 píxeles en fotos de 3000 o 4000
+De los 16 errores restantes, que sí son del modelo, la causa principal es la distancia: ocho patentes
+de menos de 65 píxeles de ancho, varias de 11 a 27 píxeles en fotos de más de 2500
 (Fig.~\ref{fig:errores}d). En la barrera el vehículo se acerca a la cámara, así que es el caso que
-menos preocupa. Siguen cuatro patentes que el modelo encuentra con una confianza bajo el umbral,
-cuatro tapadas o muy de costado (Fig.~\ref{fig:errores}e) y dos en sombra
-(Fig.~\ref{fig:errores}f). En el OCR, los errores de fast-plate-ocr son letras parecidas entre sí
+menos preocupa. Siguen cuatro patentes tapadas o muy de costado (Fig.~\ref{fig:errores}e), dos en
+sombra (Fig.~\ref{fig:errores}f), una caja mal ajustada y un borde de cordón confundido con una
+patente. En el OCR, los errores de fast-plate-ocr son letras parecidas entre sí
 (Fig.~\ref{fig:errores}g) y un 0 leído como 8 (Fig.~\ref{fig:errores}h).
 
 \begin{figure*}[t]
@@ -630,10 +626,10 @@ siguientes conclusiones:
         resolver; lo que sí hace es descartar las lecturas que no encajan en ningún formato, que
         pasan a pedir que el vehículo se acerque en lugar de decidir con una patente equivocada.
   \item \emph{El sistema completo puede funcionar en vivo en una laptop.} Una patente tarda unos
-        33\,ms desde que entra la imagen hasta la decisión, el 80\,\% en la detección, lo que da unos
-        30 cuadros por segundo \pendiente{confirmar en la M5}.
-  \item \emph{Las métricas subestiman al detector.} Casi la mitad de sus errores en la partición de
-        prueba (19 de 40) se deben a etiquetas mal hechas o faltantes. Entre los errores propios del
+        31\,ms desde que entra la imagen hasta la decisión, el 75\,\% en la detección, lo que da unos
+        30 cuadros por segundo.
+  \item \emph{Las métricas subestiman al detector.} Más de la mitad de sus errores en la partición
+        de prueba (24 de 45) se deben a etiquetas mal hechas o faltantes. Entre los errores propios del
         modelo, el más común es la patente lejana, que en una barrera se resuelve cuando el vehículo
         se acerca.
 \end{enumerate}

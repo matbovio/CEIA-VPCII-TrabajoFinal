@@ -245,14 +245,21 @@ Total & 620 & 133 & 134 & 887 \\
 %          - Postproceso: corrección de confusiones (0/O, 8/B) según la posición en cada formato.
 % FUENTE:  prototipo/README.md, prototipo/contratos.py, prototipo/postproceso.py,
 %          specs PI03 (tracking), PI04 (votación), PI09 (estados).
-% ESTADO:  imagen fija: se puede escribir. Tracking y votación: dependen de PI03 y PI04.
+% ESTADO:  escrito. Tracking, votación y estados salen de prototipo/seguimiento.py, votacion.py y
+%          estados.py (PI03, PI04, PI09) y de docs/decisiones.md (2026-12-02).
 % Detalles: prototipo/contratos.py (interfaces), pipeline.py (recorte con 5 % de margen),
 % postproceso.py (plantillas, MAX_CORRECCIONES = 2, empate = no confiable), validacion.py.
 La Fig.~\ref{fig:pipeline} muestra las etapas por las que pasa cada cuadro del video. El detector
 devuelve las cajas de las patentes y cada una se recorta con un margen del 5\,\%, porque una caja
 justa a veces corta el borde del primer o del último carácter. El recorte pasa al OCR, cuyo texto
-se corrige según el formato argentino. En video, cada vehículo se sigue entre cuadros y sus
-lecturas se combinan por votación \pendiente{método de tracking y regla de votación (PI03, PI04)}.
+se corrige según el formato argentino. En video, cada patente se sigue entre cuadros con ByteTrack
+\cite{zhang2022bytetrack}, que predice dónde va a estar en el cuadro siguiente y la asocia con la
+detección que más se le superpone. Si el detector la pierde un momento y reaparece en otro lugar,
+ByteTrack le asigna una identidad nueva; como hay un solo vehículo por escena, una identidad que
+aparece poco después de perder otra se toma como el mismo vehículo. Cada cuadro aporta una lectura,
+que vota solo si tiene formato argentino y una confianza del OCR de al menos 0,5. Se decide cuando
+la lectura más votada llega a tres votos y supera a la segunda, de modo que un carácter mal leído en
+un cuadro aislado queda en minoría.
 La lectura final se compara con la lista de autorizados por coincidencia exacta, para no dejar
 pasar una patente parecida, y cada decisión queda registrada con la hora, la patente, la confianza
 y el resultado.
@@ -271,9 +278,11 @@ reemplazos; con más, o si el texto encaja igual de bien en los dos formatos, la
 considera no confiable.
 
 Lo que ve el conductor resume el estado de la decisión. Mientras se juntan lecturas se muestra
-\emph{Leyendo}. Si pasan varios cuadros sin una lectura confiable, o la patente se ve demasiado
-chica, se pide \emph{Acérquese a la cámara}: el sistema nunca deniega el paso por no poder leer.
-Cuando la votación llega a una lectura confiable, se muestra \emph{Permitido} o \emph{Denegado}.
+\emph{Leyendo}. Si la patente mide menos de 40 píxeles de ancho no se corre el OCR, porque a ese
+tamaño lee mal, y se pide \emph{Acérquese a la cámara}; si pasan 30 cuadros leídos sin decidir, se
+pide \emph{Detenga el vehículo}. El sistema nunca deniega el paso por no poder leer: un vehículo
+que se va sin decisión queda registrado como sin lectura confiable. Cuando la votación decide, se
+muestra \emph{Permitido} o \emph{Denegado}.
 En un video grabado nadie reacciona a estos mensajes; se muestran para ver cómo se comportaría el
 sistema en la barrera.
 
@@ -293,8 +302,7 @@ sistema en la barrera.
   \draw[arr] (val) -- (out);
 \end{tikzpicture}
 \caption{Etapas del sistema para cada cuadro del video. En azul, las etapas con modelos de
-\emph{deep learning}; en gris, las basadas en reglas. \pendiente{revisar cuando estén tracking y
-votación}}
+\emph{deep learning}; en gris, las basadas en reglas.}
 \label{fig:pipeline}
 \end{figure*}
 

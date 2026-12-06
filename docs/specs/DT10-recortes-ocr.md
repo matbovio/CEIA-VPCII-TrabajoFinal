@@ -52,7 +52,8 @@ reales, no del detector.
 - [x] Etapa 1: cada texto se revisó contra su recorte en la grilla. Las etiquetas sospechosas se corrigieron
       o se marcaron (ver abajo) y la decisión quedó en la columna `nota`.
 - [x] Etapa 1: cuando una foto tiene más de una patente, cada caja queda con su propio texto.
-- [ ] Etapa 2: al menos 200 patentes en total con `estado` distinto de `ilegible`.
+- [ ] Etapa 2: al menos 200 patentes en total con `estado` distinto de `ilegible`. No se cumple: quedan 178,
+      porque 47 de las 140 del test son ilegibles o están fuera del alcance.
 
 **Etiquetas sospechosas de obs9r que hay que mirar sí o sí:**
 
@@ -103,5 +104,20 @@ Desde `prototipo/`:
 - **Resultados** (con el comando que los generó):
   - `.venv/bin/python herramientas/armar_recortes_ocr.py`: 88 patentes de obs9r (coincide con el
     manifiesto), 85 `ok` y 3 `excluida`. Por split: 61 train, 14 val y 13 test.
+- **Etapa 2 (preparación):**
+  - `armar_recortes_ocr.py` también recorta las 140 patentes del test que no son de obs9r (xenon y 8aydr) y
+    arma la planilla `datos/ocr/transcribir_test.csv` y las hojas numeradas en `salidas/transcribir/`
+    (fuera de git: tienen las fotos). La planilla no se pisa al volver a correr, así que se completa de a
+    partes. Las filas completadas pasan solas a `recortes.csv` con `origen_texto = transcripto`.
+  - Estados de la planilla: `ok` (texto completo), `ilegible` y `excluida` (moto o patente extranjera; por
+    ejemplo, la #9 es chilena).
+- **Etapa 2 (resultados):**
+  - Planilla completa: Gonzalo transcribió #1 a #40 y Claude #41 a #140, con la regla "si dudás de un
+    carácter, ilegible". Las 5 dudosas de Claude las revisó Gonzalo (corrigió la #56: `GHM737`). La columna
+    `nota` dice quién transcribió cada una.
+  - De las 140: 93 `ok`, 25 `ilegible` y 22 `excluida` (19 motos, 1 chilena, 1 brasileña y 1 francesa).
+  - El set de DT10 queda con **178 patentes**: 85 de obs9r y 93 transcriptas del test.
+  - Comando: `.venv/bin/python herramientas/armar_recortes_ocr.py`.
 - **Pendientes que quedaron:**
-  - Etapa 2: transcribir las patentes de xenon y 8aydr del test para llegar a 200.
+  - Ninguno de DT10. No se llegó a las 200 del criterio (son 178): no quedan más patentes del test para
+    sumar sin usar train o val.

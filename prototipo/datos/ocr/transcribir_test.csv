@@ -1,0 +1,141 @@
+numero,recorte,archivo,fuente,caja,ancho_px,texto,estado,nota
+1,8aydr__00007_1,8aydr__00007,8aydr,125 163 448 235,323,LRP523,ok,
+2,8aydr__00008_1,8aydr__00008,8aydr,30 194 512 283,482,LRP523,ok,
+3,8aydr__00022_1,8aydr__00022,8aydr,3 159 487 244,484,AE869TQ,ok,
+4,8aydr__00024_1,8aydr__00024,8aydr,225 139 419 176,194,MFD637,ok,
+5,8aydr__00033_1,8aydr__00033,8aydr,181 162 386 199,205,AB209QK,ok,
+6,8aydr__00034_1,8aydr__00034,8aydr,244 153 320 169,76,AC278YH,ok,
+7,8aydr__00035_1,8aydr__00035,8aydr,212 114 427 154,215,AC278YH,ok,
+8,8aydr__00043_1,8aydr__00043,8aydr,218 187 357 213,139,AB447VX,ok,
+9,8aydr__00057_1,8aydr__00057,8aydr,164 340 362 384,198,,excluida,chilena
+10,8aydr__00070_1,8aydr__00070,8aydr,152 272 262 343,110,AB478JD,ok,
+11,8aydr__00087_1,8aydr__00087,8aydr,7 347 268 422,261,AF412MA,ok,
+12,8aydr__00100_1,8aydr__00100,8aydr,164 306 376 354,212,AE729BB,ok,
+13,8aydr__00101_1,8aydr__00101,8aydr,197 329 350 357,153,MSW792,ok,
+14,8aydr__00104_1,8aydr__00104,8aydr,153 317 337 356,184,AG718RH,ok,
+15,8aydr__00110_1,8aydr__00110,8aydr,194 145 399 250,205,,ilegible,
+16,8aydr__00110_2,8aydr__00110,8aydr,303 179 395 213,92,,ilegible,
+17,8aydr__00112_1,8aydr__00112,8aydr,315 161 485 220,170,KLU571,ok,
+18,8aydr__00119_1,8aydr__00119,8aydr,162 157 346 190,184,AC117JP,ok,
+19,8aydr__00120_1,8aydr__00120,8aydr,194 157 411 204,217,AG149XA,ok,
+20,8aydr__00125_1,8aydr__00125,8aydr,174 181 366 225,192,AE047GD,ok,
+21,8aydr__00132_1,8aydr__00132,8aydr,184 118 394 197,210,,excluida,moto
+22,8aydr__00134_1,8aydr__00134,8aydr,153 175 285 204,132,AC594PE,ok,
+23,8aydr__00146_1,8aydr__00146,8aydr,275 128 406 153,131,OCL538,ok,
+24,xenon__00007_1,xenon__00007,xenon,472 1051 764 1159,292,AC629WG,ok,
+25,xenon__00007_2,xenon__00007,xenon,914 583 939 596,25,,ilegible,
+26,xenon__00026_1,xenon__00026,xenon,292 101 660 212,368,AB797RD,ok,
+27,xenon__00028_1,xenon__00028,xenon,214 273 344 358,130,AE284TR,ok,
+28,xenon__00031_1,xenon__00031,xenon,233 258 332 325,99,AF606YX,ok,
+29,xenon__00033_1,xenon__00033,xenon,315 164 417 219,102,AE132VV,ok,
+30,xenon__00045_1,xenon__00045,xenon,32 13 174 225,142,,ilegible,
+31,xenon__00047_1,xenon__00047,xenon,290 85 520 258,230,AC372MZ,ok,
+32,xenon__00058_1,xenon__00058,xenon,278 296 720 484,442,AD716BR,ok,
+33,xenon__00068_1,xenon__00068,xenon,510 106 656 188,146,CMA743,ok,
+34,xenon__00072_1,xenon__00072,xenon,1 0 719 297,718,GIR478,ok,
+35,xenon__00074_1,xenon__00074,xenon,306 232 403 297,97,PCR680,ok,
+36,xenon__00081_1,xenon__00081,xenon,390 326 449 364,59,,ilegible,
+37,xenon__00082_1,xenon__00082,xenon,199 134 330 233,131,HQK804,ok,
+38,xenon__00090_1,xenon__00090,xenon,61 0 719 643,658,,ilegible,
+39,xenon__00095_1,xenon__00095,xenon,243 302 362 382,119,NGH933,ok,
+40,xenon__00096_1,xenon__00096,xenon,133 110 204 162,71,KDA950,ok,
+41,xenon__00100_1,xenon__00100,xenon,236 284 358 375,122,KDA904,ok,transcripta por Claude
+42,xenon__00104_1,xenon__00104,xenon,361 281 445 322,84,,ilegible,transcripta por Claude
+43,xenon__00105_1,xenon__00105,xenon,288 207 347 266,59,NGH896,ok,transcripta por Claude
+44,xenon__00115_1,xenon__00115,xenon,189 246 395 354,206,NXR834,ok,transcripta por Claude
+45,xenon__00128_1,xenon__00128,xenon,537 139 609 215,72,,excluida,moto; transcripta por Claude
+46,xenon__00143_1,xenon__00143,xenon,190 556 359 774,169,,excluida,moto; transcripta por Claude
+47,xenon__00147_1,xenon__00147,xenon,156 365 470 693,314,,excluida,moto; transcripta por Claude
+48,xenon__00160_1,xenon__00160,xenon,272 380 466 563,194,,excluida,moto; transcripta por Claude
+49,xenon__00164_1,xenon__00164,xenon,1146 893 1298 1033,152,,excluida,moto; transcripta por Claude
+50,xenon__00167_1,xenon__00167,xenon,10 8 245 199,235,,excluida,moto; transcripta por Claude
+51,xenon__00168_1,xenon__00168,xenon,271 76 500 305,229,,excluida,moto; transcripta por Claude
+52,xenon__00168_2,xenon__00168,xenon,35 77 252 307,217,,excluida,moto; transcripta por Claude
+53,xenon__00176_1,xenon__00176,xenon,157 405 295 574,138,,excluida,moto; transcripta por Claude
+54,xenon__00197_1,xenon__00197,xenon,50 264 308 461,258,AB123CD,ok,transcripta por Claude
+55,xenon__00204_1,xenon__00204,xenon,1 387 158 473,157,AA464ON,ok,transcripta por Claude
+56,xenon__00215_1,xenon__00215,xenon,170 74 252 120,82,GHM737,ok,"transcripta por Claude (dudosa, revisada por Gonzalo)"
+57,xenon__00217_1,xenon__00217,xenon,195 171 417 370,222,,excluida,moto; transcripta por Claude
+58,xenon__00218_1,xenon__00218,xenon,217 293 267 322,50,,ilegible,transcripta por Claude
+59,xenon__00221_1,xenon__00221,xenon,230 494 402 589,172,AG924DH,ok,transcripta por Claude
+60,xenon__00224_1,xenon__00224,xenon,187 138 390 331,203,,excluida,moto; transcripta por Claude
+61,xenon__00225_1,xenon__00225,xenon,0 0 400 400,400,AB123CD,ok,transcripta por Claude
+62,xenon__00225_2,xenon__00225,xenon,19 168 190 291,171,AB123CD,ok,transcripta por Claude
+63,xenon__00226_1,xenon__00226,xenon,133 189 347 274,214,JEY468,ok,transcripta por Claude
+64,xenon__00229_1,xenon__00229,xenon,344 43 407 86,63,,ilegible,transcripta por Claude
+65,xenon__00234_1,xenon__00234,xenon,269 388 386 441,117,AF895GN,ok,transcripta por Claude
+66,xenon__00235_1,xenon__00235,xenon,0 128 640 479,640,JNU734,ok,transcripta por Claude
+67,xenon__00251_1,xenon__00251,xenon,216 76 552 640,336,,excluida,moto; transcripta por Claude
+68,xenon__00253_1,xenon__00253,xenon,268 379 398 450,130,AG252JB,ok,transcripta por Claude
+69,xenon__00271_1,xenon__00271,xenon,0 25 640 612,640,,excluida,moto; transcripta por Claude
+70,xenon__00272_1,xenon__00272,xenon,189 157 415 392,226,,excluida,moto; transcripta por Claude
+71,xenon__00274_1,xenon__00274,xenon,403 349 523 407,120,AG156OQ,ok,transcripta por Claude
+72,xenon__00275_1,xenon__00275,xenon,111 177 379 431,268,,excluida,moto; transcripta por Claude
+73,xenon__00277_1,xenon__00277,xenon,362 409 488 475,126,AG156OP,ok,transcripta por Claude
+74,xenon__00282_1,xenon__00282,xenon,34 434 181 508,147,,excluida,brasileña; transcripta por Claude
+75,xenon__00285_1,xenon__00285,xenon,161 108 470 261,309,JOI253,ok,transcripta por Claude
+76,xenon__00297_1,xenon__00297,xenon,324 427 448 496,124,AD591EW,ok,transcripta por Claude
+77,xenon__00297_2,xenon__00297,xenon,552 365 600 399,48,,ilegible,transcripta por Claude
+78,xenon__00297_3,xenon__00297,xenon,89 376 112 424,23,,ilegible,transcripta por Claude
+79,xenon__00301_1,xenon__00301,xenon,200 115 483 436,283,,excluida,moto; transcripta por Claude
+80,xenon__00323_1,xenon__00323,xenon,52 0 215 91,163,,excluida,moto; transcripta por Claude
+81,xenon__00324_1,xenon__00324,xenon,340 73 426 132,86,SIB115,ok,"transcripta por Claude (dudosa, revisada por Gonzalo)"
+82,xenon__00333_1,xenon__00333,xenon,240 247 313 309,73,,ilegible,transcripta por Claude
+83,xenon__00345_1,xenon__00345,xenon,0 356 58 442,58,,ilegible,transcripta por Claude
+84,xenon__00349_1,xenon__00349,xenon,11 363 143 437,132,AE182AW,ok,transcripta por Claude
+85,xenon__00353_1,xenon__00353,xenon,382 511 457 567,75,LSK387,ok,transcripta por Claude
+86,xenon__00353_2,xenon__00353,xenon,109 453 189 484,80,AB138XK,ok,"transcripta por Claude (dudosa, revisada por Gonzalo)"
+87,xenon__00364_1,xenon__00364,xenon,202 159 372 327,170,,excluida,moto; transcripta por Claude
+88,xenon__00368_1,xenon__00368,xenon,134 23 430 129,296,AB474NN,ok,transcripta por Claude
+89,xenon__00371_1,xenon__00371,xenon,379 373 515 431,136,,excluida,francesa; transcripta por Claude
+90,xenon__00374_1,xenon__00374,xenon,358 274 439 315,81,MZX256,ok,transcripta por Claude
+91,xenon__00380_1,xenon__00380,xenon,2059 2560 2352 2843,293,TFP478,ok,transcripta por Claude
+92,xenon__00388_1,xenon__00388,xenon,1828 1332 2011 1433,183,MPR480,ok,transcripta por Claude
+93,xenon__00388_2,xenon__00388,xenon,1220 1229 1276 1281,56,,ilegible,transcripta por Claude
+94,xenon__00389_1,xenon__00389,xenon,2120 1553 2485 1718,365,KIJ106,ok,transcripta por Claude
+95,xenon__00390_1,xenon__00390,xenon,1705 1196 2010 1366,305,PBN340,ok,transcripta por Claude
+96,xenon__00406_1,xenon__00406,xenon,2535 1349 3001 1552,466,DRP911,ok,transcripta por Claude
+97,xenon__00411_1,xenon__00411,xenon,2188 1235 2622 1435,434,PCA978,ok,transcripta por Claude
+98,xenon__00430_1,xenon__00430,xenon,1712 1617 2328 1945,616,DGA281,ok,transcripta por Claude
+99,xenon__00430_2,xenon__00430,xenon,0 1443 404 1618,404,,ilegible,transcripta por Claude
+100,xenon__00430_3,xenon__00430,xenon,3857 635 3993 706,136,,ilegible,transcripta por Claude
+101,xenon__00433_1,xenon__00433,xenon,2737 1659 2936 1765,199,HZR295,ok,transcripta por Claude
+102,xenon__00433_2,xenon__00433,xenon,3758 1332 3816 1366,58,,ilegible,transcripta por Claude
+103,xenon__00460_1,xenon__00460,xenon,380 1753 766 1942,386,ILB467,ok,transcripta por Claude
+104,xenon__00465_1,xenon__00465,xenon,2174 1838 2373 1986,199,XOR519,ok,transcripta por Claude
+105,xenon__00470_1,xenon__00470,xenon,1102 867 1267 1025,165,AF324FI,ok,transcripta por Claude
+106,xenon__00471_1,xenon__00471,xenon,548 981 763 1137,215,AE182AW,ok,transcripta por Claude
+107,xenon__00474_1,xenon__00474,xenon,929 1245 1192 1378,263,XLJ575,ok,transcripta por Claude
+108,xenon__00512_1,xenon__00512,xenon,460 1120 648 1229,188,HKP438,ok,transcripta por Claude
+109,xenon__00518_1,xenon__00518,xenon,513 792 699 978,186,FTJ755,ok,transcripta por Claude
+110,xenon__00547_1,xenon__00547,xenon,510 832 840 960,330,AH048NR,ok,transcripta por Claude
+111,xenon__00550_1,xenon__00550,xenon,423 337 491 367,68,AH021OB,ok,transcripta por Claude
+112,xenon__00550_2,xenon__00550,xenon,45 318 107 345,62,AB971AY,ok,"transcripta por Claude (dudosa, revisada por Gonzalo)"
+113,xenon__00552_1,xenon__00552,xenon,636 616 851 751,215,AH021PF,ok,transcripta por Claude
+114,xenon__00559_1,xenon__00559,xenon,920 1695 1370 1900,450,OBA096,ok,transcripta por Claude
+115,xenon__00566_1,xenon__00566,xenon,830 1860 1215 2130,385,NWU074,ok,"transcripta por Claude (dudosa, revisada por Gonzalo)"
+116,xenon__00571_1,xenon__00571,xenon,895 1940 1560 2160,665,AE600SJ,ok,transcripta por Claude
+117,xenon__00575_1,xenon__00575,xenon,1015 2010 1390 2175,375,OSW267,ok,transcripta por Claude
+118,xenon__00592_1,xenon__00592,xenon,845 2305 1440 2555,595,AA252VC,ok,transcripta por Claude
+119,xenon__00604_1,xenon__00604,xenon,800 1490 1130 1680,330,FGX380,ok,transcripta por Claude
+120,xenon__00617_1,xenon__00617,xenon,100 2080 624 2276,524,AB849IW,ok,transcripta por Claude
+121,xenon__00623_1,xenon__00623,xenon,1389 1276 1553 1364,164,NZS564,ok,transcripta por Claude
+122,xenon__00628_1,xenon__00628,xenon,1426 3465 2021 3783,595,AMJ625,ok,transcripta por Claude
+123,xenon__00628_2,xenon__00628,xenon,163 1308 190 1324,27,,ilegible,transcripta por Claude
+124,xenon__00628_3,xenon__00628,xenon,348 1281 373 1293,25,,ilegible,transcripta por Claude
+125,xenon__00628_4,xenon__00628,xenon,505 1258 519 1268,14,,ilegible,transcripta por Claude
+126,xenon__00628_5,xenon__00628,xenon,608 1247 619 1252,11,,ilegible,transcripta por Claude
+127,xenon__00637_1,xenon__00637,xenon,2125 1264 2404 1477,279,DEU347,ok,transcripta por Claude
+128,xenon__00637_2,xenon__00637,xenon,653 601 750 657,97,,ilegible,transcripta por Claude
+129,xenon__00639_1,xenon__00639,xenon,23 1 628 149,605,AA025DA,ok,transcripta por Claude
+130,xenon__00639_2,xenon__00639,xenon,15 146 636 351,621,AA025DA,ok,transcripta por Claude
+131,xenon__00643_1,xenon__00643,xenon,0 208 500 431,500,GIL224,ok,transcripta por Claude
+132,xenon__00644_1,xenon__00644,xenon,133 187 527 320,394,AA008MS,ok,transcripta por Claude
+133,xenon__00647_1,xenon__00647,xenon,80 920 332 1060,252,AF589MN,ok,transcripta por Claude
+134,xenon__00647_2,xenon__00647,xenon,2235 633 2352 689,117,AE311KL,ok,transcripta por Claude
+135,xenon__00648_1,xenon__00648,xenon,1552 671 1727 797,175,LSC667,ok,transcripta por Claude
+136,xenon__00648_2,xenon__00648,xenon,1780 243 1802 268,22,,ilegible,transcripta por Claude
+137,xenon__00649_1,xenon__00649,xenon,0 1215 207 1392,207,,ilegible,transcripta por Claude
+138,xenon__00649_2,xenon__00649,xenon,1359 1038 1477 1163,118,VPE069,ok,transcripta por Claude
+139,xenon__00651_1,xenon__00651,xenon,422 642 517 809,95,,ilegible,transcripta por Claude
+140,xenon__00655_1,xenon__00655,xenon,443 709 1090 1133,647,KSW561,ok,transcripta por Claude

@@ -87,3 +87,143 @@ obs9r__00083_1,obs9r__00083,obs9r,val,385 446 625 542,NIB058,auto_viejo,obs9r,ok
 obs9r__00084_1,obs9r__00084,obs9r,train,312 300 578 578,AG985VD,auto_mercosur,obs9r,ok,
 obs9r__00085_1,obs9r__00085,obs9r,train,269 321 364 385,EPA436,auto_viejo,obs9r,ok,
 obs9r__00086_1,obs9r__00086,obs9r,test,262 437 408 511,CUL048,auto_viejo,obs9r,ok,
+8aydr__00007_1,8aydr__00007,8aydr,test,125 163 448 235,LRP523,auto_viejo,transcripto,ok,
+8aydr__00008_1,8aydr__00008,8aydr,test,30 194 512 283,LRP523,auto_viejo,transcripto,ok,
+8aydr__00022_1,8aydr__00022,8aydr,test,3 159 487 244,AE869TQ,auto_mercosur,transcripto,ok,
+8aydr__00024_1,8aydr__00024,8aydr,test,225 139 419 176,MFD637,auto_viejo,transcripto,ok,
+8aydr__00033_1,8aydr__00033,8aydr,test,181 162 386 199,AB209QK,auto_mercosur,transcripto,ok,
+8aydr__00034_1,8aydr__00034,8aydr,test,244 153 320 169,AC278YH,auto_mercosur,transcripto,ok,
+8aydr__00035_1,8aydr__00035,8aydr,test,212 114 427 154,AC278YH,auto_mercosur,transcripto,ok,
+8aydr__00043_1,8aydr__00043,8aydr,test,218 187 357 213,AB447VX,auto_mercosur,transcripto,ok,
+8aydr__00057_1,8aydr__00057,8aydr,test,164 340 362 384,,,transcripto,excluida,chilena
+8aydr__00070_1,8aydr__00070,8aydr,test,152 272 262 343,AB478JD,auto_mercosur,transcripto,ok,
+8aydr__00087_1,8aydr__00087,8aydr,test,7 347 268 422,AF412MA,auto_mercosur,transcripto,ok,
+8aydr__00100_1,8aydr__00100,8aydr,test,164 306 376 354,AE729BB,auto_mercosur,transcripto,ok,
+8aydr__00101_1,8aydr__00101,8aydr,test,197 329 350 357,MSW792,auto_viejo,transcripto,ok,
+8aydr__00104_1,8aydr__00104,8aydr,test,153 317 337 356,AG718RH,auto_mercosur,transcripto,ok,
+8aydr__00110_1,8aydr__00110,8aydr,test,194 145 399 250,,,transcripto,ilegible,
+8aydr__00110_2,8aydr__00110,8aydr,test,303 179 395 213,,,transcripto,ilegible,
+8aydr__00112_1,8aydr__00112,8aydr,test,315 161 485 220,KLU571,auto_viejo,transcripto,ok,
+8aydr__00119_1,8aydr__00119,8aydr,test,162 157 346 190,AC117JP,auto_mercosur,transcripto,ok,
+8aydr__00120_1,8aydr__00120,8aydr,test,194 157 411 204,AG149XA,auto_mercosur,transcripto,ok,
+8aydr__00125_1,8aydr__00125,8aydr,test,174 181 366 225,AE047GD,auto_mercosur,transcripto,ok,
+8aydr__00132_1,8aydr__00132,8aydr,test,184 118 394 197,,,transcripto,excluida,moto
+8aydr__00134_1,8aydr__00134,8aydr,test,153 175 285 204,AC594PE,auto_mercosur,transcripto,ok,
+8aydr__00146_1,8aydr__00146,8aydr,test,275 128 406 153,OCL538,auto_viejo,transcripto,ok,
+xenon__00007_1,xenon__00007,xenon,test,472 1051 764 1159,AC629WG,auto_mercosur,transcripto,ok,
+xenon__00007_2,xenon__00007,xenon,test,914 583 939 596,,,transcripto,ilegible,
+xenon__00026_1,xenon__00026,xenon,test,292 101 660 212,AB797RD,auto_mercosur,transcripto,ok,
+xenon__00028_1,xenon__00028,xenon,test,214 273 344 358,AE284TR,auto_mercosur,transcripto,ok,
+xenon__00031_1,xenon__00031,xenon,test,233 258 332 325,AF606YX,auto_mercosur,transcripto,ok,
+xenon__00033_1,xenon__00033,xenon,test,315 164 417 219,AE132VV,auto_mercosur,transcripto,ok,
+xenon__00045_1,xenon__00045,xenon,test,32 13 174 225,,,transcripto,ilegible,
+xenon__00047_1,xenon__00047,xenon,test,290 85 520 258,AC372MZ,auto_mercosur,transcripto,ok,
+xenon__00058_1,xenon__00058,xenon,test,278 296 720 484,AD716BR,auto_mercosur,transcripto,ok,
+xenon__00068_1,xenon__00068,xenon,test,510 106 656 188,CMA743,auto_viejo,transcripto,ok,
+xenon__00072_1,xenon__00072,xenon,test,1 0 719 297,GIR478,auto_viejo,transcripto,ok,
+xenon__00074_1,xenon__00074,xenon,test,306 232 403 297,PCR680,auto_viejo,transcripto,ok,
+xenon__00081_1,xenon__00081,xenon,test,390 326 449 364,,,transcripto,ilegible,
+xenon__00082_1,xenon__00082,xenon,test,199 134 330 233,HQK804,auto_viejo,transcripto,ok,
+xenon__00090_1,xenon__00090,xenon,test,61 0 719 643,,,transcripto,ilegible,
+xenon__00095_1,xenon__00095,xenon,test,243 302 362 382,NGH933,auto_viejo,transcripto,ok,
+xenon__00096_1,xenon__00096,xenon,test,133 110 204 162,KDA950,auto_viejo,transcripto,ok,
+xenon__00100_1,xenon__00100,xenon,test,236 284 358 375,KDA904,auto_viejo,transcripto,ok,transcripta por Claude
+xenon__00104_1,xenon__00104,xenon,test,361 281 445 322,,,transcripto,ilegible,transcripta por Claude
+xenon__00105_1,xenon__00105,xenon,test,288 207 347 266,NGH896,auto_viejo,transcripto,ok,transcripta por Claude
+xenon__00115_1,xenon__00115,xenon,test,189 246 395 354,NXR834,auto_viejo,transcripto,ok,transcripta por Claude
+xenon__00128_1,xenon__00128,xenon,test,537 139 609 215,,,transcripto,excluida,moto; transcripta por Claude
+xenon__00143_1,xenon__00143,xenon,test,190 556 359 774,,,transcripto,excluida,moto; transcripta por Claude
+xenon__00147_1,xenon__00147,xenon,test,156 365 470 693,,,transcripto,excluida,moto; transcripta por Claude
+xenon__00160_1,xenon__00160,xenon,test,272 380 466 563,,,transcripto,excluida,moto; transcripta por Claude
+xenon__00164_1,xenon__00164,xenon,test,1146 893 1298 1033,,,transcripto,excluida,moto; transcripta por Claude
+xenon__00167_1,xenon__00167,xenon,test,10 8 245 199,,,transcripto,excluida,moto; transcripta por Claude
+xenon__00168_1,xenon__00168,xenon,test,271 76 500 305,,,transcripto,excluida,moto; transcripta por Claude
+xenon__00168_2,xenon__00168,xenon,test,35 77 252 307,,,transcripto,excluida,moto; transcripta por Claude
+xenon__00176_1,xenon__00176,xenon,test,157 405 295 574,,,transcripto,excluida,moto; transcripta por Claude
+xenon__00197_1,xenon__00197,xenon,test,50 264 308 461,AB123CD,auto_mercosur,transcripto,ok,transcripta por Claude
+xenon__00204_1,xenon__00204,xenon,test,1 387 158 473,AA464ON,auto_mercosur,transcripto,ok,transcripta por Claude
+xenon__00215_1,xenon__00215,xenon,test,170 74 252 120,GHM737,auto_viejo,transcripto,ok,"transcripta por Claude (dudosa, revisada por Gonzalo)"
+xenon__00217_1,xenon__00217,xenon,test,195 171 417 370,,,transcripto,excluida,moto; transcripta por Claude
+xenon__00218_1,xenon__00218,xenon,test,217 293 267 322,,,transcripto,ilegible,transcripta por Claude
+xenon__00221_1,xenon__00221,xenon,test,230 494 402 589,AG924DH,auto_mercosur,transcripto,ok,transcripta por Claude
+xenon__00224_1,xenon__00224,xenon,test,187 138 390 331,,,transcripto,excluida,moto; transcripta por Claude
+xenon__00225_1,xenon__00225,xenon,test,0 0 400 400,AB123CD,auto_mercosur,transcripto,ok,transcripta por Claude
+xenon__00225_2,xenon__00225,xenon,test,19 168 190 291,AB123CD,auto_mercosur,transcripto,ok,transcripta por Claude
+xenon__00226_1,xenon__00226,xenon,test,133 189 347 274,JEY468,auto_viejo,transcripto,ok,transcripta por Claude
+xenon__00229_1,xenon__00229,xenon,test,344 43 407 86,,,transcripto,ilegible,transcripta por Claude
+xenon__00234_1,xenon__00234,xenon,test,269 388 386 441,AF895GN,auto_mercosur,transcripto,ok,transcripta por Claude
+xenon__00235_1,xenon__00235,xenon,test,0 128 640 479,JNU734,auto_viejo,transcripto,ok,transcripta por Claude
+xenon__00251_1,xenon__00251,xenon,test,216 76 552 640,,,transcripto,excluida,moto; transcripta por Claude
+xenon__00253_1,xenon__00253,xenon,test,268 379 398 450,AG252JB,auto_mercosur,transcripto,ok,transcripta por Claude
+xenon__00271_1,xenon__00271,xenon,test,0 25 640 612,,,transcripto,excluida,moto; transcripta por Claude
+xenon__00272_1,xenon__00272,xenon,test,189 157 415 392,,,transcripto,excluida,moto; transcripta por Claude
+xenon__00274_1,xenon__00274,xenon,test,403 349 523 407,AG156OQ,auto_mercosur,transcripto,ok,transcripta por Claude
+xenon__00275_1,xenon__00275,xenon,test,111 177 379 431,,,transcripto,excluida,moto; transcripta por Claude
+xenon__00277_1,xenon__00277,xenon,test,362 409 488 475,AG156OP,auto_mercosur,transcripto,ok,transcripta por Claude
+xenon__00282_1,xenon__00282,xenon,test,34 434 181 508,,,transcripto,excluida,brasileña; transcripta por Claude
+xenon__00285_1,xenon__00285,xenon,test,161 108 470 261,JOI253,auto_viejo,transcripto,ok,transcripta por Claude
+xenon__00297_1,xenon__00297,xenon,test,324 427 448 496,AD591EW,auto_mercosur,transcripto,ok,transcripta por Claude
+xenon__00297_2,xenon__00297,xenon,test,552 365 600 399,,,transcripto,ilegible,transcripta por Claude
+xenon__00297_3,xenon__00297,xenon,test,89 376 112 424,,,transcripto,ilegible,transcripta por Claude
+xenon__00301_1,xenon__00301,xenon,test,200 115 483 436,,,transcripto,excluida,moto; transcripta por Claude
+xenon__00323_1,xenon__00323,xenon,test,52 0 215 91,,,transcripto,excluida,moto; transcripta por Claude
+xenon__00324_1,xenon__00324,xenon,test,340 73 426 132,SIB115,auto_viejo,transcripto,ok,"transcripta por Claude (dudosa, revisada por Gonzalo)"
+xenon__00333_1,xenon__00333,xenon,test,240 247 313 309,,,transcripto,ilegible,transcripta por Claude
+xenon__00345_1,xenon__00345,xenon,test,0 356 58 442,,,transcripto,ilegible,transcripta por Claude
+xenon__00349_1,xenon__00349,xenon,test,11 363 143 437,AE182AW,auto_mercosur,transcripto,ok,transcripta por Claude
+xenon__00353_1,xenon__00353,xenon,test,382 511 457 567,LSK387,auto_viejo,transcripto,ok,transcripta por Claude
+xenon__00353_2,xenon__00353,xenon,test,109 453 189 484,AB138XK,auto_mercosur,transcripto,ok,"transcripta por Claude (dudosa, revisada por Gonzalo)"
+xenon__00364_1,xenon__00364,xenon,test,202 159 372 327,,,transcripto,excluida,moto; transcripta por Claude
+xenon__00368_1,xenon__00368,xenon,test,134 23 430 129,AB474NN,auto_mercosur,transcripto,ok,transcripta por Claude
+xenon__00371_1,xenon__00371,xenon,test,379 373 515 431,,,transcripto,excluida,francesa; transcripta por Claude
+xenon__00374_1,xenon__00374,xenon,test,358 274 439 315,MZX256,auto_viejo,transcripto,ok,transcripta por Claude
+xenon__00380_1,xenon__00380,xenon,test,2059 2560 2352 2843,TFP478,auto_viejo,transcripto,ok,transcripta por Claude
+xenon__00388_1,xenon__00388,xenon,test,1828 1332 2011 1433,MPR480,auto_viejo,transcripto,ok,transcripta por Claude
+xenon__00388_2,xenon__00388,xenon,test,1220 1229 1276 1281,,,transcripto,ilegible,transcripta por Claude
+xenon__00389_1,xenon__00389,xenon,test,2120 1553 2485 1718,KIJ106,auto_viejo,transcripto,ok,transcripta por Claude
+xenon__00390_1,xenon__00390,xenon,test,1705 1196 2010 1366,PBN340,auto_viejo,transcripto,ok,transcripta por Claude
+xenon__00406_1,xenon__00406,xenon,test,2535 1349 3001 1552,DRP911,auto_viejo,transcripto,ok,transcripta por Claude
+xenon__00411_1,xenon__00411,xenon,test,2188 1235 2622 1435,PCA978,auto_viejo,transcripto,ok,transcripta por Claude
+xenon__00430_1,xenon__00430,xenon,test,1712 1617 2328 1945,DGA281,auto_viejo,transcripto,ok,transcripta por Claude
+xenon__00430_2,xenon__00430,xenon,test,0 1443 404 1618,,,transcripto,ilegible,transcripta por Claude
+xenon__00430_3,xenon__00430,xenon,test,3857 635 3993 706,,,transcripto,ilegible,transcripta por Claude
+xenon__00433_1,xenon__00433,xenon,test,2737 1659 2936 1765,HZR295,auto_viejo,transcripto,ok,transcripta por Claude
+xenon__00433_2,xenon__00433,xenon,test,3758 1332 3816 1366,,,transcripto,ilegible,transcripta por Claude
+xenon__00460_1,xenon__00460,xenon,test,380 1753 766 1942,ILB467,auto_viejo,transcripto,ok,transcripta por Claude
+xenon__00465_1,xenon__00465,xenon,test,2174 1838 2373 1986,XOR519,auto_viejo,transcripto,ok,transcripta por Claude
+xenon__00470_1,xenon__00470,xenon,test,1102 867 1267 1025,AF324FI,auto_mercosur,transcripto,ok,transcripta por Claude
+xenon__00471_1,xenon__00471,xenon,test,548 981 763 1137,AE182AW,auto_mercosur,transcripto,ok,transcripta por Claude
+xenon__00474_1,xenon__00474,xenon,test,929 1245 1192 1378,XLJ575,auto_viejo,transcripto,ok,transcripta por Claude
+xenon__00512_1,xenon__00512,xenon,test,460 1120 648 1229,HKP438,auto_viejo,transcripto,ok,transcripta por Claude
+xenon__00518_1,xenon__00518,xenon,test,513 792 699 978,FTJ755,auto_viejo,transcripto,ok,transcripta por Claude
+xenon__00547_1,xenon__00547,xenon,test,510 832 840 960,AH048NR,auto_mercosur,transcripto,ok,transcripta por Claude
+xenon__00550_1,xenon__00550,xenon,test,423 337 491 367,AH021OB,auto_mercosur,transcripto,ok,transcripta por Claude
+xenon__00550_2,xenon__00550,xenon,test,45 318 107 345,AB971AY,auto_mercosur,transcripto,ok,"transcripta por Claude (dudosa, revisada por Gonzalo)"
+xenon__00552_1,xenon__00552,xenon,test,636 616 851 751,AH021PF,auto_mercosur,transcripto,ok,transcripta por Claude
+xenon__00559_1,xenon__00559,xenon,test,920 1695 1370 1900,OBA096,auto_viejo,transcripto,ok,transcripta por Claude
+xenon__00566_1,xenon__00566,xenon,test,830 1860 1215 2130,NWU074,auto_viejo,transcripto,ok,"transcripta por Claude (dudosa, revisada por Gonzalo)"
+xenon__00571_1,xenon__00571,xenon,test,895 1940 1560 2160,AE600SJ,auto_mercosur,transcripto,ok,transcripta por Claude
+xenon__00575_1,xenon__00575,xenon,test,1015 2010 1390 2175,OSW267,auto_viejo,transcripto,ok,transcripta por Claude
+xenon__00592_1,xenon__00592,xenon,test,845 2305 1440 2555,AA252VC,auto_mercosur,transcripto,ok,transcripta por Claude
+xenon__00604_1,xenon__00604,xenon,test,800 1490 1130 1680,FGX380,auto_viejo,transcripto,ok,transcripta por Claude
+xenon__00617_1,xenon__00617,xenon,test,100 2080 624 2276,AB849IW,auto_mercosur,transcripto,ok,transcripta por Claude
+xenon__00623_1,xenon__00623,xenon,test,1389 1276 1553 1364,NZS564,auto_viejo,transcripto,ok,transcripta por Claude
+xenon__00628_1,xenon__00628,xenon,test,1426 3465 2021 3783,AMJ625,auto_viejo,transcripto,ok,transcripta por Claude
+xenon__00628_2,xenon__00628,xenon,test,163 1308 190 1324,,,transcripto,ilegible,transcripta por Claude
+xenon__00628_3,xenon__00628,xenon,test,348 1281 373 1293,,,transcripto,ilegible,transcripta por Claude
+xenon__00628_4,xenon__00628,xenon,test,505 1258 519 1268,,,transcripto,ilegible,transcripta por Claude
+xenon__00628_5,xenon__00628,xenon,test,608 1247 619 1252,,,transcripto,ilegible,transcripta por Claude
+xenon__00637_1,xenon__00637,xenon,test,2125 1264 2404 1477,DEU347,auto_viejo,transcripto,ok,transcripta por Claude
+xenon__00637_2,xenon__00637,xenon,test,653 601 750 657,,,transcripto,ilegible,transcripta por Claude
+xenon__00639_1,xenon__00639,xenon,test,23 1 628 149,AA025DA,auto_mercosur,transcripto,ok,transcripta por Claude
+xenon__00639_2,xenon__00639,xenon,test,15 146 636 351,AA025DA,auto_mercosur,transcripto,ok,transcripta por Claude
+xenon__00643_1,xenon__00643,xenon,test,0 208 500 431,GIL224,auto_viejo,transcripto,ok,transcripta por Claude
+xenon__00644_1,xenon__00644,xenon,test,133 187 527 320,AA008MS,auto_mercosur,transcripto,ok,transcripta por Claude
+xenon__00647_1,xenon__00647,xenon,test,80 920 332 1060,AF589MN,auto_mercosur,transcripto,ok,transcripta por Claude
+xenon__00647_2,xenon__00647,xenon,test,2235 633 2352 689,AE311KL,auto_mercosur,transcripto,ok,transcripta por Claude
+xenon__00648_1,xenon__00648,xenon,test,1552 671 1727 797,LSC667,auto_viejo,transcripto,ok,transcripta por Claude
+xenon__00648_2,xenon__00648,xenon,test,1780 243 1802 268,,,transcripto,ilegible,transcripta por Claude
+xenon__00649_1,xenon__00649,xenon,test,0 1215 207 1392,,,transcripto,ilegible,transcripta por Claude
+xenon__00649_2,xenon__00649,xenon,test,1359 1038 1477 1163,VPE069,auto_viejo,transcripto,ok,transcripta por Claude
+xenon__00651_1,xenon__00651,xenon,test,422 642 517 809,,,transcripto,ilegible,transcripta por Claude
+xenon__00655_1,xenon__00655,xenon,test,443 709 1090 1133,KSW561,auto_viejo,transcripto,ok,transcripta por Claude

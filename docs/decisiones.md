@@ -21,6 +21,9 @@ Formato:
 - Por qué: el split de DT05 quedó con 0 imágenes de motos (salida de
   `prototipo/datos_entrenamiento/01_dataset_ejecutado.ipynb`), lejos de las unas 100 que pedía el
   punto de corte. Ninguno de los tres datasets argentinos las incluye.
+- Corrección (2026-12-06): el conteo del notebook 01 estaba mal, porque mira la clase y no la foto. A ojo
+  aparecieron al menos 8 fotos de motos: 2 en obs9r (DT10) y 6 en el test de xenon (DE11). Igual quedan muy
+  lejos de 100, así que la decisión no cambia. En el paper se dice que los datasets "casi no las incluyen".
 
 ## 2026-12-02 · Alcance ampliado: noche con iluminación y video "en vivo" (tarea SE01)
 - Qué se decidió: el sistema también funciona de noche, con una luz que ilumine la patente. El video

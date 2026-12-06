@@ -44,8 +44,8 @@ Integrantes: Martin, Gonzalo y Matias.
 - Conectar una cámara real (webcam o cámara IP): el "en vivo" se simula con video grabado.
 - Escenas de noche sin iluminación sobre la patente.
 - Varios vehículos a la vez en la misma escena.
-- Motos: el dataset no tiene ninguna imagen de motos, así que pasan a trabajo futuro (ver el punto de
-  corte más abajo).
+- Motos: el dataset casi no tiene imágenes de motos (unas 8 de 887), así que pasan a trabajo futuro (ver
+  el punto de corte más abajo).
 - Patentes de otros países. Los datasets extranjeros con placa Mercosur se pueden usar para entrenar
   el detector, pero el sistema no lee ni valida esos formatos.
 - Varias cámaras.
@@ -56,7 +56,8 @@ Integrantes: Martin, Gonzalo y Matias.
 
 - **Motos:** si al momento de armar el split (DT05) no hay al menos unas 100 imágenes de motos con
   patente argentina, las motos pasan a trabajo futuro y el resto del alcance no cambia.
-  **Resultado:** el split quedó con 0 imágenes de motos, así que las motos quedan fuera.
+  **Resultado:** el split tiene unas 8 fotos de motos (el notebook 01 contó 0, pero el conteo estaba mal; ver
+  DT10 y DE11), así que las motos quedan fuera.
 - **Mensaje de reposicionamiento:** en un video ya grabado nadie reacciona al mensaje. En la demo
   muestra cómo se comportaría el sistema en la barrera, y así se va a explicar en el paper.
 - **Material filmado:** los videos propios tienen patentes de terceros. No se suben al repo y en el

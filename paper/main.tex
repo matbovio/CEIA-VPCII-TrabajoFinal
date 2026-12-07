@@ -405,6 +405,9 @@ informan el porcentaje de patentes leídas completas sin error y la tasa de erro
 % QUÉ VA:  Tabla II: comparación de detectores. Análisis: cuánto mejora el ajuste fino frente
 %          a la línea base y el balance entre exactitud y latencia de una y dos etapas.
 % FUENTE:  DE07 (script de evaluación en test), DE08 (latencia), DE09 (tabla comparativa).
+% Aumento propio (Matías, DT06): notebooks 04/05/06; resultados/yolo26n_aug_val.csv y
+%   faster_rcnn_aug_val.csv (cuda). YOLO26n sin aumento propio: 0,669 en la corrida de la M4 (commit
+%   13d7b00, notebook 02); Faster R-CNN: faster_rcnn_val.csv (M5).
 % ESTADO:  escrito. Números: resultados/evaluacion_publico_test.csv (umbral elegido en val),
 %          latencia_detectores.csv (Apple M5), yolo26n_*_val.csv; lectura en bitácoras DE06-DE08.
 La Tabla~\ref{tab:detectores} resume la comparación en las 134 fotos de prueba, con 153 patentes.
@@ -427,6 +430,14 @@ casi el triple del margen (Tabla~\ref{tab:augmentation}). En la prueba la difere
 0,066, aunque el F1 con el umbral elegido queda igual (0,850 contra 0,851). Es decir, el aumento no
 cambia cuántas patentes se encuentran sino lo bien que la caja las encierra, y de esa caja sale el
 recorte que lee el OCR.
+
+También se probó un aumento propio, sumado al de cada modelo: dos copias de cada foto de
+entrenamiento (de 620 a 1824) con cambios de brillo y contraste, desenfoque de movimiento
+horizontal, ruido de cámara y cambios de escala y posición. No hubo mejoras: YOLO26n con aumento
+propio obtuvo un mAP50-95 en validación de 0,669, el mismo que una corrida equivalente sin él, y
+Faster R-CNN pasó de 0,598 a 0,607, por debajo del margen de 0,031. Estas corridas se hicieron en otra GPU, así que no se evaluaron en la
+partición de prueba y los modelos de la Tabla~\ref{tab:detectores} usan solo el aumento por
+defecto.
 
 \begin{table}[t]
 \centering
@@ -628,7 +639,8 @@ siguientes conclusiones:
         seguir un video de 30 cuadros por segundo. Por eso el sistema usa YOLO26n.
   \item \emph{El aumento de datos mejora el ajuste de la caja, no la cantidad de patentes
         encontradas.} Quitarlo le resta 0,085 de mAP50-95 en validación y 0,066 en prueba, con el
-        mismo F1. Una caja más ajustada importa porque de ella sale el recorte que lee el OCR.
+        mismo F1. Una caja más ajustada importa porque de ella sale el recorte que lee el OCR. Sumarle un aumento
+        propio no mejoró más allá del margen entre corridas.
   \item \emph{Un OCR específico de patentes supera por mucho a uno genérico.} fast-plate-ocr lee
         completas el 94,9\,\% de 178 patentes, con un error por carácter del 2\,\% y 7\,ms por
         recorte; EasyOCR no llega al 12\,\% y tarda diez veces más.
